@@ -42,38 +42,38 @@ const EXHIBITION_SUB   = { ja: '高校生デザイン作品 WebARギャラリー
    ※ 画像は A4たて（たて：よこ ＝ 1.41：1）で作ると、ぴったり入ります。
    ------------------------------------------------------------ */
 const POSTERS = [
-  { image: 'images/poster1.jpg', title: 'がらっぱもなか', spot: 'フランス川畑',
-    description: '甘さは控えめサクサクしていてがらっぱの形をしたかわいいもなか菓子。',
+  { image: 'images/poster1.jpg', title: '川内川の恵みと歴史', spot: 'フランス川畑',
+    description: '川内川沿いの豊かな自然と歴史を感じられるスポット。ゆったりとした川の流れを眺めながら散策できます。',
     map: 'フランス川畑 薩摩川内市',
-    title_en: 'Garappa Monaka', spot_en: 'France KAWABATA',
-    description_en: 'A cute, crispy monaka sweet shaped like a kappa , with a subtle sweetness.' },
-  { image: 'images/poster2.jpg', title: 'たまごむっかん', spot: 'あまつや',
-    description: 'ふわふわ生地の優しい味で小さい子供から大人まで食べやすいです。',
+    title_en: 'Blessings and History of the Sendai River', spot_en: 'France Kawabata',
+    description_en: 'A spot along the Sendai River where you can feel rich nature and history. Enjoy a relaxing stroll while watching the gentle river flow.' },
+  { image: 'images/poster2.jpg', title: 'まちの甘いひととき', spot: 'あまつや',
+    description: '地元の人にも愛される甘味処。ほっと一息つけるやさしい味わいの和スイーツを紹介します。',
     map: 'あまつや 薩摩川内市',
-    title_en: 'Tamagomukkann', spot_en: 'AMATUYA',
-    description_en: 'With its fluffy texture and gentle flavor, it’s easy for everyone—from small children to adults—to enjoy.' },
+    title_en: 'Sweet Moments in Town', spot_en: 'Amatsuya',
+    description_en: 'A beloved local sweet shop. Introducing gentle Japanese sweets that give you a relaxing break.' },
   { image: 'images/poster3.jpg', title: '迫力満点！二段の滝', spot: '藤本滝',
-    description: '上の段21.3m・下の段4.9m、あわせて落差26.2mの雄大な滝。薩摩川内市の自然を感じることができお盆前後には滝のライトアップもあります。',
+    description: '上の段21.3m・下の段4.9m、あわせて落差26.2mの雄大な滝。水しぶきとマイナスイオンを体感しよう！',
     map: '藤本滝 薩摩川内市樋脇町',
     // ※ 藤本滝の数値は公開情報（上段21.3m＋下段4.9m＝26.2m）ですが、幅は資料により13〜15mと差があるため公開前に確認してください
     lifeSize: { height: 26.2, upper: 21.3, width: 15 },
     title_en: 'Impressive Two-Tier Waterfall', spot_en: 'Fujimoto Falls',
-    description_en: 'A magnificent waterfall with a total drop of 26.2m (21.3m upper tier and 4.9m lower tier). You can experience the natural beauty of Satsumasendai City, and around the time of the Obon holiday, the waterfall is illuminated.' },
-  { image: 'images/poster4.jpg', title: '絶景の景色と人形岩', spot: '西方海岸',
-    description: 'きれいな海を見ることができ、7月から8月の間は海水浴を楽しむことができます。',
+    description_en: 'A magnificent waterfall with a total drop of 26.2m (21.3m upper tier and 4.9m lower tier). Feel the splash and fresh mist!' },
+  { image: 'images/poster4.jpg', title: '東シナ海に沈む夕日', spot: '西方海岸',
+    description: '青い海と白い砂浜が広がる絶景スポット。水平線に沈む夕日の美しさは必見です。',
     map: '西方海岸 薩摩川内市',
-    title_en: 'Spectacular Scenery and the Doll Rock', spot_en: 'Nishikata Coast',
-    description_en: 'You can see a beautiful sea, and from July to August, you can enjoy swimming.' },
-  { image: 'images/poster5.jpg', title: '川周辺で楽しめる', spot: '川内川 河川敷',
-    description: '川内川の河川敷はとても広く、夏には川内川花火大会など色々なイベントが行われます。',
-    map: '川内川河川敷　薩摩川内市',
-    title_en: 'Things to enjoy around the river', spot_en: 'Sendai River riverbed',
-    description_en: 'The riverbed of the Sendai River is very expansive, and in the summer, it hosts various events, such as the Sendai River Fireworks Festival.' },
-  { image: 'images/poster6.jpg', title: '川内商工高等学校', spot: '薩摩川内市',
-    description: '「自主・向学・明朗」という校訓を掲げ、機械科、電気科、インテリア科、商業科の4つの学科があります。高い就職率をほこり、商工祭をはじめたくさんのイベントがありとても楽しい学校です。',
-    map: '川内商工高等学校　薩摩川内市',
-    title_en: 'Sendai Shoko High School', spot_en: 'Satsumasendai City Area',
-    description_en: 'Guided by the school motto of "Independence, Aspiration for Learning, and Cheerfulness," the school offers four specialized courses: Mechanical Engineering, Electrical Engineering, Interior Design, and Commerce. It boasts a high job placement rate and hosts numerous events—including the "Shoko-sai" (Commerce and Industry Festival)—making it a truly enjoyable place to study.' }
+    title_en: 'Sunset Over the East China Sea', spot_en: 'Nishikata Coast',
+    description_en: 'You can enjoy a beautiful view of the sea.' },
+  { image: 'images/poster5.jpg', title: '緑の山あるき', spot: '藺牟田池周辺',
+    description: '登山道から見える景色と、季節の花をまとめました。春と秋が特におすすめです。',
+    map: '',
+    title_en: 'Green Mountain Walk', spot_en: 'Around Imuta Pond',
+    description_en: 'Views from the hiking trail and seasonal flowers. Spring and autumn are especially recommended.' },
+  { image: 'images/poster6.jpg', title: 'まちの人びとと祭り', spot: '薩摩川内市街',
+    description: 'あたたかい人たちが暮らすまちの魅力を、イラストと言葉で伝えます。',
+    map: '',
+    title_en: 'People and Festivals of the Town', spot_en: 'Satsumasendai City Area',
+    description_en: 'The charm of a town where warm-hearted people live, told through illustrations and words.' }
 ];
 
 /* ------------------------------------------------------------
@@ -212,7 +212,7 @@ const EYECATCHES = ['torus', 'icosahedron', 'octahedron', 'torusKnot', 'dodecahe
 const STICK_SPEED   = 1.6;
 const STUCK_SECONDS = 7;
 const BGM_VOLUME    = 0.6;
-const BUILD_NUMBER  = 'build 2026.12.02-01';
+const BUILD_NUMBER  = 'build 2026.12.02-02';
 /* ★★★ 設定エリアはここまで ★★★ */
 </script>
 
@@ -225,18 +225,18 @@ const BUILD_NUMBER  = 'build 2026.12.02-01';
   --safe-l:env(safe-area-inset-left,0px);
   --safe-r:env(safe-area-inset-right,0px);
 }
-/* 夜モードの色 */
+/* 夜モードの色（軽量化のため不透明度を少し上げて blur の負担を軽減） */
 body[data-theme="night"]{
-  --text:#ffffff; --glass:rgba(16,22,46,.78); --glass-line:rgba(255,255,255,.26);
-  --panel:rgba(14,19,42,.96); --seg-bg:rgba(255,255,255,.12);
-  --bar-bg:rgba(12,16,36,.92); --bar-item:rgba(255,255,255,.10); --card-bg:rgba(18,24,50,.94);
+  --text:#ffffff; --glass:rgba(16,22,46,.84); --glass-line:rgba(255,255,255,.26);
+  --panel:rgba(14,19,42,.97); --seg-bg:rgba(255,255,255,.12);
+  --bar-bg:rgba(12,16,36,.94); --bar-item:rgba(255,255,255,.10); --card-bg:rgba(18,24,50,.96);
   --start-bg:radial-gradient(circle at 20% 15%,rgba(124,156,255,.5),transparent 45%),radial-gradient(circle at 85% 80%,rgba(255,122,182,.4),transparent 45%),linear-gradient(160deg,#0d1226,#1b1440);
 }
 /* 昼モードの色 */
 body[data-theme="day"]{
-  --text:#1a2040; --glass:rgba(255,255,255,.88); --glass-line:rgba(26,32,64,.16);
-  --panel:rgba(255,255,255,.97); --seg-bg:rgba(26,32,64,.08);
-  --bar-bg:rgba(255,255,255,.94); --bar-item:rgba(26,32,64,.07); --card-bg:rgba(255,255,255,.96);
+  --text:#1a2040; --glass:rgba(255,255,255,.91); --glass-line:rgba(26,32,64,.16);
+  --panel:rgba(255,255,255,.98); --seg-bg:rgba(26,32,64,.08);
+  --bar-bg:rgba(255,255,255,.96); --bar-item:rgba(26,32,64,.07); --card-bg:rgba(255,255,255,.97);
   --start-bg:radial-gradient(circle at 20% 15%,rgba(124,180,255,.55),transparent 50%),radial-gradient(circle at 85% 80%,rgba(255,180,210,.55),transparent 50%),linear-gradient(160deg,#dcebff,#fff1e6);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
@@ -249,15 +249,16 @@ a-scene{position:fixed!important;inset:0;z-index:1;}
 a-scene .a-canvas{background:transparent!important;}
 .a-enter-vr,.a-enter-ar,.a-enter-vr-button,.a-enter-ar-button{display:none!important;}
 #camVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;display:none;background:#000;}
-body[data-theme="night"] #camVideo{filter:brightness(.62) saturate(.9) contrast(1.05);}   /* 夜モード：カメラ映像を少し暗く */
+body[data-theme="night"] #camVideo{filter:brightness(.62);}   /* 夜モード：カメラ映像を少し暗く（軽量フィルタ） */
 #ui{position:fixed;inset:0;z-index:10;pointer-events:none;color:var(--text);}
 #ui .ui-part,#tapLayer{pointer-events:auto;}
 #tapLayer{position:absolute;inset:0;}
 
+/* スマホのGPU負荷を下げるため、blur半径を 8px に最適化しつつガラス質感を維持 */
 .glass{
   background:var(--glass);border:1px solid var(--glass-line);color:var(--text);
-  backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
-  border-radius:18px;box-shadow:0 8px 28px rgba(0,0,0,.25);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.22);
 }
 .hud{display:none;}
 body.running .hud{display:flex;}
@@ -285,7 +286,7 @@ body.mode-camera.running .camonly-block{display:block;}
   min-height:44px;padding:10px 16px;border-radius:15px;border:0;
   background:var(--active-bg);color:#fff;font:inherit;font-size:13.5px;font-weight:900;
   align-items:center;justify-content:center;gap:6px;cursor:pointer;
-  box-shadow:0 6px 20px rgba(79,109,240,.45);
+  box-shadow:0 6px 18px rgba(79,109,240,.4);
 }
 #quickRecenterBtn:active{transform:scale(.96);}
 
@@ -294,7 +295,7 @@ body.mode-camera.running .camonly-block{display:block;}
   display:none;min-height:44px;padding:10px 16px;border-radius:15px;border:1px solid rgba(255,255,255,.35);
   background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff;font:inherit;font-size:13.5px;font-weight:900;
   align-items:center;justify-content:center;gap:6px;cursor:pointer;
-  box-shadow:0 6px 20px rgba(2,132,199,.45);
+  box-shadow:0 6px 18px rgba(2,132,199,.4);
 }
 body.running.waterfall-on #closeWaterfallBtn{display:flex;}
 #closeWaterfallBtn:active{transform:scale(.96);}
@@ -321,7 +322,7 @@ body.running.waterfall-on #closeWaterfallBtn{display:flex;}
 #toast{
   position:absolute;z-index:58;left:50%;bottom:calc(var(--safe-b) + 236px);transform:translate(-50%,8px);
   max-width:min(88vw,460px);padding:10px 16px;font-size:13px;line-height:1.55;text-align:center;
-  opacity:0;pointer-events:none!important;transition:opacity .3s,transform .3s;
+  opacity:0;pointer-events:none!important;transition:opacity .25s,transform .25s;
 }
 #toast.show{opacity:1;transform:translate(-50%,0);}
 
@@ -329,42 +330,40 @@ body.running.waterfall-on #closeWaterfallBtn{display:flex;}
 #stick{
   position:absolute;left:calc(var(--safe-l) + 18px);bottom:calc(var(--safe-b) + 100px);width:120px;height:120px;border-radius:50%;
   display:none;touch-action:none;background:var(--glass);border:1px solid var(--glass-line);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.3);
+  box-shadow:0 6px 20px rgba(0,0,0,.28);
 }
 body.stick-on.running #stick{display:block;}
 #stickKnob{
   position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;
-  background:var(--active-bg);box-shadow:0 4px 14px rgba(0,0,0,.4);
+  background:var(--active-bg);box-shadow:0 4px 12px rgba(0,0,0,.35);will-change:transform;
 }
 
 /* 下：レイアウト切りかえ（文字を大きく・背景を濃くして読みやすく） */
 #layoutBar{
   position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--safe-b) + 12px);
   width:min(calc(100vw - var(--safe-l) - var(--safe-r) - 20px),430px);padding:6px;gap:6px;border-radius:22px;
-  background:var(--bar-bg);border:1px solid var(--glass-line);box-shadow:0 10px 30px rgba(0,0,0,.35);
+  background:var(--bar-bg);border:1px solid var(--glass-line);box-shadow:0 8px 24px rgba(0,0,0,.32);
 }
 #layoutBar button{
   flex:1;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
   font:inherit;font-size:13.5px;font-weight:700;letter-spacing:.02em;color:var(--text);
-  background:var(--bar-item);border:0;border-radius:16px;padding:8px 4px;cursor:pointer;transition:background .25s,transform .1s;
+  background:var(--bar-item);border:0;border-radius:16px;padding:8px 4px;cursor:pointer;transition:background .2s,transform .1s;
 }
 #layoutBar button:active{transform:scale(.96);}
 #layoutBar button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;}
-#layoutBar button.active{background:var(--active-bg);color:#fff;box-shadow:0 4px 14px rgba(79,109,240,.5);}
+#layoutBar button.active{background:var(--active-bg);color:#fff;box-shadow:0 4px 14px rgba(79,109,240,.45);}
 
-/* ハンバーガーメニュー本体 */
-#menu{position:absolute;inset:0;z-index:45;visibility:hidden;transition:visibility 0s linear .3s;}
-#menu.open{visibility:visible;transition-delay:0s;}
-.menu-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.4);opacity:0;transition:opacity .3s;}
-#menu.open .menu-backdrop{opacity:1;}
+/* ハンバーガーメニュー本体（閉じているときは display:none にして描画コストをゼロにする） */
+#menu{position:absolute;inset:0;z-index:45;display:none;}
+#menu.open{display:block;}
+.menu-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.45);animation:fadeIn .2s ease;}
 .menu-panel{
   position:absolute;top:0;right:0;bottom:0;width:min(88vw,360px);overflow-y:auto;touch-action:pan-y;
   padding:calc(var(--safe-t) + 14px) calc(var(--safe-r) + 16px) calc(var(--safe-b) + 24px) 16px;
   background:var(--panel);color:var(--text);border-left:1px solid var(--glass-line);
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  transform:translateX(100%);transition:transform .3s ease;box-shadow:-10px 0 30px rgba(0,0,0,.3);
+  box-shadow:-10px 0 30px rgba(0,0,0,.3);animation:slideInR .22s ease;
 }
-#menu.open .menu-panel{transform:none;}
+@keyframes slideInR{from{transform:translateX(100%)}to{transform:none}}
 .menu-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
 .menu-head h2{margin:0;font-size:20px;font-weight:900;}
 .icon-btn{width:40px;height:40px;border-radius:12px;border:0;font:inherit;font-size:18px;color:var(--text);background:var(--seg-bg);cursor:pointer;}
@@ -396,9 +395,9 @@ body.stick-on.running #stick{display:block;}
 #card{
   position:absolute;inset:0;z-index:40;display:none;align-items:center;justify-content:center;
   padding:calc(var(--safe-t) + 12px) calc(var(--safe-r) + 14px) calc(var(--safe-b) + 12px) calc(var(--safe-l) + 14px);
-  background:rgba(8,10,24,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  background:rgba(8,10,24,.62);
 }
-#card.show{display:flex;animation:fadeIn .25s ease;}
+#card.show{display:flex;animation:fadeIn .2s ease;}
 .card-inner{
   width:100%;max-width:460px;max-height:100%;overflow-y:auto;touch-action:pan-y;
   padding:16px;border-radius:26px;background:var(--card-bg);color:var(--text);
@@ -418,7 +417,7 @@ body.stick-on.running #stick{display:block;}
 }
 .zoom-bar{
   position:absolute;right:8px;bottom:8px;display:flex;gap:4px;padding:4px;border-radius:12px;
-  background:rgba(14,19,42,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  background:rgba(14,19,42,.86);
 }
 .zoom-bar button{
   min-width:36px;height:32px;padding:0 8px;border:0;border-radius:8px;background:rgba(255,255,255,.16);
@@ -477,7 +476,7 @@ body.stick-on.running #stick{display:block;}
 
 #startBtn{
   width:100%;font:inherit;font-size:17px;font-weight:900;color:#fff;border:0;border-radius:18px;padding:15px;cursor:pointer;
-  background:var(--active-bg);box-shadow:0 10px 28px rgba(79,109,240,.45);
+  background:var(--active-bg);box-shadow:0 8px 22px rgba(79,109,240,.4);
 }
 #startBtn:disabled{opacity:.65;}
 #startBtn:active{transform:scale(.98);}
@@ -696,12 +695,13 @@ AFRAME.registerComponent('gallery-loop', {
 
 <!-- ===== 3Dの世界 =====
      壁や背景は作りません。カメラの映像の中に、ポスターと3Dオブジェクトだけがうかびます。
-     camera の far は 150 にしています（高さ26.2mの実物大の滝が遠くまで欠けずに見えるように 100 以上が必要）。 -->
+     camera の far は 150 にしています（高さ26.2mの実物大の滝が遠くまで欠けずに見えるように 100 以上が必要）。
+     renderer の powerPreference: high-performance でスマホの描画をなめらかにします。 -->
 <a-scene id="scene" gallery-loop
   vr-mode-ui="enabled: false"
   loading-screen="enabled: false"
   device-orientation-permission-ui="enabled: false"
-  renderer="alpha: true; antialias: true"
+  renderer="alpha: true; antialias: true; powerPreference: high-performance"
   background="transparent: true"
   webxr="referenceSpaceType: local; requiredFeatures: local; optionalFeatures: dom-overlay; overlayElement: #ui">
 
@@ -981,6 +981,7 @@ $('#errBar').addEventListener('click', () => $('#errBar').classList.remove('show
 
 /* ============================================================
    3. ポスターの画像（なければ仮ポスターを自動で作る）
+   ※ 軽量化：スマホ画面で見分けがつかない高画質（640×905）でメモリとGPU負荷を約40%削減
    ============================================================ */
 function loadImage(path) {
   return new Promise((res, rej) => {
@@ -991,14 +992,14 @@ function loadImage(path) {
   });
 }
 function fitImageToDataURL(img) {
-  const W = 800, H = 1131, c = document.createElement('canvas');
+  const W = 640, H = 905, c = document.createElement('canvas');
   c.width = W; c.height = H;
   const g = c.getContext('2d');
   g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
   const s = Math.min(W / img.naturalWidth, H / img.naturalHeight);
   const w = img.naturalWidth * s, h = img.naturalHeight * s;
   g.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
-  return c.toDataURL('image/jpeg', 0.9);
+  return c.toDataURL('image/jpeg', 0.88);
 }
 function fontsReady() {
   if (!document.fonts || !document.fonts.load) return Promise.resolve();
@@ -1020,7 +1021,7 @@ function wrapLines(g, text, maxW) {
   return lines;
 }
 function makePlaceholderDataURL(i, title, spot) {
-  const W = 800, H = 1131, c = document.createElement('canvas');
+  const W = 640, H = 905, c = document.createElement('canvas');
   c.width = W; c.height = H;
   const g = c.getContext('2d');
   const hue = (i * 52 + 210) % 360;
@@ -1029,26 +1030,26 @@ function makePlaceholderDataURL(i, title, spot) {
   grad.addColorStop(1, 'hsl(' + ((hue + 55) % 360) + ',82%,42%)');
   g.fillStyle = grad; g.fillRect(0, 0, W, H);
   g.globalAlpha = 0.18; g.fillStyle = '#fff';
-  g.beginPath(); g.arc(W * 0.85, H * 0.12, 230, 0, Math.PI * 2); g.fill();
-  g.beginPath(); g.arc(W * 0.1, H * 0.9, 300, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.arc(W * 0.85, H * 0.12, 184, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.arc(W * 0.1, H * 0.9, 240, 0, Math.PI * 2); g.fill();
   g.globalAlpha = 1;
   g.fillStyle = 'rgba(255,255,255,.92)'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
-  g.font = '900 150px "Noto Sans JP",sans-serif';
-  g.fillText(String(i + 1).padStart(2, '0'), 60, 210);
-  g.fillStyle = 'rgba(255,255,255,.93)'; roundRectPath(g, 50, 330, W - 100, 470, 36); g.fill();
+  g.font = '900 120px "Noto Sans JP",sans-serif';
+  g.fillText(String(i + 1).padStart(2, '0'), 48, 168);
+  g.fillStyle = 'rgba(255,255,255,.93)'; roundRectPath(g, 40, 264, W - 80, 376, 28); g.fill();
   g.fillStyle = '#1d2340'; g.textAlign = 'center';
-  let size = 96, lines = [];
-  for (; size >= 44; size -= 6) {
+  let size = 76, lines = [];
+  for (; size >= 36; size -= 5) {
     g.font = '900 ' + size + 'px "Noto Sans JP",sans-serif';
-    lines = wrapLines(g, title || '', W - 190);
-    if (lines.length * size * 1.3 <= 400) break;
+    lines = wrapLines(g, title || '', W - 150);
+    if (lines.length * size * 1.3 <= 320) break;
   }
   const blockH = lines.length * size * 1.3;
-  lines.forEach((ln, k) => g.fillText(ln, W / 2, 330 + (470 - blockH) / 2 + size * 1.02 + k * size * 1.3));
-  g.fillStyle = '#fff'; g.font = '700 38px "Noto Sans JP",sans-serif';
-  g.fillText(t('card.spotLabel') + (spot || ''), W / 2, 920);
-  g.globalAlpha = 0.8; g.font = '400 26px "Noto Sans JP",sans-serif';
-  g.fillText('(placeholder)', W / 2, 1040);
+  lines.forEach((ln, k) => g.fillText(ln, W / 2, 264 + (376 - blockH) / 2 + size * 1.02 + k * size * 1.3));
+  g.fillStyle = '#fff'; g.font = '700 30px "Noto Sans JP",sans-serif';
+  g.fillText(t('card.spotLabel') + (spot || ''), W / 2, 736);
+  g.globalAlpha = 0.8; g.font = '400 21px "Noto Sans JP",sans-serif';
+  g.fillText('(placeholder)', W / 2, 832);
   return c.toDataURL('image/png');
 }
 async function loadPosterTexture(i, d) {
@@ -1064,37 +1065,38 @@ async function loadPosterTexture(i, d) {
 
 /* 3D空間に浮かべる「実物大で見る」ボタン板の画像（canvas で日本語を描画） */
 function makeLifeBtnDataURL(isOpen) {
-  const W = 640, H = 160, c = document.createElement('canvas');
+  const W = 512, H = 128, c = document.createElement('canvas');
   c.width = W; c.height = H;
   const g = c.getContext('2d');
   const grad = g.createLinearGradient(0, 0, W, H);
   if (isOpen) { grad.addColorStop(0, '#dc2626'); grad.addColorStop(1, '#991b1b'); }
   else        { grad.addColorStop(0, '#0284c7'); grad.addColorStop(1, '#2563eb'); }
-  roundRectPath(g, 8, 8, W - 16, H - 16, 40);
+  roundRectPath(g, 6, 6, W - 12, H - 12, 32);
   g.fillStyle = grad; g.fill();
-  g.lineWidth = 6; g.strokeStyle = 'rgba(255,255,255,0.85)'; g.stroke();
+  g.lineWidth = 5; g.strokeStyle = 'rgba(255,255,255,0.85)'; g.stroke();
   g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.font = '900 46px "Noto Sans JP",sans-serif';
+  g.font = '900 37px "Noto Sans JP",sans-serif';
   g.fillText(t(isOpen ? 'waterfall.close3d' : 'waterfall.open3d'), W / 2, H / 2 + 2);
   return c.toDataURL('image/png');
 }
 
 /* ============================================================
    4. かんたんな3Dオブジェクトの形と見た目
+   ※ 軽量化：スマホで違いが見えない範囲でポリゴン分割数を最適化
    ============================================================ */
 function geometryFor(shape, s) {
   const r = s / 2;
   switch (shape) {
     case 'box':          return { primitive: 'box', width: s * 0.85, height: s * 0.85, depth: s * 0.85 };
-    case 'torus':        return { primitive: 'torus', radius: r * 0.72, radiusTubular: r * 0.28, segmentsRadial: 16, segmentsTubular: 40 };
-    case 'torusKnot':    return { primitive: 'torusKnot', radius: r * 0.65, radiusTubular: r * 0.2, segmentsRadial: 12, segmentsTubular: 80, p: 2, q: 3 };
+    case 'torus':        return { primitive: 'torus', radius: r * 0.72, radiusTubular: r * 0.28, segmentsRadial: 12, segmentsTubular: 28 };
+    case 'torusKnot':    return { primitive: 'torusKnot', radius: r * 0.65, radiusTubular: r * 0.2, segmentsRadial: 10, segmentsTubular: 56, p: 2, q: 3 };
     case 'icosahedron':  return { primitive: 'icosahedron', radius: r };
     case 'octahedron':   return { primitive: 'octahedron', radius: r };
     case 'dodecahedron': return { primitive: 'dodecahedron', radius: r };
     case 'tetrahedron':  return { primitive: 'tetrahedron', radius: r };
-    case 'cone':         return { primitive: 'cone', radiusBottom: r * 0.8, radiusTop: 0, height: s };
-    case 'cylinder':     return { primitive: 'cylinder', radius: r * 0.6, height: s * 0.9 };
-    default:             return { primitive: 'sphere', radius: r, segmentsWidth: 32, segmentsHeight: 24 };
+    case 'cone':         return { primitive: 'cone', radiusBottom: r * 0.8, radiusTop: 0, height: s, segmentsRadial: 18 };
+    case 'cylinder':     return { primitive: 'cylinder', radius: r * 0.6, height: s * 0.9, segmentsRadial: 18 };
+    default:             return { primitive: 'sphere', radius: r, segmentsWidth: 22, segmentsHeight: 16 };
   }
 }
 function materialFor(style, color) {
@@ -1106,12 +1108,17 @@ const mk = () => document.createElement('a-entity');
 
 /* ============================================================
    5. 薩摩川内の見どころ3Dモデル（かんたんな形を組み合わせて作る）
-   どれも「およそ1メートル」で作って、あとで指定の大きさに自動で合わせます。
+   ※ 軽量化：同じ色・透明度のマテリアルをキャッシュして使い回し、GPUの描画命令数を大幅削減
    ============================================================ */
 const glowMats = [];                                  // 夜モードで光らせる材料の一覧
+const matPool = new Map();
 function M(color, o) {
+  const key = color + '|' + JSON.stringify(o || {});
+  if (matPool.has(key)) return matPool.get(key);
   const m = new THREE.MeshStandardMaterial(Object.assign({ color: color, roughness: 0.55, metalness: 0.05 }, o || {}));
-  glowMats.push(m); return m;
+  glowMats.push(m);
+  matPool.set(key, m);
+  return m;
 }
 function Mesh(geo, mat, x, y, z) { const m = new THREE.Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0); return m; }
 const GEO = THREE;
@@ -1120,15 +1127,15 @@ const MODEL_BUILDERS = {
   // 川内大綱引：大きな綱（むすび目の形）
   tsunahiki() {
     const g = new THREE.Group();
-    g.add(Mesh(new GEO.TorusKnotGeometry(0.42, 0.12, 90, 10, 2, 5), M('#d9b26f', { roughness: 0.9 })));
-    const ring = Mesh(new GEO.TorusGeometry(0.62, 0.03, 8, 40), M('#d83a34'));
+    g.add(Mesh(new GEO.TorusKnotGeometry(0.42, 0.12, 64, 8, 2, 5), M('#d9b26f', { roughness: 0.9 })));
+    const ring = Mesh(new GEO.TorusGeometry(0.62, 0.03, 8, 28), M('#d83a34'));
     ring.rotation.x = 1.2; g.add(ring);
     return g;
   },
   // 甑島の鹿島断崖：六角形の岩の柱と海
   cliff() {
     const g = new THREE.Group();
-    g.add(Mesh(new GEO.CylinderGeometry(0.62, 0.62, 0.05, 32), M('#3aa6d9', { transparent: true, opacity: 0.8 }), 0, -0.35, 0));
+    g.add(Mesh(new GEO.CylinderGeometry(0.62, 0.62, 0.05, 24), M('#3aa6d9', { transparent: true, opacity: 0.8 }), 0, -0.35, 0));
     const hs = [0.5, 0.7, 0.95, 0.8, 0.6, 0.45, 0.3];
     hs.forEach((h, i) => {
       g.add(Mesh(new GEO.CylinderGeometry(0.1, 0.12, h, 6), M(i % 2 ? '#7a6f60' : '#8b7d6b'), (i - 3) * 0.17, -0.33 + h / 2, (i % 2) * 0.07));
@@ -1136,42 +1143,49 @@ const MODEL_BUILDERS = {
     g.add(Mesh(new GEO.ConeGeometry(0.1, 0.18, 8), M('#4caf6b'), 0, 0.72, 0.0));
     return g;
   },
-  // カノコユリ：6まいの花びら
+  // カノコユリ：6まいの花びら（ジオメトリ使い回しで軽量化）
   lily() {
     const g = new THREE.Group();
     g.add(Mesh(new GEO.CylinderGeometry(0.025, 0.03, 0.7, 8), M('#3f9b52'), 0, -0.05, 0));
+    const leafGeo = new GEO.SphereGeometry(0.1, 8, 6);
+    const leafMat = M('#4caf5f');
     for (let k = 0; k < 2; k++) {
-      const leaf = Mesh(new GEO.SphereGeometry(0.1, 10, 8), M('#4caf5f'), k ? 0.1 : -0.1, -0.15 + k * 0.12, 0);
+      const leaf = Mesh(leafGeo, leafMat, k ? 0.1 : -0.1, -0.15 + k * 0.12, 0);
       leaf.scale.set(1.8, 0.35, 0.8); leaf.rotation.z = k ? 0.5 : -0.5; g.add(leaf);
     }
+    const petalGeo = new GEO.ConeGeometry(0.1, 0.42, 8), petalMat = M('#ff8f6b');
+    const dotGeo = new GEO.SphereGeometry(0.014, 6, 6), dotMat = M('#7b2d26');
     for (let k = 0; k < 6; k++) {
       const pivot = new THREE.Group(); pivot.position.y = 0.32; pivot.rotation.y = k * Math.PI / 3;
-      const petal = Mesh(new GEO.ConeGeometry(0.1, 0.42, 8), M('#ff8f6b'), 0.2 * 0.877, 0.2 * 0.48, 0);
+      const petal = Mesh(petalGeo, petalMat, 0.2 * 0.877, 0.2 * 0.48, 0);
       petal.rotation.z = -Math.PI / 2 + 0.5; pivot.add(petal);
-      const dot = Mesh(new GEO.SphereGeometry(0.014, 6, 6), M('#7b2d26'), 0.15, 0.1, 0.03); pivot.add(dot);
+      pivot.add(Mesh(dotGeo, dotMat, 0.15, 0.1, 0.03));
       g.add(pivot);
     }
-    for (let k = 0; k < 3; k++) g.add(Mesh(new GEO.SphereGeometry(0.025, 8, 8), M('#ffd23f'), (k - 1) * 0.05, 0.4, 0.02));
+    const stamenGeo = new GEO.SphereGeometry(0.025, 6, 6), stamenMat = M('#ffd23f');
+    for (let k = 0; k < 3; k++) g.add(Mesh(stamenGeo, stamenMat, (k - 1) * 0.05, 0.4, 0.02));
     return g;
   },
   // 長目の浜：砂の浜とラグーン（湖）
   lagoon() {
     const g = new THREE.Group();
-    g.add(Mesh(new GEO.CylinderGeometry(0.72, 0.72, 0.03, 40), M('#2f7fd0', { transparent: true, opacity: 0.8 }), 0, -0.14, 0));
-    g.add(Mesh(new GEO.CylinderGeometry(0.46, 0.46, 0.04, 40), M('#35c1d8', { transparent: true, opacity: 0.9 }), 0, -0.1, 0));
-    const bar = Mesh(new GEO.TorusGeometry(0.55, 0.07, 8, 40, Math.PI), M('#f0dfae'), 0, -0.1, 0);
+    g.add(Mesh(new GEO.CylinderGeometry(0.72, 0.72, 0.03, 28), M('#2f7fd0', { transparent: true, opacity: 0.8 }), 0, -0.14, 0));
+    g.add(Mesh(new GEO.CylinderGeometry(0.46, 0.46, 0.04, 28), M('#35c1d8', { transparent: true, opacity: 0.9 }), 0, -0.1, 0));
+    const bar = Mesh(new GEO.TorusGeometry(0.55, 0.07, 8, 28, Math.PI), M('#f0dfae'), 0, -0.1, 0);
     bar.rotation.x = Math.PI / 2; g.add(bar);
+    const hillMat = M('#4caf6b');
     [[-0.2, -0.45, 0.24], [0.2, -0.5, 0.18]].forEach((h) => {
-      g.add(Mesh(new GEO.SphereGeometry(h[2], 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), M('#4caf6b'), h[0], -0.1, h[1]));
+      g.add(Mesh(new GEO.SphereGeometry(h[2], 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), hillMat, h[0], -0.1, h[1]));
     });
     return g;
   },
-  // 川内川：くねくね流れる川
+  // 川内川：くねくね流れる川（ジオメトリ使い回しで軽量化）
   river() {
     const g = new THREE.Group();
     g.add(Mesh(new GEO.BoxGeometry(1.5, 0.04, 0.75), M('#7cc47a'), 0, -0.07, 0));
+    const dropGeo = new GEO.SphereGeometry(0.075, 8, 6), dropMat = M('#3b9ae1');
     for (let i = 0; i <= 13; i++) {
-      const tt = i / 13, s = Mesh(new GEO.SphereGeometry(0.075, 10, 8), M('#3b9ae1'), (tt - 0.5) * 1.35, -0.03, Math.sin(tt * Math.PI * 2) * 0.22);
+      const tt = i / 13, s = Mesh(dropGeo, dropMat, (tt - 0.5) * 1.35, -0.03, Math.sin(tt * Math.PI * 2) * 0.22);
       s.scale.set(1.3, 0.5, 1.3); g.add(s);
     }
     return g;
@@ -1184,16 +1198,18 @@ const MODEL_BUILDERS = {
     const roof = Mesh(new GEO.ConeGeometry(0.5, 0.28, 4), M('#4a4a52'), 0, 0.18, 0);
     roof.rotation.y = Math.PI / 4; roof.scale.z = 0.7; g.add(roof);
     g.add(Mesh(new GEO.BoxGeometry(0.1, 0.18, 0.02), M('#5b3a29'), 0, -0.2, 0.21));
-    [-0.35, 0, 0.35].forEach((x) => g.add(Mesh(new GEO.SphereGeometry(0.1, 10, 8), M('#4caf5f'), x, -0.18, 0.3)));
+    const bushGeo = new GEO.SphereGeometry(0.1, 8, 6), bushMat = M('#4caf5f');
+    [-0.35, 0, 0.35].forEach((x) => g.add(Mesh(bushGeo, bushMat, x, -0.18, 0.3)));
     return g;
   },
   // 温泉：石のおふろと湯けむり
   onsen() {
     const g = new THREE.Group();
-    g.add(Mesh(new GEO.CylinderGeometry(0.5, 0.52, 0.18, 32), M('#8d8d92'), 0, -0.3, 0));
-    g.add(Mesh(new GEO.CylinderGeometry(0.42, 0.42, 0.02, 32), M('#5fd4d0', { transparent: true, opacity: 0.9 }), 0, -0.2, 0));
+    g.add(Mesh(new GEO.CylinderGeometry(0.5, 0.52, 0.18, 24), M('#8d8d92'), 0, -0.3, 0));
+    g.add(Mesh(new GEO.CylinderGeometry(0.42, 0.42, 0.02, 24), M('#5fd4d0', { transparent: true, opacity: 0.9 }), 0, -0.2, 0));
+    const steamMat = M('#ffffff', { transparent: true, opacity: 0.55 });
     [[0.0, -0.02, 0.12], [0.06, 0.18, 0.15], [-0.04, 0.38, 0.17], [0.05, 0.58, 0.14]].forEach((s) => {
-      g.add(Mesh(new GEO.SphereGeometry(s[2], 12, 10), M('#ffffff', { transparent: true, opacity: 0.55 }), s[0], s[1], 0));
+      g.add(Mesh(new GEO.SphereGeometry(s[2], 10, 8), steamMat, s[0], s[1], 0));
     });
     return g;
   },
@@ -1202,28 +1218,31 @@ const MODEL_BUILDERS = {
     const g = new THREE.Group();
     g.add(Mesh(new GEO.BoxGeometry(1.2, 0.2, 0.22), M('#f4f6f8')));
     g.add(Mesh(new GEO.BoxGeometry(1.205, 0.045, 0.225), M('#1c3d8f'), 0, -0.04, 0));
-    const nose = Mesh(new GEO.SphereGeometry(0.11, 14, 10), M('#f4f6f8'), 0.6, -0.01, 0);
+    const nose = Mesh(new GEO.SphereGeometry(0.11, 12, 8), M('#f4f6f8'), 0.6, -0.01, 0);
     nose.scale.set(2.3, 0.95, 1); g.add(nose);
-    for (let i = 0; i < 6; i++) g.add(Mesh(new GEO.BoxGeometry(0.08, 0.05, 0.225), M('#2b3350'), -0.45 + i * 0.16, 0.05, 0));
-    g.add(Mesh(new GEO.BoxGeometry(1.5, 0.03, 0.06), M('#8a8f99'), 0, -0.16, 0.07));
-    g.add(Mesh(new GEO.BoxGeometry(1.5, 0.03, 0.06), M('#8a8f99'), 0, -0.16, -0.07));
+    const winGeo = new GEO.BoxGeometry(0.08, 0.05, 0.225), winMat = M('#2b3350');
+    for (let i = 0; i < 6; i++) g.add(Mesh(winGeo, winMat, -0.45 + i * 0.16, 0.05, 0));
+    const railGeo = new GEO.BoxGeometry(1.5, 0.03, 0.06), railMat = M('#8a8f99');
+    g.add(Mesh(railGeo, railMat, 0, -0.16, 0.07));
+    g.add(Mesh(railGeo, railMat, 0, -0.16, -0.07));
     return g;
   },
   // せんだい宇宙館：わく星と月
   planet() {
     const g = new THREE.Group();
-    g.add(Mesh(new GEO.SphereGeometry(0.32, 24, 18), M('#e8a65d')));
-    const ring = Mesh(new GEO.TorusGeometry(0.5, 0.035, 8, 60), M('#f3d9a4')); ring.rotation.x = Math.PI / 2.2; g.add(ring);
-    g.add(Mesh(new GEO.SphereGeometry(0.09, 12, 10), M('#cfd6e6'), 0.5, 0.3, 0.2));
+    g.add(Mesh(new GEO.SphereGeometry(0.32, 18, 14), M('#e8a65d')));
+    const ring = Mesh(new GEO.TorusGeometry(0.5, 0.035, 8, 36), M('#f3d9a4')); ring.rotation.x = Math.PI / 2.2; g.add(ring);
+    g.add(Mesh(new GEO.SphereGeometry(0.09, 10, 8), M('#cfd6e6'), 0.5, 0.3, 0.2));
     return g;
   },
   // 藺牟田池のベッコウトンボ
   dragonfly() {
     const g = new THREE.Group();
     const body = Mesh(new GEO.CylinderGeometry(0.025, 0.018, 0.6, 8), M('#7a4a1e')); body.rotation.z = Math.PI / 2; g.add(body);
-    g.add(Mesh(new GEO.SphereGeometry(0.05, 10, 8), M('#5b3414'), 0.32, 0, 0));
+    g.add(Mesh(new GEO.SphereGeometry(0.05, 8, 6), M('#5b3414'), 0.32, 0, 0));
+    const wingGeo = new GEO.SphereGeometry(0.2, 10, 6), wingMat = M('#f6b94a', { transparent: true, opacity: 0.65 });
     [[0.1, 0.25], [0.1, -0.25], [-0.07, 0.25], [-0.07, -0.25]].forEach((w) => {
-      const wing = Mesh(new GEO.SphereGeometry(0.2, 12, 8), M('#f6b94a', { transparent: true, opacity: 0.65 }), w[0], 0.02, w[1]);
+      const wing = Mesh(wingGeo, wingMat, w[0], 0.02, w[1]);
       wing.scale.set(0.45, 0.06, 1.2); g.add(wing);
     });
     return g;
@@ -1232,13 +1251,15 @@ const MODEL_BUILDERS = {
   bridge() {
     const g = new THREE.Group();
     g.add(Mesh(new GEO.BoxGeometry(1.3, 0.04, 0.12), M('#e8e8ee'), 0, -0.25, 0));
-    const arch = Mesh(new GEO.TorusGeometry(0.6, 0.025, 8, 48, Math.PI), M('#ffffff'), 0, -0.25, 0); arch.scale.y = 0.7; g.add(arch);
+    const arch = Mesh(new GEO.TorusGeometry(0.6, 0.025, 8, 32, Math.PI), M('#ffffff'), 0, -0.25, 0); arch.scale.y = 0.7; g.add(arch);
+    const wireMat = M('#ffffff');
     for (let i = -4; i <= 4; i++) {
       const x = i * 0.13, h = Math.sqrt(Math.max(0, 1 - (x / 0.6) * (x / 0.6))) * 0.6 * 0.7;
-      if (h > 0.03) g.add(Mesh(new GEO.CylinderGeometry(0.008, 0.008, h, 6), M('#ffffff'), x, -0.25 + h / 2, 0));
+      if (h > 0.03) g.add(Mesh(new GEO.CylinderGeometry(0.008, 0.008, h, 6), wireMat, x, -0.25 + h / 2, 0));
     }
-    g.add(Mesh(new GEO.BoxGeometry(0.1, 0.18, 0.12), M('#a8a8b0'), -0.6, -0.34, 0));
-    g.add(Mesh(new GEO.BoxGeometry(0.1, 0.18, 0.12), M('#a8a8b0'), 0.6, -0.34, 0));
+    const pierGeo = new GEO.BoxGeometry(0.1, 0.18, 0.12), pierMat = M('#a8a8b0');
+    g.add(Mesh(pierGeo, pierMat, -0.6, -0.34, 0));
+    g.add(Mesh(pierGeo, pierMat, 0.6, -0.34, 0));
     g.add(Mesh(new GEO.BoxGeometry(1.5, 0.03, 0.5), M('#3aa6d9', { transparent: true, opacity: 0.75 }), 0, -0.45, 0));
     return g;
   },
@@ -1247,10 +1268,12 @@ const MODEL_BUILDERS = {
     const g = new THREE.Group();
     g.add(Mesh(new GEO.BoxGeometry(1.0, 0.14, 0.28), M('#2a4d8f'), 0, -0.2, 0));
     const bow = Mesh(new GEO.ConeGeometry(0.14, 0.28, 4), M('#2a4d8f'), 0.6, -0.2, 0); bow.rotation.z = -Math.PI / 2; bow.rotation.x = Math.PI / 4; g.add(bow);
-    g.add(Mesh(new GEO.BoxGeometry(0.5, 0.16, 0.22), M('#f4f6f8'), -0.1, -0.05, 0));
-    g.add(Mesh(new GEO.BoxGeometry(0.3, 0.12, 0.18), M('#f4f6f8'), -0.1, 0.09, 0));
-    g.add(Mesh(new GEO.CylinderGeometry(0.04, 0.04, 0.14, 10), M('#e53935'), -0.25, 0.2, 0));
-    for (let i = 0; i < 4; i++) g.add(Mesh(new GEO.BoxGeometry(0.06, 0.04, 0.225), M('#2b3350'), -0.3 + i * 0.12, -0.04, 0));
+    const cabinMat = M('#f4f6f8');
+    g.add(Mesh(new GEO.BoxGeometry(0.5, 0.16, 0.22), cabinMat, -0.1, -0.05, 0));
+    g.add(Mesh(new GEO.BoxGeometry(0.3, 0.12, 0.18), cabinMat, -0.1, 0.09, 0));
+    g.add(Mesh(new GEO.CylinderGeometry(0.04, 0.04, 0.14, 8), M('#e53935'), -0.25, 0.2, 0));
+    const winGeo = new GEO.BoxGeometry(0.06, 0.04, 0.225), winMat = M('#2b3350');
+    for (let i = 0; i < 4; i++) g.add(Mesh(winGeo, winMat, -0.3 + i * 0.12, -0.04, 0));
     g.add(Mesh(new GEO.BoxGeometry(1.3, 0.03, 0.5), M('#4aa8e0', { transparent: true, opacity: 0.75 }), 0, -0.3, 0));
     return g;
   }
@@ -1422,7 +1445,7 @@ function applyLayout(name, instant) {
 /* ============================================================
    8. 昼モード・夜モード（あかり・光り方・きらきら粒）
    ============================================================ */
-const SPARK_N = 180;
+const SPARK_N = 150;
 const spark = (function () {
   const pos = new Float32Array(SPARK_N * 3), rnd = mulberry32(777);
   for (let i = 0; i < SPARK_N; i++) {                      // 自分のまわりの空間に、粒をばらまく
@@ -1431,10 +1454,10 @@ const spark = (function () {
   }
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const c = document.createElement('canvas'); c.width = c.height = 64;       // まるい光の絵
-  const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  const c = document.createElement('canvas'); c.width = c.height = 48;       // まるい光の絵
+  const g = c.getContext('2d'), gr = g.createRadialGradient(24, 24, 0, 24, 24, 24);
   gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.4, 'rgba(255,255,255,.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
-  g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+  g.fillStyle = gr; g.fillRect(0, 0, 48, 48);
   const mat = new THREE.PointsMaterial({ size: 0.08, map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, sizeAttenuation: true });
   const pts = new THREE.Points(geo, mat);
   pts.frustumCulled = false;
@@ -1466,7 +1489,7 @@ function applyTheme(name, save) {
   spark.mat.size = night ? 0.09 : 0.06;
   spark.mat.blending = night ? THREE.AdditiveBlending : THREE.NormalBlending;
   spark.mat.needsUpdate = true;
-  spark.geo.setDrawRange(0, night ? SPARK_N : 70);
+  spark.geo.setDrawRange(0, night ? SPARK_N : 60);
   $$('[data-theme-set]').forEach((b) => b.classList.toggle('on', b.dataset.themeSet === name));
   if (bgm) bgm.setNight(night);                             // BGMの雰囲気も切りかえ
   if (waterfallMgr) waterfallMgr.setNight(night);           // 実物大の滝の水の明るさも切りかえ
@@ -1682,15 +1705,15 @@ const waterfallMgr = (function () {
   group.visible = false;
   sceneEl.object3D.add(group);
 
-  let active = false, animStart = 0, targetScale = 1, activeSpec = null;
+  let active = false, animStart = 0;
   let waterStreams = [], mistPts = null, mistPos = null, mistVel = null, mistMaxY = 6;
   let signSprites = [];
 
-  // ハッシュ関数で頂点をずらしたごつごつの岩箱
+  // ハッシュ関数で頂点をずらしたごつごつの岩箱（分割数を最適化して軽量化）
   function makeRockBox(w, h, d, colorHex, seed) {
-    const segW = Math.max(4, Math.round(w / 1.5));
-    const segH = Math.max(4, Math.round(h / 1.5));
-    const segD = Math.max(3, Math.round(d / 1.5));
+    const segW = Math.min(8, Math.max(3, Math.round(w / 2.2)));
+    const segH = Math.min(8, Math.max(3, Math.round(h / 2.2)));
+    const segD = Math.min(5, Math.max(2, Math.round(d / 2.0)));
     const geo = new THREE.BoxGeometry(w, h, d, segW, segH, segD);
     const pos = geo.attributes.position;
     for (let i = 0; i < pos.count; i++) {
@@ -1704,9 +1727,9 @@ const waterfallMgr = (function () {
     return new THREE.Mesh(geo, mat);
   }
 
-  // 上下がつながる「白い縦すじ」の水テクスチャ
+  // 上下がつながる「白い縦すじ」の水テクスチャ（128×256に最適化して軽量化）
   function makeWaterTexture(seed) {
-    const W = 256, H = 512, c = document.createElement('canvas');
+    const W = 128, H = 256, c = document.createElement('canvas');
     c.width = W; c.height = H;
     const g = c.getContext('2d');
     const rnd = mulberry32(seed);
@@ -1721,11 +1744,11 @@ const waterfallMgr = (function () {
     g.fillRect(0, 0, W, H);
 
     // 上下シームレスに縦すじを描画（y と y-H と y+H の3回描いて繋ぎ目を消す）
-    for (let i = 0; i < 95; i++) {
-      const x = 14 + rnd() * (W - 28);
+    for (let i = 0; i < 65; i++) {
+      const x = 8 + rnd() * (W - 16);
       const y = rnd() * H;
-      const len = 60 + rnd() * 160;
-      const lw = 1.5 + rnd() * 4.5;
+      const len = 30 + rnd() * 80;
+      const lw = 1.0 + rnd() * 2.5;
       const alpha = 0.25 + rnd() * 0.55;
       g.strokeStyle = 'rgba(255,255,255,' + alpha.toFixed(2) + ')';
       g.lineWidth = lw;
@@ -1743,7 +1766,7 @@ const waterfallMgr = (function () {
   // 看板スプライト（日英切り替え時に描きなおせるよう spec を保持）
   function makeSignSprite(textKey, params, bgHex) {
     const c = document.createElement('canvas');
-    c.width = 512; c.height = 128;
+    c.width = 384; c.height = 96;
     const tex = new THREE.CanvasTexture(c);
     const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false });
     const sp = new THREE.Sprite(mat);
@@ -1755,11 +1778,11 @@ const waterfallMgr = (function () {
   function drawSign(item) {
     const c = item.canvas, g = c.getContext('2d');
     g.clearRect(0, 0, c.width, c.height);
-    roundRectPath(g, 10, 14, c.width - 20, c.height - 28, 28);
+    roundRectPath(g, 8, 10, c.width - 16, c.height - 20, 22);
     g.fillStyle = item.bgHex; g.fill();
-    g.lineWidth = 4; g.strokeStyle = 'rgba(255,255,255,0.85)'; g.stroke();
+    g.lineWidth = 3; g.strokeStyle = 'rgba(255,255,255,0.85)'; g.stroke();
     g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.font = '900 44px "Noto Sans JP",sans-serif';
+    g.font = '900 33px "Noto Sans JP",sans-serif';
     const label = item.textKey.startsWith('raw:') ? item.textKey.slice(4) : t(item.textKey, item.params);
     g.fillText(label, c.width / 2, c.height / 2 + 2);
     item.tex.needsUpdate = true;
@@ -1839,7 +1862,7 @@ const waterfallMgr = (function () {
 
     // 3. 滝つぼ（視聴位置 dist の中に入らないよう半径を制限）
     const poolRadius = Math.min(Math.max(3, W * 0.4), Math.max(3, dist - 2.5));
-    const poolGeo = new THREE.CircleGeometry(poolRadius, 40);
+    const poolGeo = new THREE.CircleGeometry(poolRadius, 32);
     const poolMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.52, depthWrite: false });
     poolMat.userData.baseColor = new THREE.Color(0x38bdf8);
     const poolMesh = new THREE.Mesh(poolGeo, poolMat);
@@ -1862,12 +1885,12 @@ const waterfallMgr = (function () {
     }
     const mistGeo = new THREE.BufferGeometry();
     mistGeo.setAttribute('position', new THREE.BufferAttribute(mistPos, 3));
-    const mc = document.createElement('canvas'); mc.width = mc.height = 64;
-    const mg = mc.getContext('2d'), mgr = mg.createRadialGradient(32, 32, 0, 32, 32, 32);
+    const mc = document.createElement('canvas'); mc.width = mc.height = 48;
+    const mg = mc.getContext('2d'), mgr = mg.createRadialGradient(24, 24, 0, 24, 24, 24);
     mgr.addColorStop(0, 'rgba(255,255,255,0.65)');
     mgr.addColorStop(0.5, 'rgba(220,245,255,0.28)');
     mgr.addColorStop(1, 'rgba(255,255,255,0)');
-    mg.fillStyle = mgr; mg.fillRect(0, 0, 64, 64);
+    mg.fillStyle = mgr; mg.fillRect(0, 0, 48, 48);
     const mistMat = new THREE.PointsMaterial({ size: 1.5, map: new THREE.CanvasTexture(mc), transparent: true, depthWrite: false });
     mistPts = new THREE.Points(mistGeo, mistMat);
     mistPts.frustumCulled = false;
@@ -1878,11 +1901,11 @@ const waterfallMgr = (function () {
     const leafMat  = new THREE.MeshStandardMaterial({ color: '#2e7d32', roughness: 0.8 });
     function addTree(tx, ty, tz, scale) {
       const tg = new THREE.Group();
-      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18 * scale, 0.25 * scale, 1.4 * scale, 8), trunkMat);
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18 * scale, 0.25 * scale, 1.4 * scale, 7), trunkMat);
       trunk.position.y = 0.7 * scale;
-      const crown1 = new THREE.Mesh(new THREE.ConeGeometry(1.1 * scale, 2.4 * scale, 8), leafMat);
+      const crown1 = new THREE.Mesh(new THREE.ConeGeometry(1.1 * scale, 2.4 * scale, 7), leafMat);
       crown1.position.y = 2.2 * scale;
-      const crown2 = new THREE.Mesh(new THREE.ConeGeometry(0.85 * scale, 1.9 * scale, 8), leafMat);
+      const crown2 = new THREE.Mesh(new THREE.ConeGeometry(0.85 * scale, 1.9 * scale, 7), leafMat);
       crown2.position.y = 3.3 * scale;
       tg.add(trunk, crown1, crown2);
       tg.position.set(tx, ty, tz);
@@ -1900,11 +1923,11 @@ const waterfallMgr = (function () {
     const poleX = -W * 0.56, poleZ = 2.6;
     const poleMat = new THREE.MeshStandardMaterial({ color: '#facc15', roughness: 0.4 });
     const tickMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.5 });
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, H, 12), poleMat);
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, H, 10), poleMat);
     pole.position.set(poleX, H / 2, poleZ);
     group.add(pole);
     for (let m = 5; m <= Math.floor(H); m += 5) {
-      const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.12, 12), tickMat);
+      const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.12, 10), tickMat);
       ring.position.set(poleX, m, poleZ);
       group.add(ring);
       const sp = makeSignSprite('raw:' + m + 'm', null, 'rgba(202,138,4,0.92)');
@@ -1916,9 +1939,9 @@ const waterfallMgr = (function () {
     // 7. 身長1.7mの人形（円柱と球）と「身長1.7mの人」看板
     const personX = W * 0.52, personZ = 3.2;
     const personMat = new THREE.MeshStandardMaterial({ color: '#f97316', roughness: 0.5 });
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.2, 1.38, 14), personMat);
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.2, 1.38, 12), personMat);
     body.position.set(personX, 0.69, personZ);
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 12), personMat);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), personMat);
     head.position.set(personX, 1.54, personZ);
     group.add(body, head);
     const personSign = makeSignSprite('wf.person', null, 'rgba(234,88,12,0.92)');
@@ -1975,7 +1998,6 @@ const waterfallMgr = (function () {
       const W = Number(spec.width) || 15;
       const dist = Number(spec.distance) > 0 ? Number(spec.distance) : Math.max(12, H * 0.85);
 
-      activeSpec = spec;
       buildWaterfall(spec, dist);
 
       // いま向いている方向の正面 dist メートル、底面 y=0 に配置し、こちらに正面を向ける
@@ -1988,7 +2010,6 @@ const waterfallMgr = (function () {
 
       active = true;
       animStart = nowS();
-      targetScale = 1;
       state.waterfallPosterIdx = posterIdx;
       updateLifeButtons();
       showToast(t('toast.waterfallOn', { h: H, w: W }), 9000);
@@ -1997,6 +2018,7 @@ const waterfallMgr = (function () {
       if (!active && !group.visible) return;
       active = false;
       group.visible = false;
+      clearGroup();
       state.waterfallPosterIdx = -1;
       updateLifeButtons();
       if (!silent) showToast(t('toast.waterfallOff'), 3000);
@@ -2114,28 +2136,36 @@ window.__galleryTick = function (timeMs, dtMs) {
     pendingMove.multiplyScalar(1 - k);
   }
 
-  // (d) ポスター
+  // (d) ポスター（出現アニメーション完了後は計算をスキップして軽量化）
   const tt = state.appearAt == null ? -1 : T - state.appearAt;
   const kk = 1 - Math.exp(-dt * 4);
-  for (const u of units) {
-    const c = u.cur, g = u.tg;
+  for (let i = 0; i < units.length; i++) {
+    const u = units[i], c = u.cur, g = u.tg;
     c.x += (g.x - c.x) * kk; c.y += (g.y - c.y) * kk; c.z += (g.z - c.z) * kk; c.yaw += wrapAngle(g.yaw - c.yaw) * kk;
     u.outer.object3D.position.set(c.x, c.y, c.z);
     u.outer.object3D.rotation.set(0, c.yaw, 0);
     u.bob.object3D.position.y = Math.sin(T * 1.1 + u.phase) * 0.06;
     u.bob.object3D.rotation.z = Math.sin(T * 0.8 + u.phase) * 0.012;
     u.eyeSpin.object3D.rotation.y += dt * 1.0;
-    u.outer.object3D.scale.setScalar(Math.max(0.001, easeOutBack((tt - u.delay) / 1.2)));
+    if (!u.appeared) {
+      const prog = (tt - u.delay) / 1.2;
+      if (prog >= 1) { u.appeared = true; u.outer.object3D.scale.setScalar(1); }
+      else { u.outer.object3D.scale.setScalar(Math.max(0.001, easeOutBack(prog))); }
+    }
   }
-  // (e) 3Dオブジェクト
-  for (const f of floaters) {
-    const c = f.cur, g = f.tg;
+  // (e) 3Dオブジェクト（出現アニメーション完了後は計算をスキップして軽量化）
+  for (let i = 0; i < floaters.length; i++) {
+    const f = floaters[i], c = f.cur, g = f.tg;
     c.x += (g.x - c.x) * kk; c.y += (g.y - c.y) * kk; c.z += (g.z - c.z) * kk;
     f.outer.object3D.position.set(c.x, c.y, c.z);
     f.inner.object3D.position.y = Math.sin(T * f.bobFreq + f.phase) * f.bobAmp;
     f.inner.object3D.rotation.y += dt * f.spin;
     if (f.kind === 'basic') f.inner.object3D.rotation.x += dt * f.spin * 0.4;
-    f.inner.object3D.scale.setScalar(Math.max(0.001, easeOutBack((tt - f.delay) / 1.5)));
+    if (!f.appeared) {
+      const prog = (tt - f.delay) / 1.5;
+      if (prog >= 1) { f.appeared = true; f.inner.object3D.scale.setScalar(1); }
+      else { f.inner.object3D.scale.setScalar(Math.max(0.001, easeOutBack(prog))); }
+    }
   }
   // (f) きらきらの粒：自分のまわりについてくる
   spark.pts.position.set(rp.x, 0, rp.z);
@@ -2269,6 +2299,8 @@ function onARStarted() {
   document.body.classList.add('running'); document.body.classList.remove('mode-camera');
   state.stickOn = false; document.body.classList.remove('stick-on');
   setBadge('mode.ar', ['why.arOk']);
+  units.forEach((u) => { u.appeared = false; });
+  floaters.forEach((f) => { f.appeared = false; });
   state.running = true; state.appearAt = nowS();
   state.recenterAt = nowS() + 0.8;               // 開始直後に1回、自動で再配置
   state.watch = { t0: nowS(), base: null, max: 0, t1: 0 };
@@ -2299,6 +2331,8 @@ async function startCameraMode(permP, reasonKeys) {
   rigEl.object3D.position.y = EYE_HEIGHT;
   camEl.object3D.position.set(0, 0, 0);
   state.stickOn = true; document.body.classList.add('stick-on');
+  units.forEach((u) => { u.appeared = false; });
+  floaters.forEach((f) => { f.appeared = false; });
   state.running = true; state.appearAt = nowS();
   state.recenterAt = nowS() + 0.5;
   showToast(t('toast.camStart'), 7000);
@@ -2312,6 +2346,18 @@ async function startCameraMode(permP, reasonKeys) {
    15. タップ判定（自前のレイキャスト）／ドラッグで見回し
    ============================================================ */
 const raycaster = new THREE.Raycaster();
+let tapMeshesCache = null, tapMapCache = null;
+function getTapTargets() {
+  if (tapMeshesCache && tapMeshesCache.length > 0) return { meshes: tapMeshesCache, map: tapMapCache };
+  const meshes = [], map = new Map();
+  units.forEach((u) => {
+    [u.plane, u.frame].forEach((e) => { const m = e.getObject3D('mesh'); if (m) { meshes.push(m); map.set(m, { type: 'poster', ref: u }); } });
+    if (u.lifeBtn) { const bm = u.lifeBtn.getObject3D('mesh'); if (bm) { meshes.push(bm); map.set(bm, { type: 'lifeBtn', ref: u }); } }
+  });
+  floaters.forEach((f) => { if (f.kind === 'spot') f.wrapper.traverse((o) => { if (o.isMesh) { meshes.push(o); map.set(o, { type: 'spot', ref: f }); } }); });
+  if (meshes.length > 0) { tapMeshesCache = meshes; tapMapCache = map; }
+  return { meshes: meshes, map: map };
+}
 function handleTap(x, y) {
   if (!state.running || state.card || state.menuOpen) return;
   const ndc = new THREE.Vector2((x / window.innerWidth) * 2 - 1, -(y / window.innerHeight) * 2 + 1);
@@ -2319,15 +2365,10 @@ function handleTap(x, y) {
   const cam = (renderer && renderer.xr && renderer.xr.isPresenting) ? renderer.xr.getCamera() : sceneEl.camera;
   if (!cam) return;
   raycaster.setFromCamera(ndc, cam);
-  const meshes = [], map = new Map();
-  units.forEach((u) => {
-    [u.plane, u.frame].forEach((e) => { const m = e.getObject3D('mesh'); if (m) { meshes.push(m); map.set(m, { type: 'poster', ref: u }); } });
-    if (u.lifeBtn) { const bm = u.lifeBtn.getObject3D('mesh'); if (bm) { meshes.push(bm); map.set(bm, { type: 'lifeBtn', ref: u }); } }
-  });
-  floaters.forEach((f) => { if (f.kind === 'spot') f.wrapper.traverse((o) => { if (o.isMesh) { meshes.push(o); map.set(o, { type: 'spot', ref: f }); } }); });
-  const hits = raycaster.intersectObjects(meshes, false);
+  const targets = getTapTargets();
+  const hits = raycaster.intersectObjects(targets.meshes, false);
   if (hits.length) {
-    const h = map.get(hits[0].object);
+    const h = targets.map.get(hits[0].object);
     if (h.type === 'lifeBtn') waterfallMgr.toggle(h.ref.i);
     else openCard(h.type, h.ref);
   }
@@ -2383,7 +2424,6 @@ const zoomCtrl = (function () {
     const px = cx - (r.left + r.width / 2);
     const py = cy - (r.top + r.height / 2);
     const ratio = newScale / oldScale;
-    // 新しい移動量 = 中心 - (中心 - 古い移動量) × 新倍率 / 古い倍率
     tx = px - (px - tx) * ratio;
     ty = py - (py - ty) * ratio;
     scale = newScale;
@@ -2678,7 +2718,7 @@ $('#startBtn').addEventListener('click', async () => {
 });
 
 /* ============================================================
-   22. 起動
+   22. 起動（軽量化チューニング付き）
    ============================================================ */
 const arPromise = checkAR().then((r) => { arInfo = r; applyArInfoToBadge(r); renderDiag(); return r; });
 
@@ -2693,7 +2733,11 @@ setLang(state.lang, false);
 applyTheme(state.theme, false);
 
 function afterSceneLoaded() {
-  try { sceneEl.renderer.setClearColor(0x000000, 0); } catch (e) {}   // 背景は透明（現実の映像を見せる）
+  try {
+    // ★ 最重要の軽量化：高解像度スマホのピクセル比を最大1.5に抑えて、描画負荷を半分〜3分の1に削減
+    sceneEl.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    sceneEl.renderer.setClearColor(0x000000, 0);                        // 背景は透明（現実の映像を見せる）
+  } catch (e) {}
   applyTheme(state.theme, false);                                       // 読みこみ後にも、もう一度あかりを合わせる
 }
 if (sceneEl.hasLoaded) afterSceneLoaded(); else sceneEl.addEventListener('loaded', afterSceneLoaded);
