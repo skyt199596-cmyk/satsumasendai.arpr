@@ -1,0 +1,2704 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>WebARポスターギャラリー</title>
+
+<!-- 文字（Noto Sans JP）を読み込みます。ネットにつながっていなくても、別の文字で表示されるだけで動きます -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<!-- 3Dの部品（A-Frame 1.5.0）。このまま変えないでください -->
+<script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+
+<!-- ============================================================
+     ★★★ ここが「設定エリア」です ★★★
+     生徒が書きかえるのは、基本的にこの四角の中だけ！
+     書きかえるときは「 ' ' 」や「 , 」を消さないように気をつけてね。
+     ※ 日本語は ja、英語は en のほうに書きます。
+     ============================================================ -->
+<script>
+/* ------------------------------------------------------------
+   (1) 展示会の名前（スタート画面に大きく出ます）
+   ------------------------------------------------------------ */
+const EXHIBITION_TITLE = { ja: '薩摩川内市 地域紹介ポスター展', en: 'Satsumasendai Local Poster Exhibition' };
+const EXHIBITION_SUB   = { ja: '高校生デザイン作品 WebARギャラリー', en: 'High School Design Works WebAR Gallery' };
+
+/* ------------------------------------------------------------
+   (2) ポスター一覧
+   1まいぶんが { ... }, のまとまりです。ふやすときは、まとまりごとコピーして
+   うしろに貼りつけてください（最後にも , を忘れずに）。
+     image       … 画像ファイルの名前（images フォルダの中に入れる）
+     title       … ポスターのタイトル          （title_en … 英語版）
+     spot        … 紹介しているスポット名      （spot_en … 英語版）
+     description … 解説文                      （description_en … 英語版）
+     map         … Googleマップの場所（任意。名前・緯度経度・共有URLのどれでもOK。空ならボタンを出さない）
+     lifeSize    … 実物大で見る設定（任意。藤本滝のように実物大を出したいポスターだけ書く）
+                   { height: 全体の高さm, upper: 上の段m, width: 横幅m, distance: 自分からの距離m(省略可) }
+   ※ 英語版（_en）を書かなかったときは、日本語がそのまま出ます。
+   ※ 画像が見つからないときは、タイトル入りの「仮ポスター」が自動で出ます。
+   ※ 画像は A4たて（たて：よこ ＝ 1.41：1）で作ると、ぴったり入ります。
+   ------------------------------------------------------------ */
+const POSTERS = [
+  { image: 'images/poster1.jpg', title: '川内川の恵みと歴史', spot: 'フランス川畑',
+    description: '川内川沿いの豊かな自然と歴史を感じられるスポット。ゆったりとした川の流れを眺めながら散策できます。',
+    map: 'フランス川畑 薩摩川内市',
+    title_en: 'Blessings and History of the Sendai River', spot_en: 'France Kawabata',
+    description_en: 'A spot along the Sendai River where you can feel rich nature and history. Enjoy a relaxing stroll while watching the gentle river flow.' },
+  { image: 'images/poster2.jpg', title: 'まちの甘いひととき', spot: 'あまつや',
+    description: '地元の人にも愛される甘味処。ほっと一息つけるやさしい味わいの和スイーツを紹介します。',
+    map: 'あまつや 薩摩川内市',
+    title_en: 'Sweet Moments in Town', spot_en: 'Amatsuya',
+    description_en: 'A beloved local sweet shop. Introducing gentle Japanese sweets that give you a relaxing break.' },
+  { image: 'images/poster3.jpg', title: '迫力満点！二段の滝', spot: '藤本滝',
+    description: '上の段21.3m・下の段4.9m、あわせて落差26.2mの雄大な滝。水しぶきとマイナスイオンを体感しよう！',
+    map: '藤本滝 薩摩川内市樋脇町',
+    // ※ 藤本滝の数値は公開情報（上段21.3m＋下段4.9m＝26.2m）ですが、幅は資料により13〜15mと差があるため公開前に確認してください
+    lifeSize: { height: 26.2, upper: 21.3, width: 15 },
+    title_en: 'Impressive Two-Tier Waterfall', spot_en: 'Fujimoto Falls',
+    description_en: 'A magnificent waterfall with a total drop of 26.2m (21.3m upper tier and 4.9m lower tier). Feel the splash and fresh mist!' },
+  { image: 'images/poster4.jpg', title: '東シナ海に沈む夕日', spot: '西方海岸',
+    description: '青い海と白い砂浜が広がる絶景スポット。水平線に沈む夕日の美しさは必見です。',
+    map: '西方海岸 薩摩川内市',
+    title_en: 'Sunset Over the East China Sea', spot_en: 'Nishikata Coast',
+    description_en: 'You can enjoy a beautiful view of the sea.' },
+  { image: 'images/poster5.jpg', title: '緑の山あるき', spot: '藺牟田池周辺',
+    description: '登山道から見える景色と、季節の花をまとめました。春と秋が特におすすめです。',
+    map: '',
+    title_en: 'Green Mountain Walk', spot_en: 'Around Imuta Pond',
+    description_en: 'Views from the hiking trail and seasonal flowers. Spring and autumn are especially recommended.' },
+  { image: 'images/poster6.jpg', title: 'まちの人びとと祭り', spot: '薩摩川内市街',
+    description: 'あたたかい人たちが暮らすまちの魅力を、イラストと言葉で伝えます。',
+    map: '',
+    title_en: 'People and Festivals of the Town', spot_en: 'Satsumasendai City Area',
+    description_en: 'The charm of a town where warm-hearted people live, told through illustrations and words.' }
+];
+
+/* ------------------------------------------------------------
+   (3) ポスターを並べる「広さ」と「間隔の倍率」
+   SPACES        … narrow(せまい空間＝教室・へや) ／ wide(ひろい空間＝体育館・ホール) の倍率
+   DEFAULT_SPACE … 最初に選ばれる広さ（'wide' または 'narrow'）
+   GAP           … 全体の微調整倍率（1.0 ＝ ふつう）
+   ------------------------------------------------------------ */
+const SPACES = { narrow: 1.0, wide: 1.8 };
+const DEFAULT_SPACE = 'wide';
+const GAP = 1.0;
+
+/* ------------------------------------------------------------
+   (4) あるきモードの調整（iPhoneなど）
+   STEP_LENGTH    … 1歩で進む距離（メートル）。大きいほど1歩で遠くへ進む
+   STEP_THRESHOLD … 歩数をひろう「感度」。数字を小さくすると反応しやすく、
+                    大きくすると反応しにくくなる（歩いていないのに進むなら大きく）
+   ------------------------------------------------------------ */
+const STEP_LENGTH    = 0.9;
+const STEP_THRESHOLD = 0.9;
+
+/* ------------------------------------------------------------
+   (5) 空間にうかべる大きな3Dオブジェクト（かんたんな形）
+     shape … 形：sphere(球) box(はこ) torus(ドーナツ) torusKnot(むすび目)
+                  icosahedron(20面体) octahedron(8面体) dodecahedron(12面体)
+                  tetrahedron(4面体) cone(円すい) cylinder(円ばしら)
+     size  … 大きさ（メートル）。0.6〜1.4 の間で決めてね
+     color … 色（#ff6fa5 のような色コード）
+     style … 見た目：glossy(つや) / wire(ワイヤー) / glass(半透明)
+   ※ 置く場所は、ポスターと重ならないように自動で決まります。
+   ------------------------------------------------------------ */
+const FLOATERS = [
+  { shape: 'sphere',       size: 1.2, color: '#ff6fa5', style: 'glossy' },
+  { shape: 'torus',        size: 1.0, color: '#6c8cff', style: 'wire'   },
+  { shape: 'icosahedron',  size: 1.3, color: '#7af0d0', style: 'glass'  },
+  { shape: 'box',          size: 0.9, color: '#ffd166', style: 'glossy' },
+  { shape: 'torusKnot',    size: 1.1, color: '#c084fc', style: 'glossy' },
+  { shape: 'octahedron',   size: 0.8, color: '#ffffff', style: 'wire'   },
+  { shape: 'dodecahedron', size: 1.4, color: '#ff9f6b', style: 'glass'  },
+  { shape: 'cone',         size: 1.0, color: '#4ade80', style: 'glossy' },
+  { shape: 'sphere',       size: 0.7, color: '#60a5fa', style: 'glass'  },
+  { shape: 'tetrahedron',  size: 0.9, color: '#f472b6', style: 'wire'   },
+  { shape: 'cylinder',     size: 0.8, color: '#fde047', style: 'glossy' },
+  { shape: 'torus',        size: 1.4, color: '#34d399', style: 'glass'  }
+];
+
+/* ------------------------------------------------------------
+   (6) 薩摩川内市の「見どころ」3Dオブジェクト
+   ここに書いた数だけ、空間にうかびます。タップすると説明カードが出ます。
+     model … 見どころの種類（下の LOCAL_SPOTS の名前のどれか）
+     size  … 大きさ（メートル）0.6〜1.4
+   同じ model を何度書いてもOK（大きさを変えると、ちがう見た目になります）。
+   ------------------------------------------------------------ */
+const LOCAL_FLOATERS = [
+  { model: 'tsunahiki',  size: 1.4 },
+  { model: 'cliff',      size: 1.3 },
+  { model: 'lily',       size: 1.1 },
+  { model: 'lagoon',     size: 1.2 },
+  { model: 'river',      size: 1.3 },
+  { model: 'samurai',    size: 1.2 },
+  { model: 'onsen',      size: 1.0 },
+  { model: 'shinkansen', size: 1.4 },
+  { model: 'planet',     size: 1.0 },
+  { model: 'dragonfly',  size: 1.0 },
+  { model: 'bridge',     size: 1.4 },
+  { model: 'ferry',      size: 1.3 },
+  { model: 'lily',       size: 0.8 },
+  { model: 'dragonfly',  size: 0.7 },
+  { model: 'tsunahiki',  size: 0.9 }
+];
+
+/* 見どころのアイコン・地図・名前・説明（日本語 ja ／ 英語 en）。公開する前に、市の公式情報で内容を確かめてね */
+const LOCAL_SPOTS = {
+  tsunahiki: {
+    icon: '🪢', map: '川内大綱引 薩摩川内市',
+    ja: { name: '川内大綱引', desc: '毎年秋に行われる、薩摩川内市を代表する伝統行事。大きな綱を二手に分かれて引き合う、迫力いっぱいの勝負です。' },
+    en: { name: 'Sendai Otsunahiki (Giant Tug-of-War)', desc: 'A traditional autumn event and a symbol of Satsumasendai. Two teams pull a huge rope in a thrilling contest.' } },
+  cliff: {
+    icon: '🪨', map: '鹿島断崖 薩摩川内市下甑町',
+    ja: { name: '甑島の鹿島断崖', desc: '甑島の海岸にそびえる迫力ある断崖。海の青と岩の景色のコントラストが見どころです。' },
+    en: { name: 'Kashima Cliffs, Koshikijima', desc: 'Dramatic sea cliffs along the coast of the Koshikijima islands. Enjoy the contrast of blue sea and rugged rock.' } },
+  lily: {
+    icon: '🌺', map: '甑島 薩摩川内市',
+    ja: { name: '甑島のカノコユリ', desc: '夏に咲く、鹿の子（かのこ）模様の花。甑島を代表する花として知られています。' },
+    en: { name: 'Kanoko Lily of Koshikijima', desc: 'A spotted lily that blooms in summer, known as a flower of the Koshikijima islands.' } },
+  lagoon: {
+    icon: '🏖️', map: '長目の浜 薩摩川内市上甑町',
+    ja: { name: '長目の浜', desc: '上甑島にある景勝地。砂の浜が海と湖のようなラグーンを分けている、ふしぎな景色です。' },
+    en: { name: 'Nagame-no-hama Beach', desc: 'A scenic spot on Kamikoshiki island where a sandbar separates lagoon-like lakes from the sea.' } },
+  river: {
+    icon: '🏞️', map: '川内川 薩摩川内市',
+    ja: { name: '川内川', desc: '市の中を流れて東シナ海にそそぐ、大きな川。まちの暮らしと歴史を見守ってきました。' },
+    en: { name: 'Sendai River', desc: 'A large river that flows through the city to the East China Sea, watching over local life and history.' } },
+  samurai: {
+    icon: '🏯', map: '入来麓武家屋敷群 薩摩川内市入来町',
+    ja: { name: '入来麓の武家屋敷', desc: '石垣と生け垣の道に、江戸時代の武家屋敷が残る町並み。ゆっくり歩いて楽しめます。' },
+    en: { name: 'Iriki Fumoto Samurai Residences', desc: 'A townscape of stone walls and hedges where samurai houses from the Edo period remain. Great for a slow stroll.' } },
+  onsen: {
+    icon: '♨️', map: '川内高城温泉 薩摩川内市',
+    ja: { name: '薩摩川内の温泉', desc: '市内には温泉地がいくつもあります。観光の疲れをのんびりいやせます。' },
+    en: { name: 'Hot Springs', desc: 'Satsumasendai has several hot spring areas, perfect for relaxing after a day of sightseeing.' } },
+  shinkansen: {
+    icon: '🚄', map: '川内駅 薩摩川内市',
+    ja: { name: '九州新幹線 川内駅', desc: '九州新幹線が止まる川内駅。鹿児島方面や博多方面へのアクセスに便利です。' },
+    en: { name: 'Kyushu Shinkansen – Sendai Station', desc: 'Sendai Station is a stop on the Kyushu Shinkansen, with easy access to Kagoshima and Hakata.' } },
+  planet: {
+    icon: '🪐', map: 'せんだい宇宙館 薩摩川内市',
+    ja: { name: 'せんだい宇宙館', desc: '星や宇宙について楽しく学べる施設です。' },
+    en: { name: 'Sendai Space Museum', desc: 'A facility where you can enjoy learning about stars and space.' } },
+  dragonfly: {
+    icon: '🪰', map: '藺牟田池 薩摩川内市祁答院町',
+    ja: { name: '藺牟田池とベッコウトンボ', desc: '火山のくぼ地にできた池。まわりの湿地は、ベッコウトンボなど貴重な生きものの住みかです。' },
+    en: { name: 'Imuta Pond and the Bekko Dragonfly', desc: 'A pond formed in a volcanic crater. The surrounding wetland is a precious habitat for rare creatures such as the Bekko dragonfly.' } },
+  bridge: {
+    icon: '🌉', map: '甑大橋 薩摩川内市',
+    ja: { name: '甑大橋', desc: '上甑島と中甑島をつなぐ橋。島めぐりの旅がぐっと楽になりました。' },
+    en: { name: 'Koshiki Ohashi Bridge', desc: 'A bridge connecting Kamikoshiki and Nakakoshiki islands, making island tours much easier.' } },
+  ferry: {
+    icon: '⛴️', map: '川内港高速船ターミナル 薩摩川内市',
+    ja: { name: '甑島へのフェリー', desc: '川内港などから、フェリーや高速船で甑島へ渡れます。船旅も楽しみのひとつです。' },
+    en: { name: 'Ferry to Koshikijima', desc: 'You can cross to the Koshikijima islands by ferry or high-speed boat from ports such as Sendai Port. The sea trip is part of the fun.' } }
+};
+
+/* ------------------------------------------------------------
+   (7) ポスターの真上で回る「アイキャッチ」の形（ポスターの順番にくり返し使います）
+   ------------------------------------------------------------ */
+const EYECATCHES = ['torus', 'icosahedron', 'octahedron', 'torusKnot', 'dodecahedron', 'sphere'];
+
+/* ------------------------------------------------------------
+   (8) そのほか（ふつうは変えなくてOK）
+   STICK_SPEED   … スティックを いっぱいに倒したときの速さ（メートル／秒）
+   STUCK_SECONDS … ARが始まってから、スマホの位置が動かない時間がこの秒数つづくと知らせる
+   BGM_VOLUME    … BGMの最初の音量（0〜1）
+   BUILD_NUMBER  … 公開するたびに書きかえると、新しい版か見分けやすい
+   ------------------------------------------------------------ */
+const STICK_SPEED   = 1.6;
+const STUCK_SECONDS = 7;
+const BGM_VOLUME    = 0.6;
+const BUILD_NUMBER  = 'build 2026.12.02-01';
+/* ★★★ 設定エリアはここまで ★★★ */
+</script>
+
+<style>
+/* ===== 見た目（デザイン）の設定 ===== */
+:root{
+  --active-bg:linear-gradient(135deg,#4f6df0,#d64a93);   /* えらんでいるボタンの色（白い文字が読みやすい濃さ） */
+  --safe-t:env(safe-area-inset-top,0px);
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-l:env(safe-area-inset-left,0px);
+  --safe-r:env(safe-area-inset-right,0px);
+}
+/* 夜モードの色 */
+body[data-theme="night"]{
+  --text:#ffffff; --glass:rgba(16,22,46,.78); --glass-line:rgba(255,255,255,.26);
+  --panel:rgba(14,19,42,.96); --seg-bg:rgba(255,255,255,.12);
+  --bar-bg:rgba(12,16,36,.92); --bar-item:rgba(255,255,255,.10); --card-bg:rgba(18,24,50,.94);
+  --start-bg:radial-gradient(circle at 20% 15%,rgba(124,156,255,.5),transparent 45%),radial-gradient(circle at 85% 80%,rgba(255,122,182,.4),transparent 45%),linear-gradient(160deg,#0d1226,#1b1440);
+}
+/* 昼モードの色 */
+body[data-theme="day"]{
+  --text:#1a2040; --glass:rgba(255,255,255,.88); --glass-line:rgba(26,32,64,.16);
+  --panel:rgba(255,255,255,.97); --seg-bg:rgba(26,32,64,.08);
+  --bar-bg:rgba(255,255,255,.94); --bar-item:rgba(26,32,64,.07); --card-bg:rgba(255,255,255,.96);
+  --start-bg:radial-gradient(circle at 20% 15%,rgba(124,180,255,.55),transparent 50%),radial-gradient(circle at 85% 80%,rgba(255,180,210,.55),transparent 50%),linear-gradient(160deg,#dcebff,#fff1e6);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{
+  margin:0;width:100%;height:100%;overflow:hidden;background:#0b1020;color:var(--text);
+  font-family:'Noto Sans JP','Hiragino Sans','Yu Gothic',system-ui,sans-serif;
+  touch-action:none;-webkit-user-select:none;user-select:none;
+}
+a-scene{position:fixed!important;inset:0;z-index:1;}
+a-scene .a-canvas{background:transparent!important;}
+.a-enter-vr,.a-enter-ar,.a-enter-vr-button,.a-enter-ar-button{display:none!important;}
+#camVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;display:none;background:#000;}
+body[data-theme="night"] #camVideo{filter:brightness(.62) saturate(.9) contrast(1.05);}   /* 夜モード：カメラ映像を少し暗く */
+#ui{position:fixed;inset:0;z-index:10;pointer-events:none;color:var(--text);}
+#ui .ui-part,#tapLayer{pointer-events:auto;}
+#tapLayer{position:absolute;inset:0;}
+
+.glass{
+  background:var(--glass);border:1px solid var(--glass-line);color:var(--text);
+  backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+  border-radius:18px;box-shadow:0 8px 28px rgba(0,0,0,.25);
+}
+.hud{display:none;}
+body.running .hud{display:flex;}
+.camonly{display:none;}
+body.mode-camera.running .camonly{display:flex;}
+.camonly-block{display:none;}
+body.mode-camera.running .camonly-block{display:block;}
+
+/* 左上：たて並びコンテナ（モード表示＋常時表示の再配置ボタン＋滝をとじるボタン） */
+#topLeftStack{
+  position:absolute;z-index:55;top:calc(var(--safe-t) + 10px);left:calc(var(--safe-l) + 10px);
+  max-width:calc(100vw - var(--safe-l) - var(--safe-r) - 82px);
+  display:flex;flex-direction:column;align-items:flex-start;gap:8px;pointer-events:none;
+}
+#topLeftStack .ui-part{pointer-events:auto;}
+#modeBadge{
+  width:100%;padding:9px 14px;display:flex;flex-direction:column;gap:2px;font-size:12px;line-height:1.5;
+}
+#modeName{font-weight:700;font-size:13px;display:flex;align-items:flex-start;gap:6px;}
+#modeName::before{content:'';flex:none;margin-top:5px;width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e;}
+#modeReason{opacity:.9;}
+
+/* 常時表示の再配置ボタン（高さ44px以上・アクセント色） */
+#quickRecenterBtn{
+  min-height:44px;padding:10px 16px;border-radius:15px;border:0;
+  background:var(--active-bg);color:#fff;font:inherit;font-size:13.5px;font-weight:900;
+  align-items:center;justify-content:center;gap:6px;cursor:pointer;
+  box-shadow:0 6px 20px rgba(79,109,240,.45);
+}
+#quickRecenterBtn:active{transform:scale(.96);}
+
+/* 実物大の滝を出している間だけ出る「とじる」ボタン */
+#closeWaterfallBtn{
+  display:none;min-height:44px;padding:10px 16px;border-radius:15px;border:1px solid rgba(255,255,255,.35);
+  background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff;font:inherit;font-size:13.5px;font-weight:900;
+  align-items:center;justify-content:center;gap:6px;cursor:pointer;
+  box-shadow:0 6px 20px rgba(2,132,199,.45);
+}
+body.running.waterfall-on #closeWaterfallBtn{display:flex;}
+#closeWaterfallBtn:active{transform:scale(.96);}
+
+/* 右上：ハンバーガーメニューのボタン */
+#menuBtn{
+  position:absolute;z-index:56;top:calc(var(--safe-t) + 10px);right:calc(var(--safe-r) + 10px);width:46px;height:46px;padding:0;
+  flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;border-radius:16px;font:inherit;
+}
+#menuBtn span{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--text);}
+#menuBtn:active{transform:scale(.94);}
+/* 右上（メニューの下）：歩数 */
+#stepChip{position:absolute;top:calc(var(--safe-t) + 64px);right:calc(var(--safe-r) + 10px);padding:7px 12px;font-size:13px;font-weight:700;align-items:center;gap:6px;}
+
+/* 赤い帯（エラー）：タップするまで消えない */
+#errBar{
+  position:absolute;z-index:60;left:calc(var(--safe-l) + 10px);right:calc(var(--safe-r) + 10px);top:calc(var(--safe-t) + 136px);display:none;
+  background:rgba(200,25,25,.96);color:#fff;padding:12px 14px;border-radius:14px;font-size:13px;line-height:1.55;
+  white-space:pre-line;word-break:break-all;box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+#errBar.show{display:block;}
+
+/* ひとことメッセージ（スティックより上に出す） */
+#toast{
+  position:absolute;z-index:58;left:50%;bottom:calc(var(--safe-b) + 236px);transform:translate(-50%,8px);
+  max-width:min(88vw,460px);padding:10px 16px;font-size:13px;line-height:1.55;text-align:center;
+  opacity:0;pointer-events:none!important;transition:opacity .3s,transform .3s;
+}
+#toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* 左下：アナログスティック */
+#stick{
+  position:absolute;left:calc(var(--safe-l) + 18px);bottom:calc(var(--safe-b) + 100px);width:120px;height:120px;border-radius:50%;
+  display:none;touch-action:none;background:var(--glass);border:1px solid var(--glass-line);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.3);
+}
+body.stick-on.running #stick{display:block;}
+#stickKnob{
+  position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;
+  background:var(--active-bg);box-shadow:0 4px 14px rgba(0,0,0,.4);
+}
+
+/* 下：レイアウト切りかえ（文字を大きく・背景を濃くして読みやすく） */
+#layoutBar{
+  position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--safe-b) + 12px);
+  width:min(calc(100vw - var(--safe-l) - var(--safe-r) - 20px),430px);padding:6px;gap:6px;border-radius:22px;
+  background:var(--bar-bg);border:1px solid var(--glass-line);box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+#layoutBar button{
+  flex:1;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  font:inherit;font-size:13.5px;font-weight:700;letter-spacing:.02em;color:var(--text);
+  background:var(--bar-item);border:0;border-radius:16px;padding:8px 4px;cursor:pointer;transition:background .25s,transform .1s;
+}
+#layoutBar button:active{transform:scale(.96);}
+#layoutBar button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;}
+#layoutBar button.active{background:var(--active-bg);color:#fff;box-shadow:0 4px 14px rgba(79,109,240,.5);}
+
+/* ハンバーガーメニュー本体 */
+#menu{position:absolute;inset:0;z-index:45;visibility:hidden;transition:visibility 0s linear .3s;}
+#menu.open{visibility:visible;transition-delay:0s;}
+.menu-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.4);opacity:0;transition:opacity .3s;}
+#menu.open .menu-backdrop{opacity:1;}
+.menu-panel{
+  position:absolute;top:0;right:0;bottom:0;width:min(88vw,360px);overflow-y:auto;touch-action:pan-y;
+  padding:calc(var(--safe-t) + 14px) calc(var(--safe-r) + 16px) calc(var(--safe-b) + 24px) 16px;
+  background:var(--panel);color:var(--text);border-left:1px solid var(--glass-line);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  transform:translateX(100%);transition:transform .3s ease;box-shadow:-10px 0 30px rgba(0,0,0,.3);
+}
+#menu.open .menu-panel{transform:none;}
+.menu-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.menu-head h2{margin:0;font-size:20px;font-weight:900;}
+.icon-btn{width:40px;height:40px;border-radius:12px;border:0;font:inherit;font-size:18px;color:var(--text);background:var(--seg-bg);cursor:pointer;}
+.menu-sec{padding:14px 0;border-bottom:1px solid var(--glass-line);}
+.menu-sec:last-child{border-bottom:0;}
+.menu-sec h3{margin:0 0 9px;font-size:12px;letter-spacing:.06em;opacity:.75;font-weight:700;}
+.menu-sec p{margin:0;font-size:13px;line-height:1.75;opacity:.92;}
+.seg{display:flex;background:var(--seg-bg);border-radius:14px;padding:3px;gap:2px;}
+.seg button{
+  flex:1;border:0;background:transparent;color:var(--text);font:inherit;font-size:13px;font-weight:700;
+  padding:10px 6px;border-radius:11px;cursor:pointer;line-height:1.3;
+}
+.seg button.on{background:var(--active-bg);color:#fff;}
+.menu-btn{
+  width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:14px;
+  border:1px solid var(--glass-line);background:var(--seg-bg);color:var(--text);font:inherit;font-weight:700;font-size:14px;cursor:pointer;
+  text-decoration:none;
+}
+.menu-btn:active{transform:scale(.98);}
+.menu-btn.primary,.menu-btn[aria-pressed="true"]{background:var(--active-bg);color:#fff;border-color:transparent;}
+.menu-btn.waterfall-btn{background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border-color:transparent;}
+.menu-btn.map-btn{background:linear-gradient(135deg,#059669,#0d9488);color:#fff;border-color:transparent;}
+.row{display:flex;gap:10px;align-items:center;}
+.row .menu-btn{width:auto;flex:none;min-width:96px;}
+#bgmVol{flex:1;min-width:0;accent-color:#6c8cff;touch-action:pan-x;height:32px;}
+.note-line{margin-top:8px!important;font-size:12px!important;opacity:.8!important;}
+
+/* ポスター・見どころをタップしたときのカード */
+#card{
+  position:absolute;inset:0;z-index:40;display:none;align-items:center;justify-content:center;
+  padding:calc(var(--safe-t) + 12px) calc(var(--safe-r) + 14px) calc(var(--safe-b) + 12px) calc(var(--safe-l) + 14px);
+  background:rgba(8,10,24,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+#card.show{display:flex;animation:fadeIn .25s ease;}
+.card-inner{
+  width:100%;max-width:460px;max-height:100%;overflow-y:auto;touch-action:pan-y;
+  padding:16px;border-radius:26px;background:var(--card-bg);color:var(--text);
+  display:flex;flex-direction:column;gap:12px;
+}
+/* カード内の画像拡大エリア */
+#cardMedia{display:flex;flex-direction:column;gap:6px;}
+#zoomWrap{
+  position:relative;width:100%;height:min(46vh,480px);overflow:hidden;border-radius:16px;
+  background:rgba(0,0,0,.18);border:1px solid var(--glass-line);touch-action:none;
+  display:flex;align-items:center;justify-content:center;cursor:grab;
+}
+#zoomWrap:active{cursor:grabbing;}
+#cardImg{
+  max-width:100%;max-height:100%;object-fit:contain;display:block;pointer-events:none;
+  transform-origin:center center;will-change:transform;
+}
+.zoom-bar{
+  position:absolute;right:8px;bottom:8px;display:flex;gap:4px;padding:4px;border-radius:12px;
+  background:rgba(14,19,42,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.zoom-bar button{
+  min-width:36px;height:32px;padding:0 8px;border:0;border-radius:8px;background:rgba(255,255,255,.16);
+  color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer;
+}
+.zoom-bar button:active{transform:scale(.94);}
+#zoomHint{margin:0;font-size:11.5px;opacity:.78;text-align:center;}
+
+.card-body{display:flex;flex-direction:column;}
+.card-no{align-self:flex-start;margin:0 0 6px;padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700;background:var(--active-bg);color:#fff;}
+#cardTitle{margin:2px 0 4px;font-size:21px;font-weight:900;line-height:1.35;}
+#cardSpot{margin:0 0 10px;font-size:13.5px;font-weight:700;opacity:.88;}
+#cardDesc{margin:0 0 14px;font-size:14px;line-height:1.75;}
+.card-actions{display:flex;flex-direction:column;gap:8px;margin-top:auto;}
+
+/* スタート画面（スクロール時でも上が切れないように margin:auto を使用） */
+#start{
+  position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;
+  padding:calc(var(--safe-t) + 78px) calc(var(--safe-r) + 16px) calc(var(--safe-b) + 24px) calc(var(--safe-l) + 16px);
+  text-align:center;background:var(--start-bg);color:var(--text);overflow-y:auto;touch-action:pan-y;
+}
+#start.hide{display:none;}
+.start-card{width:100%;max-width:450px;margin-top:auto;margin-bottom:auto;padding:22px 20px;border-radius:28px;}
+.start-opts{display:flex;gap:8px;margin-bottom:10px;}
+.start-opts .seg{flex:1;}
+.space-opts{margin-bottom:14px;}
+.start-tag{display:inline-block;font-size:11px;letter-spacing:.14em;padding:4px 12px;border-radius:99px;background:var(--seg-bg);}
+#startTitle{margin:12px 0 6px;font-size:24px;line-height:1.35;font-weight:900;}
+#startSub{margin:0 0 14px;font-size:13.5px;opacity:.85;}
+.start-list{margin:0 0 14px;padding:0;list-style:none;font-size:12.5px;line-height:1.68;text-align:left;opacity:.95;}
+.start-list li{padding-left:1.3em;position:relative;margin-bottom:3px;}
+.start-list li::before{content:'●';position:absolute;left:0;color:#d64a93;font-size:9px;top:.25em;}
+
+/* スタート画面の「3Dの見どころガイド」（折りたたみ） */
+#spotGuideBox{
+  margin:0 0 16px;text-align:left;border-radius:16px;background:var(--seg-bg);border:1px solid var(--glass-line);overflow:hidden;
+}
+#spotGuideBox summary{
+  padding:11px 14px;font-size:13px;font-weight:700;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;
+}
+#spotGuideBox summary::-webkit-details-marker{display:none;}
+#spotGuideBox summary::after{content:'▼';font-size:11px;opacity:.75;transition:transform .2s;}
+#spotGuideBox[open] summary::after{transform:rotate(180deg);}
+#spotGuideList{
+  max-height:40vh;overflow-y:auto;touch-action:pan-y;padding:0 12px 12px;display:flex;flex-direction:column;gap:8px;
+}
+.guide-item{
+  padding:10px 12px;border-radius:12px;background:var(--glass);border:1px solid var(--glass-line);font-size:12.5px;line-height:1.55;
+}
+.guide-head{font-weight:900;font-size:13.5px;margin-bottom:3px;display:flex;align-items:center;gap:6px;}
+.guide-desc{margin:0 0 6px;opacity:.92;}
+.guide-map{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:700;
+  background:linear-gradient(135deg,#059669,#0d9488);color:#fff;text-decoration:none;
+}
+
+#startBtn{
+  width:100%;font:inherit;font-size:17px;font-weight:900;color:#fff;border:0;border-radius:18px;padding:15px;cursor:pointer;
+  background:var(--active-bg);box-shadow:0 10px 28px rgba(79,109,240,.45);
+}
+#startBtn:disabled{opacity:.65;}
+#startBtn:active{transform:scale(.98);}
+.start-manner{margin:10px 0 0;font-size:11.5px;opacity:.8;}
+.diag{margin-top:12px;font-size:11.5px;line-height:1.65;opacity:.85;max-width:450px;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ===== 横画面（ランドスケープ）用レイアウト ===== */
+@media (orientation: landscape) and (max-height: 560px) {
+  #topLeftStack{
+    max-width:calc(46vw - var(--safe-l));
+    gap:5px;
+  }
+  #modeBadge{padding:6px 10px;font-size:11px;line-height:1.35;}
+  #modeName{font-size:12px;}
+  #quickRecenterBtn,#closeWaterfallBtn{min-height:44px;padding:6px 12px;font-size:12px;}
+  #errBar{top:calc(var(--safe-t) + 112px);max-width:60vw;}
+
+  /* 下のレイアウトバー：アイコンと文字を横並びにしてスリム化 */
+  #layoutBar{
+    bottom:calc(var(--safe-b) + 8px);width:min(calc(100vw - var(--safe-l) - var(--safe-r) - 24px),460px);
+    padding:4px;border-radius:16px;
+  }
+  #layoutBar button{
+    min-height:40px;flex-direction:row;gap:6px;font-size:12.5px;padding:6px 8px;border-radius:12px;
+  }
+  #layoutBar button svg{width:18px;height:18px;}
+
+  /* 左下スティックとトーストを下のバーと重ならない高さに配置 */
+  #stick{
+    width:96px;height:96px;bottom:calc(var(--safe-b) + 62px);left:calc(var(--safe-l) + 14px);
+  }
+  #stickKnob{width:40px;height:40px;margin:-20px 0 0 -20px;}
+  #toast{bottom:calc(var(--safe-b) + 64px);max-width:min(54vw,420px);font-size:12px;padding:8px 12px;}
+
+  /* カード：左に画像・右に文字の2列レイアウト */
+  .card-inner{
+    max-width:min(92vw,760px);flex-direction:row;align-items:stretch;gap:16px;padding:14px;
+  }
+  .card-inner.no-media{max-width:520px;flex-direction:column;}
+  #cardMedia{flex:1.05;min-width:0;justify-content:center;}
+  #zoomWrap{height:calc(100vh - var(--safe-t) - var(--safe-b) - 82px);max-height:360px;}
+  .card-body{flex:1;min-width:0;overflow-y:auto;touch-action:pan-y;padding-right:4px;}
+
+  /* スタート画面：幅を広げてスクロール可能に */
+  #start{padding-top:calc(var(--safe-t) + 56px);}
+  .start-card{max-width:min(92vw,680px);padding:16px 20px;}
+  #startTitle{font-size:20px;margin:8px 0 4px;}
+  #spotGuideList{max-height:34vh;}
+}
+</style>
+
+<!-- A-Frame に「毎フレーム動かす係」を登録（アニメーション用）。中身は下のほうの <script> にあります -->
+<script>
+AFRAME.registerComponent('gallery-loop', {
+  tick: function (time, dt) { if (window.__galleryTick) window.__galleryTick(time, dt); }
+});
+</script>
+</head>
+<body data-theme="night">
+<!-- カメラ映像（iPhoneなど。ARでないときの背景になる） -->
+<video id="camVideo" playsinline muted autoplay></video>
+
+<!-- ===== 画面に重ねる部品（ボタン・カードなど）===== -->
+<div id="ui">
+  <div id="tapLayer"></div>
+
+  <!-- 左上：たて並びコンテナ（モード表示 ＋ 常時表示の再配置ボタン ＋ 実物大の滝をとじるボタン） -->
+  <div id="topLeftStack">
+    <div id="modeBadge" class="glass ui-part">
+      <div id="modeName"></div>
+      <div id="modeReason"></div>
+    </div>
+    <button id="quickRecenterBtn" class="hud ui-part">◎ <span data-i18n="recenter.short"></span></button>
+    <button id="closeWaterfallBtn" class="ui-part">🌊 <span data-i18n="waterfall.close"></span></button>
+  </div>
+
+  <!-- 右上：ハンバーガーメニューのボタン -->
+  <button id="menuBtn" class="glass hud ui-part" aria-label="Menu"><span></span><span></span><span></span></button>
+
+  <!-- 歩数（カメラ＋ジャイロのときだけ） -->
+  <div id="stepChip" class="glass camonly ui-part">👣 <span id="stepCount">0</span> <span data-i18n="step.unit"></span></div>
+
+  <!-- 赤い帯（エラー） -->
+  <div id="errBar" class="ui-part" role="alert"></div>
+
+  <!-- ひとことメッセージ -->
+  <div id="toast" class="glass ui-part"></div>
+
+  <!-- 左下：アナログスティック -->
+  <div id="stick" class="ui-part"><div id="stickKnob"></div></div>
+
+  <!-- 下：レイアウト切りかえ -->
+  <div id="layoutBar" class="glass hud ui-part">
+    <button data-layout="circle" class="active">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke-dasharray="2 3.2"/><circle cx="12" cy="12" r="1.6"/></svg><span data-i18n="layout.circle"></span>
+    </button>
+    <button data-layout="street">
+      <svg viewBox="0 0 24 24"><path d="M6 3v18M18 3v18" stroke-linecap="round"/><path d="M6 7h0M18 7h0M6 12h0M18 12h0M6 17h0M18 17h0" stroke-linecap="round" stroke-width="3.4"/></svg><span data-i18n="layout.street"></span>
+    </button>
+    <button data-layout="grid">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="4.5" height="6" rx="1"/><rect x="9.8" y="4" width="4.5" height="6" rx="1"/><rect x="16" y="4" width="4.5" height="6" rx="1"/><rect x="3.5" y="13" width="4.5" height="6" rx="1"/><rect x="9.8" y="13" width="4.5" height="6" rx="1"/><rect x="16" y="13" width="4.5" height="6" rx="1"/></svg><span data-i18n="layout.grid"></span>
+    </button>
+  </div>
+
+  <!-- ハンバーガーメニュー（言語・昼夜・広さ・BGM・移動の設定をここにまとめる） -->
+  <div id="menu" class="ui-part">
+    <div class="menu-backdrop" id="menuBackdrop"></div>
+    <aside class="menu-panel">
+      <div class="menu-head">
+        <h2 data-i18n="menu.title"></h2>
+        <button id="menuClose" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <section class="menu-sec">
+        <h3 data-i18n="menu.lang"></h3>
+        <div class="seg"><button data-lang="ja">日本語</button><button data-lang="en">English</button></div>
+      </section>
+      <section class="menu-sec">
+        <h3 data-i18n="menu.theme"></h3>
+        <div class="seg">
+          <button data-theme-set="day">☀ <span data-i18n="menu.day"></span></button>
+          <button data-theme-set="night">☾ <span data-i18n="menu.night"></span></button>
+        </div>
+      </section>
+      <section class="menu-sec">
+        <h3 data-i18n="menu.space"></h3>
+        <div class="seg">
+          <button data-space-set="narrow"><span data-i18n="space.narrowShort"></span></button>
+          <button data-space-set="wide"><span data-i18n="space.wideShort"></span></button>
+        </div>
+      </section>
+      <section class="menu-sec">
+        <h3 data-i18n="menu.bgm"></h3>
+        <div class="row">
+          <button id="bgmBtn" class="menu-btn" aria-pressed="true">♪ <span id="bgmBtnText"></span></button>
+          <input id="bgmVol" type="range" min="0" max="100" step="1" value="60" aria-label="Volume">
+        </div>
+        <p class="note-line" data-i18n="note.manner"></p>
+      </section>
+      <section class="menu-sec camonly-block">
+        <h3 data-i18n="menu.move"></h3>
+        <button id="backBtn" class="menu-btn" aria-pressed="false"></button>
+      </section>
+      <section class="menu-sec">
+        <h3 data-i18n="menu.help"></h3>
+        <p data-i18n="menu.helpBody"></p>
+      </section>
+    </aside>
+  </div>
+
+  <!-- ポスター・見どころをタップしたときのカード（日本語はここ＝HTMLで表示します） -->
+  <div id="card" class="ui-part">
+    <div class="card-inner" id="cardInner">
+      <div id="cardMedia">
+        <div id="zoomWrap" class="ui-part">
+          <img id="cardImg" alt="">
+          <div class="zoom-bar ui-part">
+            <button id="zoomOutBtn" type="button" aria-label="Zoom out">－</button>
+            <button id="zoomResetBtn" type="button">1.0×</button>
+            <button id="zoomInBtn" type="button" aria-label="Zoom in">＋</button>
+          </div>
+        </div>
+        <p id="zoomHint" data-i18n="card.zoomHint"></p>
+      </div>
+      <div class="card-body">
+        <span class="card-no" id="cardNo"></span>
+        <h2 id="cardTitle"></h2>
+        <p id="cardSpot"></p>
+        <p id="cardDesc"></p>
+        <div class="card-actions">
+          <button id="cardLifeBtn" class="menu-btn waterfall-btn ui-part" type="button" style="display:none;"></button>
+          <a id="cardMapBtn" class="menu-btn map-btn ui-part" href="#" target="_blank" rel="noopener" style="display:none;">📍 <span data-i18n="card.map"></span></a>
+          <button id="cardClose" class="menu-btn ui-part" type="button"><span data-i18n="card.close"></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- スタート画面 -->
+  <div id="start" class="ui-part">
+    <div class="start-card glass">
+      <div class="start-opts">
+        <div class="seg"><button data-lang="ja">日本語</button><button data-lang="en">English</button></div>
+        <div class="seg"><button data-theme-set="day">☀</button><button data-theme-set="night">☾</button></div>
+      </div>
+      <div class="start-opts space-opts">
+        <div class="seg">
+          <button data-space-set="narrow"><span data-i18n="space.narrow"></span></button>
+          <button data-space-set="wide"><span data-i18n="space.wide"></span></button>
+        </div>
+      </div>
+      <span class="start-tag">WEB AR GALLERY</span>
+      <h1 id="startTitle"></h1>
+      <p id="startSub"></p>
+      <ul class="start-list">
+        <li data-i18n="start.l1"></li>
+        <li data-i18n="start.l2"></li>
+        <li data-i18n="start.l3"></li>
+      </ul>
+
+      <!-- スタート画面の「3Dの見どころガイド」（折りたたみ） -->
+      <details id="spotGuideBox" class="ui-part">
+        <summary><span data-i18n="guide.summary"></span></summary>
+        <div id="spotGuideList"></div>
+      </details>
+
+      <button id="startBtn" class="ui-part"></button>
+      <p class="start-manner" data-i18n="note.manner"></p>
+    </div>
+    <div class="diag">
+      <div id="diagAR"></div>
+      <div id="diagBuild"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 3Dの世界 =====
+     壁や背景は作りません。カメラの映像の中に、ポスターと3Dオブジェクトだけがうかびます。
+     camera の far は 150 にしています（高さ26.2mの実物大の滝が遠くまで欠けずに見えるように 100 以上が必要）。 -->
+<a-scene id="scene" gallery-loop
+  vr-mode-ui="enabled: false"
+  loading-screen="enabled: false"
+  device-orientation-permission-ui="enabled: false"
+  renderer="alpha: true; antialias: true"
+  background="transparent: true"
+  webxr="referenceSpaceType: local; requiredFeatures: local; optionalFeatures: dom-overlay; overlayElement: #ui">
+
+  <!-- リグ（＝自分の体）。歩くとこれが動きます。高さ1.4m＝目の高さ -->
+  <a-entity id="rig" position="0 1.4 0">
+    <a-entity id="cam" camera="fov: 70; near: 0.05; far: 150" position="0 0 0"></a-entity>
+  </a-entity>
+
+  <!-- あかり（昼と夜で色と強さを切りかえます） -->
+  <a-entity id="lightAmbient" light="type: ambient; color: #ffffff; intensity: 0.95"></a-entity>
+  <a-entity id="lightSun" light="type: directional; color: #fff4e0; intensity: 0.95" position="1 4 2"></a-entity>
+
+  <!-- ギャラリー本体（ポスターと3Dオブジェクトは、プログラムがここに作ります） -->
+  <a-entity id="gallery"></a-entity>
+</a-scene>
+
+<script>
+/* ============================================================
+   ここから下は「しくみ」の部分です。ふつうは触らなくて大丈夫！
+   （読んでみたい人のために、日本語コメントをたくさん書いています）
+   ============================================================ */
+(function () {
+'use strict';
+
+/* ---------- 便利な小さい道具 ---------- */
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => document.querySelectorAll(s);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const nowS = () => performance.now() / 1000;
+const wrapAngle = (a) => { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; };
+function mulberry32(seed) {                // 同じ並びを何度でも作れる乱数
+  return function () {
+    seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function hslToHex(h, s, l) {
+  s /= 100; l /= 100;
+  const k = (n) => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
+  const f = (n) => Math.round(255 * (l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)))));
+  return '#' + [f(0), f(8), f(4)].map((v) => v.toString(16).padStart(2, '0')).join('');
+}
+function withTimeout(p, ms) {
+  return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+}
+// 設定の保存（言語・昼夜・BGM・空間の広さ）。保存できない環境でもエラーにしない
+const store = {
+  get: (k) => { try { return localStorage.getItem('wargallery.' + k); } catch (e) { return null; } },
+  set: (k, v) => { try { localStorage.setItem('wargallery.' + k, v); } catch (e) {} }
+};
+
+/* ============================================================
+   0. 言葉の辞書（日本語 ja ／ 英語 en）
+   {name} のような部分は、あとで数字や名前に入れかわります。
+   ============================================================ */
+const I18N = {
+  ja: {
+    'sep': '',
+    'badge.mode': 'いまのモード：', 'badge.reason': '理由：',
+    'mode.pending': '判定中…', 'mode.ar': 'AR（本物のAR）', 'mode.cam': 'カメラ＋ジャイロ（ARではない）',
+    'mode.noGyro': 'カメラ＋ドラッグ（ジャイロなし）', 'mode.stuck': 'AR（位置が動かない状態）',
+    'why.checking': '端末をしらべています。',
+    'why.ios': 'iPhone / iPad はブラウザのAR（WebXR）に対応していないため。',
+    'why.notAndroid': 'Android ではない端末（パソコンなど）のため。',
+    'why.notChrome': 'Chrome ではないブラウザのため。',
+    'why.noXR': 'このブラウザにAR機能（WebXR）がないため。',
+    'why.noARCore': 'この端末はAR（ARCore）に対応していないため。',
+    'why.checkErr': 'ARが使えるか確認中にエラー（{name}）が出たため。',
+    'why.arOk': 'Android の Chrome で、この端末がARに対応しているため。実際に歩くとポスターに近づけます。',
+    'why.camTail': 'カメラ映像の上に表示し、スマホを動かして見回します。',
+    'why.arFailed': 'ARを始められなかったため、カメラ＋ジャイロに切りかえました。',
+    'why.noGyro': 'この端末ではジャイロの値が届いていないため。画面を指でドラッグして見回してください。',
+    'why.stuck': 'ARは始まりましたが、{sec}秒間スマホの位置が全く動きません。左下のスティックで移動できます。',
+    'short.ios': 'iPhone / iPad', 'short.notAndroid': 'Android以外', 'short.notChrome': 'Chrome以外',
+    'short.noXR': 'WebXRなし', 'short.noARCore': 'ARCore非対応', 'short.checkErr': '確認エラー', 'short.ok': 'Android の Chrome',
+    'diag.checking': 'AR判定：しらべています…',
+    'diag.ok': 'AR判定：○ 対応（{short}）',
+    'diag.ng': 'AR判定：× ARは使えません（{short}）→ カメラ＋ジャイロで動きます',
+    'diag.build': 'ビルド番号：{b}',
+    'start.l1': 'スマホを持って、空中にうかぶポスターや薩摩川内の見どころを見て回ろう',
+    'start.l2': 'はじめると「カメラ」と「動きセンサー」の許可を聞かれます。「許可」をえらんでね',
+    'start.l3': 'まわりの人や物にぶつからないよう、歩きスマホには気をつけて！',
+    'start.btn': 'はじめる', 'start.busy': 'じゅんび中…', 'start.retry': 'もういちどはじめる',
+    'space.narrow': 'せまい空間（教室・へや）', 'space.wide': 'ひろい空間（体育館・ホール）',
+    'space.narrowShort': 'せまい空間', 'space.wideShort': 'ひろい空間',
+    'guide.summary': '🪐 空にうかぶ3Dの見どころガイド（タップでひらく）',
+    'note.manner': '※ iPhone は横のスイッチ（マナーモード）がONだとBGMが鳴りません。',
+    'recenter.short': '再配置',
+    'waterfall.open3d': '🌊 実物大で見る', 'waterfall.close3d': '✕ 実物大をとじる',
+    'waterfall.openCard': '🌊 実物大の滝を見る', 'waterfall.close': '実物大の滝をとじる',
+    'wf.total': '落差 {h}m', 'wf.upper': '上の段 {u}m', 'wf.lower': '下の段 {l}m', 'wf.person': '身長 1.7m の人',
+    'toast.waterfallOn': '目の前に実物大の滝を出しました（高さ{h}m・はば{w}m）。歩いて近づいてみよう！',
+    'toast.waterfallOff': '実物大の滝をとじました',
+    'menu.title': 'メニュー', 'menu.lang': '言語 / LANGUAGE', 'menu.theme': '表示（昼・夜）', 'menu.day': '昼', 'menu.night': '夜',
+    'menu.space': '空間の広さ',
+    'menu.bgm': 'BGM（音楽）', 'menu.bgmOn': 'ON', 'menu.bgmOff': 'OFF', 'menu.move': '移動',
+    'menu.backOff': '⇩ 後退：OFF', 'menu.backOn': '⇩ 後退：ON',
+    'menu.help': 'あそびかた',
+    'menu.helpBody': '・スマホを動かして見回す ・歩くか、左下のスティックで進む ・ポスターや3Dの見どころをタップすると説明が出る ・下のボタンで並べ方を切りかえ ・見にくいときは左上の「再配置」',
+    'layout.circle': 'サークル', 'layout.street': 'ストリート', 'layout.grid': 'グリッド',
+    'step.unit': '歩', 'card.close': '閉じる', 'card.spotLabel': 'スポット：', 'card.spotTag': '薩摩川内の見どころ',
+    'card.map': 'Googleマップで場所を見る', 'card.zoomHint': 'ピンチ・ダブルタップ・＋－ボタンで拡大・縮小できます',
+    'toast.recentered': 'いまの場所と向きを、ギャラリーの正面にしました',
+    'toast.arStart': 'ARが始まりました。歩いてポスターに近づいてみよう！',
+    'toast.camStart': '歩くと進みます。左下のスティックでも動けます。ポスターや見どころをタップすると詳しく見られます。',
+    'toast.arEnded': 'ARを終了しました',
+    'toast.sensorDenied': '動きセンサーが許可されていません。画面をドラッグして見回してください（設定アプリ→Safari で許可できます）',
+    'err.ar': 'ARを始められませんでした', 'err.arTimeout': 'ARが25秒たっても始まりませんでした',
+    'err.cam': 'カメラを使えませんでした', 'err.close': '（タップで閉じます）'
+  },
+  en: {
+    'sep': ' ',
+    'badge.mode': 'Mode: ', 'badge.reason': 'Why: ',
+    'mode.pending': 'Checking…', 'mode.ar': 'AR (real AR)', 'mode.cam': 'Camera + gyro (not AR)',
+    'mode.noGyro': 'Camera + drag (no gyro)', 'mode.stuck': 'AR (position not changing)',
+    'why.checking': 'Checking your device.',
+    'why.ios': 'iPhone / iPad do not support browser AR (WebXR).',
+    'why.notAndroid': 'This is not an Android device (e.g. a computer).',
+    'why.notChrome': 'This browser is not Chrome.',
+    'why.noXR': 'This browser has no AR feature (WebXR).',
+    'why.noARCore': 'This device does not support AR (ARCore).',
+    'why.checkErr': 'An error ({name}) occurred while checking AR support.',
+    'why.arOk': 'Android Chrome on an AR-capable device. Walk around to get closer to the posters.',
+    'why.camTail': 'Shown over the camera view; move your phone to look around.',
+    'why.arFailed': 'AR could not start, so we switched to camera + gyro.',
+    'why.noGyro': 'No gyro data is arriving on this device. Drag the screen to look around.',
+    'why.stuck': 'AR started, but the phone position has not changed for {sec} seconds. Use the stick at bottom left to move.',
+    'short.ios': 'iPhone / iPad', 'short.notAndroid': 'Not Android', 'short.notChrome': 'Not Chrome',
+    'short.noXR': 'No WebXR', 'short.noARCore': 'No ARCore', 'short.checkErr': 'Check error', 'short.ok': 'Android Chrome',
+    'diag.checking': 'AR check: checking…',
+    'diag.ok': 'AR check: ○ Supported ({short})',
+    'diag.ng': 'AR check: × AR unavailable ({short}) → runs in camera + gyro mode',
+    'diag.build': 'Build: {b}',
+    'start.l1': 'Hold your phone and explore floating posters and Satsumasendai highlights',
+    'start.l2': 'You will be asked to allow "Camera" and "Motion sensors". Please choose "Allow".',
+    'start.l3': 'Watch out for people and objects around you. Please do not walk while looking at your phone!',
+    'start.btn': 'Start', 'start.busy': 'Getting ready…', 'start.retry': 'Start again',
+    'space.narrow': 'Narrow space (Classroom / Room)', 'space.wide': 'Wide space (Gym / Hall)',
+    'space.narrowShort': 'Narrow space', 'space.wideShort': 'Wide space',
+    'guide.summary': '🪐 Guide to Floating 3D Highlights (Tap to open)',
+    'note.manner': '* On iPhone, BGM will not play if the side Silent/Mute switch is ON.',
+    'recenter.short': 'Re-center',
+    'waterfall.open3d': '🌊 View Life-Size', 'waterfall.close3d': '✕ Close Life-Size',
+    'waterfall.openCard': '🌊 View Life-Size Waterfall', 'waterfall.close': 'Close Life-Size Waterfall',
+    'wf.total': 'Drop {h}m', 'wf.upper': 'Upper {u}m', 'wf.lower': 'Lower {l}m', 'wf.person': 'Person 1.7m tall',
+    'toast.waterfallOn': 'Life-size waterfall appeared ahead (Height {h}m, Width {w}m). Walk closer to explore!',
+    'toast.waterfallOff': 'Life-size waterfall closed',
+    'menu.title': 'Menu', 'menu.lang': 'LANGUAGE / 言語', 'menu.theme': 'DISPLAY (DAY / NIGHT)', 'menu.day': 'Day', 'menu.night': 'Night',
+    'menu.space': 'SPACE SIZE',
+    'menu.bgm': 'BGM (MUSIC)', 'menu.bgmOn': 'ON', 'menu.bgmOff': 'OFF', 'menu.move': 'MOVEMENT',
+    'menu.backOff': '⇩ Backward: OFF', 'menu.backOn': '⇩ Backward: ON',
+    'menu.help': 'HOW TO PLAY',
+    'menu.helpBody': '• Move your phone to look around • Walk, or use the stick at bottom left, to move • Tap a poster or a 3D landmark for details • Switch the layout with the bottom buttons • If hard to see, tap "Re-center" at top left',
+    'layout.circle': 'Circle', 'layout.street': 'Street', 'layout.grid': 'Grid',
+    'step.unit': 'steps', 'card.close': 'Close', 'card.spotLabel': 'Spot: ', 'card.spotTag': 'Satsumasendai Highlight',
+    'card.map': 'View location on Google Maps', 'card.zoomHint': 'Pinch, double-tap, or use + / - buttons to zoom',
+    'toast.recentered': 'Gallery re-centered to where you stand and face.',
+    'toast.arStart': 'AR started. Walk closer to the posters!',
+    'toast.camStart': 'Walk to move forward, or use the stick at bottom left. Tap a poster or landmark for details.',
+    'toast.arEnded': 'AR ended',
+    'toast.sensorDenied': 'Motion sensors are not allowed. Drag the screen to look around (you can allow them in Settings → Safari).',
+    'err.ar': 'AR could not start', 'err.arTimeout': 'AR did not start within 25 seconds',
+    'err.cam': 'Could not use the camera', 'err.close': '(Tap to close)'
+  }
+};
+
+/* ---------- いまの状態 ---------- */
+const hour = new Date().getHours();
+const savedVol = parseFloat(store.get('vol'));
+const savedSpace = store.get('space');
+const state = {
+  lang: store.get('lang') || (/^ja/i.test(navigator.language || '') ? 'ja' : 'en'),
+  theme: store.get('theme') || ((hour >= 18 || hour < 6) ? 'night' : 'day'),   // 最初は時間帯で自動
+  space: (savedSpace && SPACES[savedSpace]) ? savedSpace : (SPACES[DEFAULT_SPACE] ? DEFAULT_SPACE : 'wide'),
+  bgmOn: store.get('bgm') !== 'off',
+  vol: isNaN(savedVol) ? BGM_VOLUME : clamp(savedVol, 0, 1),
+  started: false, running: false, mode: 'pending', arActive: false, wantAR: false,
+  layout: 'circle', backward: false, stickOn: false, stick: { x: 0, y: 0 },
+  steps: 0, appearAt: null, recenterAt: 0, watch: null, card: null, menuOpen: false, arResolve: null,
+  waterfallPosterIdx: -1,
+  badge: { nameKey: 'mode.pending', reasonKeys: ['why.checking'], p: {} },
+  startLabel: 'start.btn'
+};
+function t(key, p) {
+  let s = (I18N[state.lang] && I18N[state.lang][key]);
+  if (s == null) s = I18N.ja[key];
+  if (s == null) return key;
+  if (p) Object.keys(p).forEach((k) => { s = s.split('{' + k + '}').join(p[k]); });
+  return s;
+}
+const pickP = (d, k) => (state.lang === 'en' && d[k + '_en']) ? d[k + '_en'] : d[k];   // ポスターの言語えらび
+const pickS = (o) => o[state.lang] || o.ja;
+function buildMapURL(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  if (/^https?:\/\//i.test(s)) return s;
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s);
+}
+
+/* ---------- 画面の部品 ---------- */
+const sceneEl = $('#scene'), rigEl = $('#rig'), camEl = $('#cam'), galleryEl = $('#gallery');
+const videoEl = $('#camVideo'), uiEl = $('#ui');
+
+/* ---------- 大きさなどの決まりごと（A4たて比 1.3m × 1.84m） ---------- */
+const POSTER_W = 1.3, POSTER_H = 1.84, POSTER_Y = 1.55;
+const EYE_HEIGHT = 1.4;
+const STUCK_EPSILON = 0.005;
+const STEP_MIN_INTERVAL = 380;
+
+const gyro = { has: false, alpha: 0, beta: 0, gamma: 0 };
+const look = { yaw: 0, pitch: 0 };
+const pendingMove = new THREE.Vector3();
+const lastHeading = new THREE.Vector3(0, 0, -1);
+const _v = new THREE.Vector3(), _p = new THREE.Vector3();
+let camStream = null;
+
+/* ============================================================
+   1. 端末の判定
+   ※ iPhone かどうかは「機種名（ユーザーエージェント）」で判定します。
+   ============================================================ */
+const ua = navigator.userAgent || '';
+const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isAndroid = /Android/i.test(ua);
+const isChrome = /Chrome\//.test(ua) && !/Edg\/|OPR\/|SamsungBrowser|CriOS/.test(ua);
+let arInfo = null;
+
+async function checkAR() {
+  if (isIOS) return { ok: false, short: 'short.ios', why: 'why.ios', p: {} };
+  if (!isAndroid) return { ok: false, short: 'short.notAndroid', why: 'why.notAndroid', p: {} };
+  if (!isChrome) return { ok: false, short: 'short.notChrome', why: 'why.notChrome', p: {} };
+  if (!navigator.xr) return { ok: false, short: 'short.noXR', why: 'why.noXR', p: {} };
+  try {
+    const ok = await navigator.xr.isSessionSupported('immersive-ar');
+    return ok ? { ok: true, short: 'short.ok', why: 'why.arOk', p: {} }
+              : { ok: false, short: 'short.noARCore', why: 'why.noARCore', p: {} };
+  } catch (e) {
+    return { ok: false, short: 'short.checkErr', why: 'why.checkErr', p: { name: (e && e.name) || 'Error' } };
+  }
+}
+
+// 左上のモード表示（言語を切りかえても作りなおせるよう、「言葉のキー」で持っておく）
+function setBadge(nameKey, reasonKeys, p) { state.badge = { nameKey: nameKey, reasonKeys: reasonKeys, p: p || {} }; renderBadge(); }
+function renderBadge() {
+  const b = state.badge;
+  $('#modeName').textContent = t('badge.mode') + t(b.nameKey, b.p);
+  $('#modeReason').textContent = t('badge.reason') + b.reasonKeys.map((k) => t(k, b.p)).join(t('sep'));
+}
+function renderDiag() {
+  const r = arInfo;
+  $('#diagAR').textContent = !r ? t('diag.checking') : t(r.ok ? 'diag.ok' : 'diag.ng', { short: t(r.short) });
+  $('#diagBuild').textContent = t('diag.build', { b: BUILD_NUMBER });
+}
+function applyArInfoToBadge(r) {
+  if (r.ok) setBadge('mode.ar', [r.why], r.p);
+  else setBadge('mode.cam', [r.why, 'why.camTail'], r.p);
+}
+
+/* ============================================================
+   2. メッセージ（ひとこと・赤い帯）
+   ============================================================ */
+let toastTimer = null;
+function showToast(msg, ms) {
+  const el = $('#toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), ms || 5000);
+}
+function showError(title, err) {
+  let detail = '';
+  if (typeof err === 'string') detail = err;
+  else if (err) detail = (err.name || 'Error') + (err.message ? '：' + err.message : '');
+  const bar = $('#errBar');
+  bar.textContent = title + (detail ? '\n' + detail : '') + '\n' + t('err.close');
+  bar.classList.add('show');
+}
+$('#errBar').addEventListener('click', () => $('#errBar').classList.remove('show'));   // タップするまで消えない
+
+/* ============================================================
+   3. ポスターの画像（なければ仮ポスターを自動で作る）
+   ============================================================ */
+function loadImage(path) {
+  return new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => res(img);
+    img.onerror = () => rej(new Error('not found: ' + path));
+    img.src = path;
+  });
+}
+function fitImageToDataURL(img) {
+  const W = 800, H = 1131, c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+  const s = Math.min(W / img.naturalWidth, H / img.naturalHeight);
+  const w = img.naturalWidth * s, h = img.naturalHeight * s;
+  g.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+  return c.toDataURL('image/jpeg', 0.9);
+}
+function fontsReady() {
+  if (!document.fonts || !document.fonts.load) return Promise.resolve();
+  return withTimeout(document.fonts.load('900 40px "Noto Sans JP"', 'あ'), 2500).catch(() => {});
+}
+function roundRectPath(g, x, y, w, h, r) {
+  g.beginPath(); g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+function wrapLines(g, text, maxW) {
+  const lines = []; let cur = '';
+  for (const ch of String(text)) {
+    if (ch === '\n') { lines.push(cur); cur = ''; continue; }
+    const tt = cur + ch;
+    if (g.measureText(tt).width > maxW && cur) { lines.push(cur); cur = ch; } else cur = tt;
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+function makePlaceholderDataURL(i, title, spot) {
+  const W = 800, H = 1131, c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  const hue = (i * 52 + 210) % 360;
+  const grad = g.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, 'hsl(' + hue + ',78%,62%)');
+  grad.addColorStop(1, 'hsl(' + ((hue + 55) % 360) + ',82%,42%)');
+  g.fillStyle = grad; g.fillRect(0, 0, W, H);
+  g.globalAlpha = 0.18; g.fillStyle = '#fff';
+  g.beginPath(); g.arc(W * 0.85, H * 0.12, 230, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.arc(W * 0.1, H * 0.9, 300, 0, Math.PI * 2); g.fill();
+  g.globalAlpha = 1;
+  g.fillStyle = 'rgba(255,255,255,.92)'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  g.font = '900 150px "Noto Sans JP",sans-serif';
+  g.fillText(String(i + 1).padStart(2, '0'), 60, 210);
+  g.fillStyle = 'rgba(255,255,255,.93)'; roundRectPath(g, 50, 330, W - 100, 470, 36); g.fill();
+  g.fillStyle = '#1d2340'; g.textAlign = 'center';
+  let size = 96, lines = [];
+  for (; size >= 44; size -= 6) {
+    g.font = '900 ' + size + 'px "Noto Sans JP",sans-serif';
+    lines = wrapLines(g, title || '', W - 190);
+    if (lines.length * size * 1.3 <= 400) break;
+  }
+  const blockH = lines.length * size * 1.3;
+  lines.forEach((ln, k) => g.fillText(ln, W / 2, 330 + (470 - blockH) / 2 + size * 1.02 + k * size * 1.3));
+  g.fillStyle = '#fff'; g.font = '700 38px "Noto Sans JP",sans-serif';
+  g.fillText(t('card.spotLabel') + (spot || ''), W / 2, 920);
+  g.globalAlpha = 0.8; g.font = '400 26px "Noto Sans JP",sans-serif';
+  g.fillText('(placeholder)', W / 2, 1040);
+  return c.toDataURL('image/png');
+}
+async function loadPosterTexture(i, d) {
+  if (d.image) {
+    try {
+      const img = await withTimeout(loadImage(d.image), 8000);
+      try { return { src: fitImageToDataURL(img), placeholder: false }; } catch (e) { return { src: d.image, placeholder: false }; }
+    } catch (e) { /* 画像が無い → 仮ポスターへ */ }
+  }
+  await fontsReady();
+  return { src: makePlaceholderDataURL(i, pickP(d, 'title'), pickP(d, 'spot')), placeholder: true };
+}
+
+/* 3D空間に浮かべる「実物大で見る」ボタン板の画像（canvas で日本語を描画） */
+function makeLifeBtnDataURL(isOpen) {
+  const W = 640, H = 160, c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  const grad = g.createLinearGradient(0, 0, W, H);
+  if (isOpen) { grad.addColorStop(0, '#dc2626'); grad.addColorStop(1, '#991b1b'); }
+  else        { grad.addColorStop(0, '#0284c7'); grad.addColorStop(1, '#2563eb'); }
+  roundRectPath(g, 8, 8, W - 16, H - 16, 40);
+  g.fillStyle = grad; g.fill();
+  g.lineWidth = 6; g.strokeStyle = 'rgba(255,255,255,0.85)'; g.stroke();
+  g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '900 46px "Noto Sans JP",sans-serif';
+  g.fillText(t(isOpen ? 'waterfall.close3d' : 'waterfall.open3d'), W / 2, H / 2 + 2);
+  return c.toDataURL('image/png');
+}
+
+/* ============================================================
+   4. かんたんな3Dオブジェクトの形と見た目
+   ============================================================ */
+function geometryFor(shape, s) {
+  const r = s / 2;
+  switch (shape) {
+    case 'box':          return { primitive: 'box', width: s * 0.85, height: s * 0.85, depth: s * 0.85 };
+    case 'torus':        return { primitive: 'torus', radius: r * 0.72, radiusTubular: r * 0.28, segmentsRadial: 16, segmentsTubular: 40 };
+    case 'torusKnot':    return { primitive: 'torusKnot', radius: r * 0.65, radiusTubular: r * 0.2, segmentsRadial: 12, segmentsTubular: 80, p: 2, q: 3 };
+    case 'icosahedron':  return { primitive: 'icosahedron', radius: r };
+    case 'octahedron':   return { primitive: 'octahedron', radius: r };
+    case 'dodecahedron': return { primitive: 'dodecahedron', radius: r };
+    case 'tetrahedron':  return { primitive: 'tetrahedron', radius: r };
+    case 'cone':         return { primitive: 'cone', radiusBottom: r * 0.8, radiusTop: 0, height: s };
+    case 'cylinder':     return { primitive: 'cylinder', radius: r * 0.6, height: s * 0.9 };
+    default:             return { primitive: 'sphere', radius: r, segmentsWidth: 32, segmentsHeight: 24 };
+  }
+}
+function materialFor(style, color) {
+  if (style === 'wire')  return { shader: 'flat', color: color, wireframe: true };
+  if (style === 'glass') return { shader: 'standard', color: color, opacity: 0.45, transparent: true, metalness: 0.1, roughness: 0.05, side: 'double' };
+  return { shader: 'standard', color: color, metalness: 0.35, roughness: 0.18 };
+}
+const mk = () => document.createElement('a-entity');
+
+/* ============================================================
+   5. 薩摩川内の見どころ3Dモデル（かんたんな形を組み合わせて作る）
+   どれも「およそ1メートル」で作って、あとで指定の大きさに自動で合わせます。
+   ============================================================ */
+const glowMats = [];                                  // 夜モードで光らせる材料の一覧
+function M(color, o) {
+  const m = new THREE.MeshStandardMaterial(Object.assign({ color: color, roughness: 0.55, metalness: 0.05 }, o || {}));
+  glowMats.push(m); return m;
+}
+function Mesh(geo, mat, x, y, z) { const m = new THREE.Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0); return m; }
+const GEO = THREE;
+
+const MODEL_BUILDERS = {
+  // 川内大綱引：大きな綱（むすび目の形）
+  tsunahiki() {
+    const g = new THREE.Group();
+    g.add(Mesh(new GEO.TorusKnotGeometry(0.42, 0.12, 90, 10, 2, 5), M('#d9b26f', { roughness: 0.9 })));
+    const ring = Mesh(new GEO.TorusGeometry(0.62, 0.03, 8, 40), M('#d83a34'));
+    ring.rotation.x = 1.2; g.add(ring);
+    return g;
+  },
+  // 甑島の鹿島断崖：六角形の岩の柱と海
+  cliff() {
+    const g = new THREE.Group();
+    g.add(Mesh(new GEO.CylinderGeometry(0.62, 0.62, 0.05, 32), M('#3aa6d9', { transparent: true, opacity: 0.8 }), 0, -0.35, 0));
+    const hs = [0.5, 0.7, 0.95, 0.8, 0.6, 0.45, 0.3];
+    hs.forEach((h, i) => {
+      g.add(Mesh(new GEO.CylinderGeometry(0.1, 0.12, h, 6), M(i % 2 ? '#7a6f60' : '#8b7d6b'), (i - 3) * 0.17, -0.33 + h / 2, (i % 2) * 0.07));
+    });
+    g.add(Mesh(new GEO.ConeGeometry(0.1, 0.18, 8), M('#4caf6b'), 0, 0.72, 0.0));
+    return g;
+  },
+  // カノコユリ：6まいの花びら
+  lily() {
+    const g = new THREE.Group();
+    g.add(Mesh(new GEO.CylinderGeometry(0.025, 0.03, 0.7, 8), M('#3f9b52'), 0, -0.05, 0));
+    for (let k = 0; k < 2; k++) {
+      const leaf = Mesh(new GEO.SphereGeometry(0.1, 10, 8), M('#4caf5f'), k ? 0.1 : -0.1, -0.15 + k * 0.12, 0);
+      leaf.scale.set(1.8, 0.35, 0.8); leaf.rotation.z = k ? 0.5 : -0.5; g.add(leaf);
+    }
+    for (let k = 0; k < 6; k++) {
+      const pivot = new THREE.Group(); pivot.position.y = 0.32; pivot.rotation.y = k * Math.PI / 3;
+      const petal = Mesh(new GEO.ConeGeometry(0.1, 0.42, 8), M('#ff8f6b'), 0.2 * 0.877, 0.2 * 0.48, 0);
+      petal.rotation.z = -Math.PI / 2 + 0.5; pivot.add(petal);
+      const dot = Mesh(new GEO.SphereGeometry(0.014, 6, 6), M('#7b2d26'), 0.15, 0.1, 0.03); pivot.add(dot);
+      g.add(pivot);
+    }
+    for (let k = 0; k < 3; k++) g.add(Mesh(new GEO.SphereGeometry(0.025, 8, 8), M('#ffd23f'), (k - 1) * 0.05, 0.4, 0.02));
+    return g;
+  },
+  // 長目の浜：砂の浜とラグーン（湖）
+  lagoon() {
+    const g = new THREE.Group();
+    g.add(Mesh(new GEO.CylinderGeometry(0.72, 0.72, 0.03, 40), M('#2f7fd0', { transparent: true, opacity: 0.8 }), 0, -0.14, 0));
+    g.add(Mesh(new GEO.CylinderGeometry(0.46, 0.46, 0.04, 40), M('#35c1d8', { transparent: true, opacity: 0.9 }), 0, -0.1, 0));
+    const bar = Mesh(new GEO.TorusGeometry(0.55, 0.07, 8, 40, Math.PI), M('#f0dfae'), 0, -0.1, 0);
+    bar.rotation.x = Math.PI / 2; g.add(bar);
+    [[-0.2, -0.45, 0.24], [0.2, -0.5, 0.18]].forEach((h) => {
+      g.add(Mesh(new GEO.SphereGeometry(h[2], 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), M('#4caf6b'), h[0], -0.1, h[1]));
+    });
+    return g;
+  },
+  // 川内川：くねくね流れる川
+  river() {
+    const g = new THREE.Group();
+    g.add(Mesh(new GEO.BoxGeometry(1.5, 0.04, 0.75), M('#7cc47a'), 0, -0.07, 0));
+    for (let i = 0; i <= 13; i++) {
+      const tt = i / 13, s = Mesh(new GEO.SphereGeometry(0.075, 10, 8), M('#3b9ae1'), (tt - 0.5) * 1.35, -0.03, Math.sin(tt * Math.PI * 2) * 0.22);
+      s.scale.set(1.3, 0.5, 1.3); g.add(s);
+    }
+    return g;
+  },
+  // 入来麓の武家屋敷：石垣・屋根・生け垣
+  samurai() {
+    const g = new THREE.Group();
+    g.add(Mesh(new GEO.BoxGeometry(1.0, 0.16, 0.08), M('#9a9a9a'), 0, -0.3, 0.35));
+    g.add(Mesh(new GEO.BoxGeometry(0.6, 0.32, 0.4), M('#f1e6d0'), 0, -0.12, 0));
+    const roof = Mesh(new GEO.ConeGeometry(0.5, 0.28, 4), M('#4a4a52'), 0, 0.18, 0);
+    roof.rotation.y = Math.PI / 4; roof.scale.z = 0.7; g.add(roof);
+    g.add(Mesh(new GEO.BoxGeometry(0.1, 0.18, 0.02), M('#5b3a29'), 0, -0.2, 0.21));
+    [-0.35, 0, 0.35].forEach((x) => g.add(Mesh(new GEO.SphereGeometry(0.1, 10, 8), M('#4caf5f'), x, -0.18, 0.3)));
+    return g;
+  },
+  // 温泉：石のおふろと湯けむり
+  onsen() {
+    const g = new THREE.Group();
+    g.add(Mesh(new GEO.CylinderGeometry(0.5, 0.52, 0.18, 32), M('#8d8d92'), 0, -0.3, 0));
+    g.add(Mesh(new GEO.CylinderGeometry(0.42, 0.42, 0.02, 32), M('#5fd4d0', { transparent: true, opacity: 0.9 }), 0, -0.2, 0));
+    [[0.0, -0.02, 0.12], [0.06, 0.18, 0.15], [-0.04, 0.38, 0.17], [0.05, 0.58, 0.14]].forEach((s) => {
+      g.add(Mesh(new GEO.SphereGeometry(s[2], 12, 10), M('#ffffff', { transparent: true, opacity: 0.55 }), s[0], s[1], 0));
+    });
+    return g;
+  },
+  // 九州新幹線
+  shinkansen() {
+    const g = new THREE.Group();
+    g.add(Mesh(new GEO.BoxGeometry(1.2, 0.2, 0.22), M('#f4f6f8')));
+    g.add(Mesh(new GEO.BoxGeometry(1.205, 0.045, 0.225), M('#1c3d8f'), 0, -0.04, 0));
+    const nose = Mesh(new GEO.SphereGeometry(0.11, 14, 10), M('#f4f6f8'), 0.6, -0.01, 0);
+    nose.scale.set(2.3, 0.95, 1); g.add(nose);
+    for (let i = 0; i < 6; i++) g.add(Mesh(new GEO.BoxGeometry(0.08, 0.05, 0.225), M('#2b3350'), -0.45 + i * 0.16, 0.05, 0));
+    g.add(Mesh(new GEO.BoxGeometry(1.5, 0.03, 0.06), M('#8a8f99'), 0, -0.16, 0.07));
+    g.add(Mesh(new GEO.BoxGeometry(1.5, 0.03, 0.06), M('#8a8f99'), 0, -0.16, -0.07));
+    return g;
+  },
+  // せんだい宇宙館：わく星と月
+  planet() {
+    const g = new THREE.Group();
+    g.add(Mesh(new GEO.SphereGeometry(0.32, 24, 18), M('#e8a65d')));
+    const ring = Mesh(new GEO.TorusGeometry(0.5, 0.035, 8, 60), M('#f3d9a4')); ring.rotation.x = Math.PI / 2.2; g.add(ring);
+    g.add(Mesh(new GEO.SphereGeometry(0.09, 12, 10), M('#cfd6e6'), 0.5, 0.3, 0.2));
+    return g;
+  },
+  // 藺牟田池のベッコウトンボ
+  dragonfly() {
+    const g = new THREE.Group();
+    const body = Mesh(new GEO.CylinderGeometry(0.025, 0.018, 0.6, 8), M('#7a4a1e')); body.rotation.z = Math.PI / 2; g.add(body);
+    g.add(Mesh(new GEO.SphereGeometry(0.05, 10, 8), M('#5b3414'), 0.32, 0, 0));
+    [[0.1, 0.25], [0.1, -0.25], [-0.07, 0.25], [-0.07, -0.25]].forEach((w) => {
+      const wing = Mesh(new GEO.SphereGeometry(0.2, 12, 8), M('#f6b94a', { transparent: true, opacity: 0.65 }), w[0], 0.02, w[1]);
+      wing.scale.set(0.45, 0.06, 1.2); g.add(wing);
+    });
+    return g;
+  },
+  // 甑大橋：アーチの橋
+  bridge() {
+    const g = new THREE.Group();
+    g.add(Mesh(new GEO.BoxGeometry(1.3, 0.04, 0.12), M('#e8e8ee'), 0, -0.25, 0));
+    const arch = Mesh(new GEO.TorusGeometry(0.6, 0.025, 8, 48, Math.PI), M('#ffffff'), 0, -0.25, 0); arch.scale.y = 0.7; g.add(arch);
+    for (let i = -4; i <= 4; i++) {
+      const x = i * 0.13, h = Math.sqrt(Math.max(0, 1 - (x / 0.6) * (x / 0.6))) * 0.6 * 0.7;
+      if (h > 0.03) g.add(Mesh(new GEO.CylinderGeometry(0.008, 0.008, h, 6), M('#ffffff'), x, -0.25 + h / 2, 0));
+    }
+    g.add(Mesh(new GEO.BoxGeometry(0.1, 0.18, 0.12), M('#a8a8b0'), -0.6, -0.34, 0));
+    g.add(Mesh(new GEO.BoxGeometry(0.1, 0.18, 0.12), M('#a8a8b0'), 0.6, -0.34, 0));
+    g.add(Mesh(new GEO.BoxGeometry(1.5, 0.03, 0.5), M('#3aa6d9', { transparent: true, opacity: 0.75 }), 0, -0.45, 0));
+    return g;
+  },
+  // 甑島へのフェリー
+  ferry() {
+    const g = new THREE.Group();
+    g.add(Mesh(new GEO.BoxGeometry(1.0, 0.14, 0.28), M('#2a4d8f'), 0, -0.2, 0));
+    const bow = Mesh(new GEO.ConeGeometry(0.14, 0.28, 4), M('#2a4d8f'), 0.6, -0.2, 0); bow.rotation.z = -Math.PI / 2; bow.rotation.x = Math.PI / 4; g.add(bow);
+    g.add(Mesh(new GEO.BoxGeometry(0.5, 0.16, 0.22), M('#f4f6f8'), -0.1, -0.05, 0));
+    g.add(Mesh(new GEO.BoxGeometry(0.3, 0.12, 0.18), M('#f4f6f8'), -0.1, 0.09, 0));
+    g.add(Mesh(new GEO.CylinderGeometry(0.04, 0.04, 0.14, 10), M('#e53935'), -0.25, 0.2, 0));
+    for (let i = 0; i < 4; i++) g.add(Mesh(new GEO.BoxGeometry(0.06, 0.04, 0.225), M('#2b3350'), -0.3 + i * 0.12, -0.04, 0));
+    g.add(Mesh(new GEO.BoxGeometry(1.3, 0.03, 0.5), M('#4aa8e0', { transparent: true, opacity: 0.75 }), 0, -0.3, 0));
+    return g;
+  }
+};
+
+/* ============================================================
+   6. ポスターと3Dオブジェクトを作る
+   ============================================================ */
+const units = [];      // ポスター
+const floaters = [];   // 空間にうかぶ3Dオブジェクト（かんたんな形 ＋ 薩摩川内の見どころ）
+
+function createPosterUnit(i, data) {
+  const outer = mk(), bob = mk(), frame = mk(), plane = mk(), eyeHolder = mk(), eyeSpin = mk();
+  frame.setAttribute('geometry', { primitive: 'box', width: POSTER_W + 0.14, height: POSTER_H + 0.14, depth: 0.05 });
+  frame.setAttribute('material', { shader: 'standard', color: '#ffffff', roughness: 0.6, metalness: 0 });
+  plane.setAttribute('geometry', { primitive: 'plane', width: POSTER_W, height: POSTER_H });
+  plane.setAttribute('position', { x: 0, y: 0, z: 0.027 });
+  plane.setAttribute('material', { shader: 'flat', color: '#e8ebf5' });
+  eyeHolder.setAttribute('position', { x: 0, y: POSTER_H / 2 + 0.65, z: 0 });
+  const eyeColor = hslToHex((i * 52 + 210) % 360, 85, 62);
+  eyeSpin.setAttribute('geometry', geometryFor(EYECATCHES[i % EYECATCHES.length], 0.5));
+  eyeSpin.setAttribute('material', materialFor('glossy', eyeColor));
+  eyeHolder.appendChild(eyeSpin);
+  bob.appendChild(frame); bob.appendChild(plane); bob.appendChild(eyeHolder);
+
+  // 実物大表示（lifeSize）があるポスターだけ、真下に3Dの「実物大で見る」ボタン板を浮かべる
+  let lifeBtn = null;
+  if (data.lifeSize && Number(data.lifeSize.height) > 0) {
+    lifeBtn = mk();
+    lifeBtn.setAttribute('geometry', { primitive: 'plane', width: 1.2, height: 0.3 });
+    lifeBtn.setAttribute('position', { x: 0, y: -POSTER_H / 2 - 0.28, z: 0.04 });
+    lifeBtn.setAttribute('material', { shader: 'flat', color: '#0284c7' });
+    bob.appendChild(lifeBtn);
+  }
+
+  outer.appendChild(bob);
+  galleryEl.appendChild(outer);
+
+  const u = {
+    i: i, data: data, outer: outer, bob: bob, frame: frame, plane: plane, eyeSpin: eyeSpin, eyeColor: eyeColor,
+    lifeBtn: lifeBtn,
+    cardSrc: '', placeholder: false, phase: i * 1.7, delay: 0.15 * i,
+    cur: { x: 0, y: POSTER_Y, z: 0, yaw: 0 }, tg: { x: 0, y: POSTER_Y, z: 0, yaw: 0 }
+  };
+  loadPosterTexture(i, data).then((res) => {
+    // ★ 画像のデータURLは、文字列ではなく「オブジェクト形式」で渡す（セミコロンで壊れないように）
+    plane.setAttribute('material', { src: res.src, shader: 'flat' });
+    u.cardSrc = res.src; u.placeholder = res.placeholder;
+  });
+  if (lifeBtn) {
+    fontsReady().then(() => {
+      lifeBtn.setAttribute('material', { src: makeLifeBtnDataURL(state.waterfallPosterIdx === i), shader: 'flat' });
+    });
+  }
+  return u;
+}
+
+function createBasicFloater(idx, f) {
+  const size = clamp(Number(f.size) || 1, 0.6, 1.4);
+  const outer = mk(), inner = mk();
+  inner.setAttribute('geometry', geometryFor(f.shape, size));
+  inner.setAttribute('material', materialFor(f.style, f.color || '#ffffff'));
+  outer.appendChild(inner); galleryEl.appendChild(outer);
+  const rnd = mulberry32(100 + idx * 31);
+  return {
+    kind: 'basic', idx: idx, size: size, style: f.style, color: f.color || '#ffffff', outer: outer, inner: inner,
+    spin: 0.18 + rnd() * 0.3, bobAmp: 0.08 + rnd() * 0.1, bobFreq: 0.5 + rnd() * 0.5, phase: rnd() * 6.28,
+    delay: 0.5 + 0.1 * idx, cur: { x: 0, y: 2, z: 0 }, tg: { x: 0, y: 2, z: 0 }
+  };
+}
+
+function createSpotFloater(idx, f) {
+  const build = MODEL_BUILDERS[f.model];
+  if (!build || !LOCAL_SPOTS[f.model]) return null;
+  const size = clamp(Number(f.size) || 1, 0.6, 1.4);
+  const raw = build();
+  raw.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(raw), sz = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());
+  raw.position.sub(ctr);                                               // まん中に寄せる
+  const wrapper = new THREE.Group(); wrapper.add(raw);
+  wrapper.scale.setScalar(size / Math.max(sz.x, sz.y, sz.z, 0.001));   // 指定の大きさ（0.6〜1.4m）に合わせる
+  const outer = mk(), inner = mk();
+  inner.setObject3D('model', wrapper);
+  outer.appendChild(inner); galleryEl.appendChild(outer);
+  const rnd = mulberry32(500 + idx * 17);
+  return {
+    kind: 'spot', idx: idx, model: f.model, size: size, outer: outer, inner: inner, wrapper: wrapper,
+    spin: 0.2 + rnd() * 0.25, bobAmp: 0.07 + rnd() * 0.08, bobFreq: 0.5 + rnd() * 0.5, phase: rnd() * 6.28,
+    delay: 0.5 + 0.1 * idx, cur: { x: 0, y: 2, z: 0 }, tg: { x: 0, y: 2, z: 0 }
+  };
+}
+
+/* ============================================================
+   7. 3つの展示レイアウト（自分が原点で、-Z＝まっすぐ前を向いている前提）
+   ※ 実効の間隔倍率 ＝ GAP × SPACES[いまの広さ]
+   ============================================================ */
+function spaceScale() {
+  return GAP * (SPACES[state.space] || SPACES.wide || 1.8);
+}
+
+function posterTargets(name) {
+  const n = POSTERS.length, out = [], sc = spaceScale();
+  for (let i = 0; i < n; i++) {
+    if (name === 'circle') {
+      // サークル型：基準半径 max(2.5, 枚数×0.45) × 実効倍率
+      const R = Math.max(2.5, n * 0.45) * sc, a = (i / n) * Math.PI * 2;
+      const x = R * Math.sin(a), z = -R * Math.cos(a);
+      out.push({ x: x, y: POSTER_Y, z: z, yaw: Math.atan2(-x, -z) });
+    } else if (name === 'street') {
+      // ストリート型：基準の通路半幅2.0m・前後間隔3.0m × 実効倍率
+      const half = 2.0 * sc, pitch = 3.0 * sc, side = (i % 2 === 0) ? -1 : 1, row = Math.floor(i / 2);
+      out.push({ x: side * half, y: POSTER_Y, z: -(row + 1) * pitch, yaw: side < 0 ? Math.PI / 2 - 0.2 : -Math.PI / 2 + 0.2 });
+    } else {
+      // グリッド型：3列・基準横2.6m・縦3.4m × 実効倍率
+      const dx = 2.6 * sc, dz = 3.4 * sc, row = Math.floor(i / 3), col = i % 3;
+      const cnt = Math.min(3, n - row * 3);
+      out.push({ x: (col - (cnt - 1) / 2) * dx, y: POSTER_Y, z: -(row + 1) * dz, yaw: 0 });
+    }
+  }
+  return out;
+}
+
+// 3Dオブジェクトを、ポスターに重ならない場所へ置く（「レイアウト名＋広さ」をキーにして記憶）
+const floaterCache = {};
+function floaterTargets(name, pt) {
+  const cacheKey = name + '_' + state.space;
+  if (floaterCache[cacheKey]) return floaterCache[cacheKey];
+  const sc = spaceScale();
+  const rng = mulberry32({ circle: 11, street: 23, grid: 37 }[name] || 5);
+  let minX = 0, maxX = 0, minZ = 0, maxZ = 0;
+  pt.forEach((p) => { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minZ = Math.min(minZ, p.z); maxZ = Math.max(maxZ, p.z); });
+  const margin = 3.6 * Math.max(1, sc * 0.85), placed = [], out = new Array(floaters.length);
+  const order = floaters.map((f, i) => i).sort((a, b) => floaters[b].size - floaters[a].size);
+  for (const idx of order) {
+    const r = floaters[idx].size / 2;
+    let pos = null;
+    for (let at = 0; at < 700 && !pos; at++) {
+      const sp = 1 + at / 160;                                   // 見つからなければ探す範囲を広げる
+      const x = minX - margin * sp + rng() * ((maxX - minX) + 2 * margin * sp);
+      const z = minZ - margin * sp + rng() * ((maxZ - minZ) + 2 * margin * sp);
+      const y = (r + 0.65) + rng() * (3.6 - (r + 0.65));
+      if (Math.hypot(x, z) < 1.9 + r) continue;                  // 自分のすぐそばには置かない
+      let ok = true;
+      for (const p of pt) { if (Math.hypot(x - p.x, z - p.z) < r + 1.5) { ok = false; break; } }   // ポスターと半径+1.5m以上あける
+      if (!ok) continue;
+      if (name === 'street' && Math.abs(x) < 1.2 * sc + r && z > minZ - 2) continue;              // 通路はあけておく
+      for (const q of placed) { if (Math.hypot(x - q.x, y - q.y, z - q.z) < r + q.r + 0.45) { ok = false; break; } }
+      if (ok) pos = { x: x, y: y, z: z };
+    }
+    if (!pos) {
+      const a = idx * 2.4, far = Math.max(Math.abs(minX), Math.abs(maxX), Math.abs(minZ), Math.abs(maxZ)) + 4.5 + r;
+      pos = { x: Math.sin(a) * far, y: 1.6 + r, z: -Math.cos(a) * far };
+    }
+    placed.push({ x: pos.x, y: pos.y, z: pos.z, r: r });
+    out[idx] = pos;
+  }
+  floaterCache[cacheKey] = out;
+  return out;
+}
+
+function applyLayout(name, instant) {
+  state.layout = name;
+  const pt = posterTargets(name), ft = floaterTargets(name, pt);
+  units.forEach((u, i) => { u.tg = pt[i]; if (instant) u.cur = { x: pt[i].x, y: pt[i].y, z: pt[i].z, yaw: pt[i].yaw }; });
+  floaters.forEach((f, i) => { f.tg = ft[i]; if (instant) f.cur = { x: ft[i].x, y: ft[i].y, z: ft[i].z }; });
+  $$('#layoutBar button').forEach((b) => b.classList.toggle('active', b.dataset.layout === name));
+}
+
+/* ============================================================
+   8. 昼モード・夜モード（あかり・光り方・きらきら粒）
+   ============================================================ */
+const SPARK_N = 180;
+const spark = (function () {
+  const pos = new Float32Array(SPARK_N * 3), rnd = mulberry32(777);
+  for (let i = 0; i < SPARK_N; i++) {                      // 自分のまわりの空間に、粒をばらまく
+    const a = rnd() * Math.PI * 2, r = 2.5 + rnd() * 8;
+    pos[i * 3] = Math.cos(a) * r; pos[i * 3 + 1] = 0.3 + rnd() * 5; pos[i * 3 + 2] = Math.sin(a) * r;
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const c = document.createElement('canvas'); c.width = c.height = 64;       // まるい光の絵
+  const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.4, 'rgba(255,255,255,.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+  const mat = new THREE.PointsMaterial({ size: 0.08, map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, sizeAttenuation: true });
+  const pts = new THREE.Points(geo, mat);
+  pts.frustumCulled = false;
+  sceneEl.object3D.add(pts);
+  return { pts: pts, mat: mat, geo: geo };
+})();
+
+function applyTheme(name, save) {
+  state.theme = name;
+  if (save) store.set('theme', name);
+  document.body.setAttribute('data-theme', name);
+  const night = name === 'night';
+  $('#lightAmbient').setAttribute('light', { type: 'ambient', color: night ? '#8fa4ff' : '#ffffff', intensity: night ? 0.5 : 0.95 });
+  $('#lightSun').setAttribute('light', { type: 'directional', color: night ? '#9db4ff' : '#fff4e0', intensity: night ? 0.6 : 0.95 });
+  // 夜モード：つやのある物体を、ほんのり内側から光らせる
+  floaters.forEach((f) => {
+    if (f.kind === 'basic' && f.style !== 'wire') {
+      f.inner.setAttribute('material', 'emissive', night ? f.color : '#000000');
+      f.inner.setAttribute('material', 'emissiveIntensity', night ? 0.5 : 0);
+    }
+  });
+  units.forEach((u) => {
+    u.eyeSpin.setAttribute('material', 'emissive', night ? u.eyeColor : '#000000');
+    u.eyeSpin.setAttribute('material', 'emissiveIntensity', night ? 0.5 : 0);
+  });
+  glowMats.forEach((m) => { m.emissive.copy(night ? m.color : new THREE.Color(0x000000)); m.emissiveIntensity = night ? 0.4 : 0; });
+  // きらきらの粒：夜は星のように多く、昼はやさしい光の粒を少しだけ
+  spark.mat.color.set(night ? '#dfe8ff' : '#ffe9a8');
+  spark.mat.size = night ? 0.09 : 0.06;
+  spark.mat.blending = night ? THREE.AdditiveBlending : THREE.NormalBlending;
+  spark.mat.needsUpdate = true;
+  spark.geo.setDrawRange(0, night ? SPARK_N : 70);
+  $$('[data-theme-set]').forEach((b) => b.classList.toggle('on', b.dataset.themeSet === name));
+  if (bgm) bgm.setNight(night);                             // BGMの雰囲気も切りかえ
+  if (waterfallMgr) waterfallMgr.setNight(night);           // 実物大の滝の水の明るさも切りかえ
+}
+
+/* ============================================================
+   9. BGM（明るくはずむポップなステップシーケンサー。音声ファイル不要）
+   ・昼＝Cメジャー（約126BPM）／ 夜＝Dメジャー（2半音上・約106BPM・ドラム控えめ0.55倍）
+   ・8分音符を1ステップとし、100msごとに0.45秒先まで予約再生
+   ============================================================ */
+const bgm = (function () {
+  let ctx = null, master, dryBus, echoBus, timer = null, on = false, vol = 0.6, night = false;
+  let nextTime = 0, step = 0, noiseBuf = null;
+  const mf = (m) => 440 * Math.pow(2, (m - 69) / 12);
+
+  // 16小節のコード進行（ベース音とコード構成音：Cメジャー基準）
+  const PROG = [
+    // Aセクション：C → G → Am → F → C → G → F → G
+    { b: 36, c: [60, 64, 67] }, { b: 43, c: [59, 62, 67] }, { b: 45, c: [60, 64, 69] }, { b: 41, c: [60, 65, 69] },
+    { b: 36, c: [60, 64, 67] }, { b: 43, c: [59, 62, 67] }, { b: 41, c: [60, 65, 69] }, { b: 43, c: [59, 62, 67] },
+    // Bセクション：F → G → Em → Am → F → G → C → G
+    { b: 41, c: [60, 65, 69] }, { b: 43, c: [59, 62, 67] }, { b: 40, c: [59, 64, 67] }, { b: 45, c: [60, 64, 69] },
+    { b: 41, c: [60, 65, 69] }, { b: 43, c: [59, 62, 67] }, { b: 36, c: [60, 64, 67] }, { b: 43, c: [59, 62, 67] }
+  ];
+  // 8ステップ（1小節）ごとのメロディの型（-1は休み、0〜2はコード構成音、3は1オクターブ上）
+  const MEL_PATTERNS = [
+    [0, -1, 1, 2, 3, -1, 2, 1],
+    [2, -1, 1, 0, 1, 2, -1, 0],
+    [0, 2, -1, 1, 2, -1, 3, -1],
+    [1, -1, 2, 0, -1, 1, 2, -1]
+  ];
+
+  function init() {
+    if (ctx) return true;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    ctx = new AC();
+    master = ctx.createGain(); master.gain.value = 0;
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -16; comp.knee.value = 12; comp.ratio.value = 4; comp.attack.value = 0.005; comp.release.value = 0.15;
+
+    dryBus = ctx.createGain();
+    echoBus = ctx.createGain();
+    // エコー（Delay ＋ Feedback ＋ LowPass）はコードとメロディ（echoBus）にだけかける
+    const delay = ctx.createDelay(1.5); delay.delayTime.value = 0.24;
+    const fb = ctx.createGain(); fb.gain.value = 0.28;
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2100;
+    const wet = ctx.createGain(); wet.gain.value = 0.30;
+
+    dryBus.connect(master);
+    echoBus.connect(master);
+    echoBus.connect(delay); delay.connect(lp); lp.connect(fb); fb.connect(delay); lp.connect(wet); wet.connect(master);
+    master.connect(comp); comp.connect(ctx.destination);
+
+    // ドラム用の白いノイズ波形
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 0.25, ctx.sampleRate);
+    const ch = noiseBuf.getChannelData(0);
+    for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+    return true;
+  }
+
+  function playKick(t0, gainMul) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(135, t0);
+    o.frequency.exponentialRampToValueAtTime(44, t0 + 0.11);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.24 * gainMul, t0 + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.16);
+    o.connect(g); g.connect(dryBus);
+    o.start(t0); o.stop(t0 + 0.18);
+  }
+  function playClap(t0, gainMul) {
+    const src = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = noiseBuf;
+    bp.type = 'bandpass'; bp.frequency.value = 1400; bp.Q.value = 1.2;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.14 * gainMul, t0 + 0.005);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.12);
+    src.connect(bp); bp.connect(g); g.connect(dryBus);
+    src.start(t0); src.stop(t0 + 0.14);
+  }
+  function playHat(t0, gainMul, accent) {
+    const src = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), g = ctx.createGain();
+    src.buffer = noiseBuf;
+    hp.type = 'highpass'; hp.frequency.value = 7200;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime((accent ? 0.065 : 0.04) * gainMul, t0 + 0.003);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.055);
+    src.connect(hp); hp.connect(g); g.connect(dryBus);
+    src.start(t0); src.stop(t0 + 0.07);
+  }
+  function playBass(freq, t0, dur) {
+    const o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+    o.type = 'triangle'; o.frequency.value = freq;
+    lp.type = 'lowpass'; lp.frequency.value = 650;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.18, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(lp); lp.connect(g); g.connect(dryBus);
+    o.start(t0); o.stop(t0 + dur + 0.02);
+  }
+  function playChordStab(notes, t0, dur) {
+    notes.forEach((m) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'triangle'; o.frequency.value = mf(m);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(0.042, t0 + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(echoBus);
+      o.start(t0); o.stop(t0 + dur + 0.03);
+    });
+  }
+  function playMarimba(freq, t0, dur) {
+    const o1 = ctx.createOscillator(), g1 = ctx.createGain();
+    const o2 = ctx.createOscillator(), g2 = ctx.createGain();
+    o1.type = 'triangle'; o1.frequency.value = freq;
+    o2.type = 'sine';     o2.frequency.value = freq * 4;     // マリンバ特有の倍音
+    g1.gain.setValueAtTime(0.0001, t0);
+    g1.gain.linearRampToValueAtTime(0.12, t0 + 0.008);
+    g1.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    g2.gain.setValueAtTime(0.0001, t0);
+    g2.gain.linearRampToValueAtTime(0.032, t0 + 0.004);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.07);
+    o1.connect(g1); g1.connect(echoBus);
+    o2.connect(g2); g2.connect(echoBus);
+    o1.start(t0); o1.stop(t0 + dur + 0.03);
+    o2.start(t0); o2.stop(t0 + 0.09);
+  }
+
+  function scheduleStep(s, t0, stepDur) {
+    const shift = night ? 2 : 0;                           // 夜モードは2半音上（Dメジャー）
+    const drumMul = night ? 0.55 : 1.0;                    // 夜モードはドラム控えめ（0.55倍）
+    const bar = Math.floor(s / 8) % PROG.length;
+    const sub = s % 8;
+    const ch = PROG[bar];
+
+    // 1. ドラム（1・3拍目キック、2・4拍目手拍子、毎ステップハイハット）
+    if (sub === 0 || sub === 4) playKick(t0, drumMul);
+    if (sub === 2 || sub === 6) playClap(t0, drumMul);
+    playHat(t0, drumMul, sub % 2 === 1);
+
+    // 2. はねるベース（1拍目・うら・3拍目・4拍目うら）
+    if (sub === 0 || sub === 4) playBass(mf(ch.b + shift), t0, stepDur * 1.3);
+    else if (sub === 3 || sub === 7) playBass(mf(ch.b + 12 + shift), t0, stepDur * 0.85);
+
+    // 3. うらうちのコード（1・2・3・4拍目の「うら」＝奇数ステップで短く刻む）
+    if (sub % 2 === 1) {
+      playChordStab(ch.c.map((n) => n + shift), t0, stepDur * 0.85);
+    }
+
+    // 4. マリンバ風のメロディ（その小節のコード構成音だけを使用）
+    const pat = MEL_PATTERNS[(bar + (night ? 2 : 0)) % MEL_PATTERNS.length];
+    const deg = pat[sub];
+    if (deg >= 0) {
+      const baseNote = deg === 3 ? ch.c[0] + 12 : ch.c[deg % ch.c.length];
+      playMarimba(mf(baseNote + 12 + shift), t0, stepDur * 1.45);
+    }
+  }
+
+  function schedule() {
+    if (!ctx || !on) return;
+    const now = ctx.currentTime;
+    // 画面が固まって予約が遅れたときは、現在時刻に合わせなおす
+    if (nextTime < now - 0.05) nextTime = now + 0.02;
+    const bpm = night ? 106 : 126;
+    const stepDur = 60 / bpm / 2;                          // 8分音符1ステップの秒数
+    while (nextTime < now + 0.45) {
+      scheduleStep(step, nextTime, stepDur);
+      nextTime += stepDur;
+      step++;
+    }
+  }
+
+  return {
+    start() {
+      if (!init()) return;
+      if (ctx.resume) ctx.resume();
+      if (on) return;
+      on = true;
+      nextTime = ctx.currentTime + 0.06;
+      master.gain.cancelScheduledValues(ctx.currentTime);
+      master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
+      master.gain.linearRampToValueAtTime(vol * 0.9, ctx.currentTime + 1.5);  // 約1.5秒フェードイン
+      schedule();
+      timer = setInterval(schedule, 100);
+    },
+    stop() {
+      if (!ctx || !on) return;
+      on = false;
+      master.gain.cancelScheduledValues(ctx.currentTime);
+      master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
+      master.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.5);
+      clearInterval(timer); timer = null;
+    },
+    setVolume(v) { vol = v; if (ctx && on) master.gain.setTargetAtTime(v * 0.9, ctx.currentTime, 0.08); },
+    setNight(n) { night = n; },
+    pause() { if (ctx && on && ctx.suspend) ctx.suspend(); },              // 画面を閉じたら止める
+    resume() { if (ctx && on && ctx.resume) ctx.resume(); },
+    isOn() { return on; }
+  };
+})();
+document.addEventListener('visibilitychange', () => { if (document.hidden) bgm.pause(); else bgm.resume(); });
+
+/* ============================================================
+   10. 実物大の滝（藤本滝などの lifeSize ポスター用・外部画像なし）
+   ・メートル＝THREEの1単位。縮尺をかけない実物大で生成
+   ・scene 直下に置き、再配置では動かない
+   ・表示中だけ毎フレーム更新し、非表示のときは計算しない
+   ============================================================ */
+const waterfallMgr = (function () {
+  const group = new THREE.Group();
+  group.visible = false;
+  sceneEl.object3D.add(group);
+
+  let active = false, animStart = 0, targetScale = 1, activeSpec = null;
+  let waterStreams = [], mistPts = null, mistPos = null, mistVel = null, mistMaxY = 6;
+  let signSprites = [];
+
+  // ハッシュ関数で頂点をずらしたごつごつの岩箱
+  function makeRockBox(w, h, d, colorHex, seed) {
+    const segW = Math.max(4, Math.round(w / 1.5));
+    const segH = Math.max(4, Math.round(h / 1.5));
+    const segD = Math.max(3, Math.round(d / 1.5));
+    const geo = new THREE.BoxGeometry(w, h, d, segW, segH, segD);
+    const pos = geo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const vx = pos.getX(i), vy = pos.getY(i), vz = pos.getZ(i);
+      const n = Math.sin(vx * 1.7 + vy * 2.3 + seed) * Math.cos(vz * 1.9 - vy * 1.3 + seed * 0.7);
+      const n2 = Math.sin(vx * 3.1 - vz * 2.7 + seed * 1.3);
+      pos.setXYZ(i, vx + n * 0.45, vy + n2 * 0.25, vz + n * 0.45);
+    }
+    geo.computeVertexNormals();
+    const mat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.92, metalness: 0.04, flatShading: true });
+    return new THREE.Mesh(geo, mat);
+  }
+
+  // 上下がつながる「白い縦すじ」の水テクスチャ
+  function makeWaterTexture(seed) {
+    const W = 256, H = 512, c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const g = c.getContext('2d');
+    const rnd = mulberry32(seed);
+    g.clearRect(0, 0, W, H);
+    const baseGrad = g.createLinearGradient(0, 0, W, 0);
+    baseGrad.addColorStop(0, 'rgba(180,230,255,0.0)');
+    baseGrad.addColorStop(0.15, 'rgba(195,238,255,0.42)');
+    baseGrad.addColorStop(0.5, 'rgba(225,248,255,0.58)');
+    baseGrad.addColorStop(0.85, 'rgba(195,238,255,0.42)');
+    baseGrad.addColorStop(1, 'rgba(180,230,255,0.0)');
+    g.fillStyle = baseGrad;
+    g.fillRect(0, 0, W, H);
+
+    // 上下シームレスに縦すじを描画（y と y-H と y+H の3回描いて繋ぎ目を消す）
+    for (let i = 0; i < 95; i++) {
+      const x = 14 + rnd() * (W - 28);
+      const y = rnd() * H;
+      const len = 60 + rnd() * 160;
+      const lw = 1.5 + rnd() * 4.5;
+      const alpha = 0.25 + rnd() * 0.55;
+      g.strokeStyle = 'rgba(255,255,255,' + alpha.toFixed(2) + ')';
+      g.lineWidth = lw;
+      g.lineCap = 'round';
+      [-H, 0, H].forEach((oy) => {
+        g.beginPath(); g.moveTo(x, y + oy); g.lineTo(x, y + len + oy); g.stroke();
+      });
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = THREE.ClampToEdgeWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    return tex;
+  }
+
+  // 看板スプライト（日英切り替え時に描きなおせるよう spec を保持）
+  function makeSignSprite(textKey, params, bgHex) {
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 128;
+    const tex = new THREE.CanvasTexture(c);
+    const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false });
+    const sp = new THREE.Sprite(mat);
+    const item = { sprite: sp, canvas: c, tex: tex, textKey: textKey, params: params, bgHex: bgHex || 'rgba(14,22,48,0.88)' };
+    drawSign(item);
+    signSprites.push(item);
+    return sp;
+  }
+  function drawSign(item) {
+    const c = item.canvas, g = c.getContext('2d');
+    g.clearRect(0, 0, c.width, c.height);
+    roundRectPath(g, 10, 14, c.width - 20, c.height - 28, 28);
+    g.fillStyle = item.bgHex; g.fill();
+    g.lineWidth = 4; g.strokeStyle = 'rgba(255,255,255,0.85)'; g.stroke();
+    g.fillStyle = '#ffffff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '900 44px "Noto Sans JP",sans-serif';
+    const label = item.textKey.startsWith('raw:') ? item.textKey.slice(4) : t(item.textKey, item.params);
+    g.fillText(label, c.width / 2, c.height / 2 + 2);
+    item.tex.needsUpdate = true;
+  }
+
+  function clearGroup() {
+    while (group.children.length) {
+      const ch = group.children[0];
+      group.remove(ch);
+      ch.traverse((o) => {
+        if (o.geometry) o.geometry.dispose();
+        if (o.material) {
+          if (o.material.map) o.material.map.dispose();
+          o.material.dispose();
+        }
+      });
+    }
+    waterStreams = [];
+    signSprites = [];
+    mistPts = null;
+  }
+
+  function buildWaterfall(spec, dist) {
+    clearGroup();
+    const H = Number(spec.height) || 26.2;
+    const U = clamp(Number(spec.upper) || H * 0.8, 1, H - 1);
+    const L = Math.max(0.5, +(H - U).toFixed(1));
+    const W = Number(spec.width) || 15;
+
+    // 1. 岩（上段の崖・下段の岩・奥の壁）※底面を y=0 に合わせる
+    const backWall = makeRockBox(W * 1.45, H + 1.2, 4.0, '#4b4640', 1.1);
+    backWall.position.set(0, (H + 1.2) / 2, -2.6);
+    group.add(backWall);
+
+    const upperCliff = makeRockBox(W * 1.15, U, 2.8, '#5c554d', 2.4);
+    upperCliff.position.set(0, L + U / 2, -1.1);
+    group.add(upperCliff);
+
+    const lowerRock = makeRockBox(W * 1.25, L, 3.6, '#524b43', 3.7);
+    lowerRock.position.set(0, L / 2, 0.2);
+    group.add(lowerRock);
+
+    // 左右の岩壁
+    [-1, 1].forEach((side, idx) => {
+      const sideCliff = makeRockBox(W * 0.35, H * 0.92, 4.2, '#4f4840', 5.1 + idx);
+      sideCliff.position.set(side * (W * 0.68), (H * 0.92) / 2, -0.3);
+      group.add(sideCliff);
+    });
+
+    // 2. 水（上段は崖の前 z=0.45〜0.65、下段は岩の前に z=2.15〜2.35 で重なり防止）
+    const waterLayers = [
+      { zOff: 0.0,  speed: 1.35, wMul: 0.72, seed: 101 },
+      { zOff: 0.12, speed: 1.85, wMul: 0.64, seed: 202 },
+      { zOff: 0.22, speed: 2.30, wMul: 0.52, seed: 303 }
+    ];
+    waterLayers.forEach((ly) => {
+      // 上段の水（y: L 〜 H）
+      const texU = makeWaterTexture(ly.seed);
+      texU.repeat.set(1, Math.max(1, U / 6));
+      const matU = new THREE.MeshBasicMaterial({ map: texU, transparent: true, depthWrite: false, color: 0xffffff });
+      matU.userData.baseColor = new THREE.Color(0xffffff);
+      const meshU = new THREE.Mesh(new THREE.PlaneGeometry(W * ly.wMul, U + 0.3), matU);
+      meshU.position.set(0, L + U / 2, 0.45 + ly.zOff);
+      group.add(meshU);
+      waterStreams.push({ tex: texU, mat: matU, speed: ly.speed });
+
+      // 下段の水（y: 0 〜 L+0.4）
+      const texL = makeWaterTexture(ly.seed + 50);
+      texL.repeat.set(1, Math.max(1, L / 4));
+      const matL = new THREE.MeshBasicMaterial({ map: texL, transparent: true, depthWrite: false, color: 0xffffff });
+      matL.userData.baseColor = new THREE.Color(0xffffff);
+      const meshL = new THREE.Mesh(new THREE.PlaneGeometry(W * (ly.wMul + 0.08), L + 0.5), matL);
+      meshL.position.set(0, (L + 0.5) / 2, 2.15 + ly.zOff);
+      group.add(meshL);
+      waterStreams.push({ tex: texL, mat: matL, speed: ly.speed * 1.15 });
+    });
+
+    // 3. 滝つぼ（視聴位置 dist の中に入らないよう半径を制限）
+    const poolRadius = Math.min(Math.max(3, W * 0.4), Math.max(3, dist - 2.5));
+    const poolGeo = new THREE.CircleGeometry(poolRadius, 40);
+    const poolMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.52, depthWrite: false });
+    poolMat.userData.baseColor = new THREE.Color(0x38bdf8);
+    const poolMesh = new THREE.Mesh(poolGeo, poolMat);
+    poolMesh.rotation.x = -Math.PI / 2;
+    poolMesh.position.set(0, 0.02, 2.2);
+    group.add(poolMesh);
+    waterStreams.push({ tex: null, mat: poolMat, speed: 0 });
+
+    // 4. 水けむり（柔らかい丸のテクスチャ、約80粒がゆっくり上昇）
+    const MIST_N = 80;
+    mistPos = new Float32Array(MIST_N * 3);
+    mistVel = new Float32Array(MIST_N);
+    mistMaxY = Math.min(8, L + 3.5);
+    const rnd = mulberry32(909);
+    for (let i = 0; i < MIST_N; i++) {
+      mistPos[i * 3]     = (rnd() - 0.5) * (W * 0.9);
+      mistPos[i * 3 + 1] = 0.2 + rnd() * mistMaxY;
+      mistPos[i * 3 + 2] = 1.6 + rnd() * 2.4;
+      mistVel[i]         = 0.45 + rnd() * 0.55;
+    }
+    const mistGeo = new THREE.BufferGeometry();
+    mistGeo.setAttribute('position', new THREE.BufferAttribute(mistPos, 3));
+    const mc = document.createElement('canvas'); mc.width = mc.height = 64;
+    const mg = mc.getContext('2d'), mgr = mg.createRadialGradient(32, 32, 0, 32, 32, 32);
+    mgr.addColorStop(0, 'rgba(255,255,255,0.65)');
+    mgr.addColorStop(0.5, 'rgba(220,245,255,0.28)');
+    mgr.addColorStop(1, 'rgba(255,255,255,0)');
+    mg.fillStyle = mgr; mg.fillRect(0, 0, 64, 64);
+    const mistMat = new THREE.PointsMaterial({ size: 1.5, map: new THREE.CanvasTexture(mc), transparent: true, depthWrite: false });
+    mistPts = new THREE.Points(mistGeo, mistMat);
+    mistPts.frustumCulled = false;
+    group.add(mistPts);
+
+    // 5. 木（円すい＋円柱を崖の上と両側に配置）
+    const trunkMat = new THREE.MeshStandardMaterial({ color: '#5c3d28', roughness: 0.9 });
+    const leafMat  = new THREE.MeshStandardMaterial({ color: '#2e7d32', roughness: 0.8 });
+    function addTree(tx, ty, tz, scale) {
+      const tg = new THREE.Group();
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18 * scale, 0.25 * scale, 1.4 * scale, 8), trunkMat);
+      trunk.position.y = 0.7 * scale;
+      const crown1 = new THREE.Mesh(new THREE.ConeGeometry(1.1 * scale, 2.4 * scale, 8), leafMat);
+      crown1.position.y = 2.2 * scale;
+      const crown2 = new THREE.Mesh(new THREE.ConeGeometry(0.85 * scale, 1.9 * scale, 8), leafMat);
+      crown2.position.y = 3.3 * scale;
+      tg.add(trunk, crown1, crown2);
+      tg.position.set(tx, ty, tz);
+      group.add(tg);
+    }
+    // 崖の上の木々
+    [-W * 0.45, -W * 0.2, W * 0.22, W * 0.48].forEach((tx, idx) => addTree(tx, H, -1.6 - (idx % 2) * 0.7, 1.1 + (idx % 2) * 0.25));
+    // 両側の木々
+    [-W * 0.62, W * 0.62].forEach((tx, idx) => {
+      addTree(tx, 0, 2.8, 1.25);
+      addTree(tx * 1.15, 0, 0.5, 1.05 + idx * 0.15);
+    });
+
+    // 6. 高さ目もり（黄色い柱に5mごとの目もりと「5m」「10m」…の看板）
+    const poleX = -W * 0.56, poleZ = 2.6;
+    const poleMat = new THREE.MeshStandardMaterial({ color: '#facc15', roughness: 0.4 });
+    const tickMat = new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.5 });
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, H, 12), poleMat);
+    pole.position.set(poleX, H / 2, poleZ);
+    group.add(pole);
+    for (let m = 5; m <= Math.floor(H); m += 5) {
+      const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.12, 12), tickMat);
+      ring.position.set(poleX, m, poleZ);
+      group.add(ring);
+      const sp = makeSignSprite('raw:' + m + 'm', null, 'rgba(202,138,4,0.92)');
+      sp.scale.set(2.4, 0.6, 1);
+      sp.position.set(poleX - 1.5, m, poleZ);
+      group.add(sp);
+    }
+
+    // 7. 身長1.7mの人形（円柱と球）と「身長1.7mの人」看板
+    const personX = W * 0.52, personZ = 3.2;
+    const personMat = new THREE.MeshStandardMaterial({ color: '#f97316', roughness: 0.5 });
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.2, 1.38, 14), personMat);
+    body.position.set(personX, 0.69, personZ);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 12), personMat);
+    head.position.set(personX, 1.54, personZ);
+    group.add(body, head);
+    const personSign = makeSignSprite('wf.person', null, 'rgba(234,88,12,0.92)');
+    personSign.scale.set(3.4, 0.85, 1);
+    personSign.position.set(personX, 2.35, personZ);
+    group.add(personSign);
+
+    // 8. 落差・上の段・下の段の看板
+    const totalSign = makeSignSprite('wf.total', { h: H }, 'rgba(3,105,161,0.92)');
+    totalSign.scale.set(4.8, 1.2, 1);
+    totalSign.position.set(0, H + 1.4, 1.2);
+    group.add(totalSign);
+
+    const upperSign = makeSignSprite('wf.upper', { u: U }, 'rgba(15,23,42,0.88)');
+    upperSign.scale.set(4.2, 1.05, 1);
+    upperSign.position.set(W * 0.36, L + U * 0.55, 1.4);
+    group.add(upperSign);
+
+    const lowerSign = makeSignSprite('wf.lower', { l: L }, 'rgba(15,23,42,0.88)');
+    lowerSign.scale.set(4.2, 1.05, 1);
+    lowerSign.position.set(W * 0.36, Math.max(1.2, L * 0.5), 2.8);
+    group.add(lowerSign);
+
+    setNight(state.theme === 'night');
+  }
+
+  function setNight(night) {
+    // 夜モードでは水の色を約0.62倍の明るさにする（元の色を userData に保存して掛け算）
+    const mul = night ? 0.62 : 1.0;
+    waterStreams.forEach((ws) => {
+      if (ws.mat && ws.mat.userData.baseColor) {
+        ws.mat.color.copy(ws.mat.userData.baseColor).multiplyScalar(mul);
+      }
+    });
+  }
+
+  function updateLifeButtons() {
+    units.forEach((u, idx) => {
+      if (u.lifeBtn) {
+        fontsReady().then(() => {
+          u.lifeBtn.setAttribute('material', { src: makeLifeBtnDataURL(state.waterfallPosterIdx === idx), shader: 'flat' });
+        });
+      }
+    });
+    document.body.classList.toggle('waterfall-on', active);
+  }
+
+  return {
+    open(posterIdx) {
+      const d = POSTERS[posterIdx];
+      if (!d || !d.lifeSize) return;
+      const spec = d.lifeSize;
+      const H = Number(spec.height) || 26.2;
+      const W = Number(spec.width) || 15;
+      const dist = Number(spec.distance) > 0 ? Number(spec.distance) : Math.max(12, H * 0.85);
+
+      activeSpec = spec;
+      buildWaterfall(spec, dist);
+
+      // いま向いている方向の正面 dist メートル、底面 y=0 に配置し、こちらに正面を向ける
+      const h = getHeading().clone();
+      getCameraWorldPos(_p);
+      group.position.set(_p.x + h.x * dist, 0, _p.z + h.z * dist);
+      group.rotation.set(0, Math.atan2(-h.x, -h.z), 0);
+      group.scale.set(1, 0.02, 1);
+      group.visible = true;
+
+      active = true;
+      animStart = nowS();
+      targetScale = 1;
+      state.waterfallPosterIdx = posterIdx;
+      updateLifeButtons();
+      showToast(t('toast.waterfallOn', { h: H, w: W }), 9000);
+    },
+    close(silent) {
+      if (!active && !group.visible) return;
+      active = false;
+      group.visible = false;
+      state.waterfallPosterIdx = -1;
+      updateLifeButtons();
+      if (!silent) showToast(t('toast.waterfallOff'), 3000);
+    },
+    toggle(posterIdx) {
+      if (active && state.waterfallPosterIdx === posterIdx) this.close(false);
+      else this.open(posterIdx);
+    },
+    tick(dt, T) {
+      if (!active || !group.visible) return;
+      // にょきっと大きくなる演出（約0.8秒）
+      const p = clamp((T - animStart) / 0.8, 0, 1);
+      const sy = easeOutBack(p);
+      group.scale.set(1, Math.max(0.02, sy), 1);
+
+      // 水の流れアニメーション
+      for (let i = 0; i < waterStreams.length; i++) {
+        const ws = waterStreams[i];
+        if (ws.tex) ws.tex.offset.y += dt * ws.speed;
+      }
+      // 水けむりの上昇ループ
+      if (mistPts && mistPos) {
+        const cnt = mistVel.length;
+        for (let i = 0; i < cnt; i++) {
+          let y = mistPos[i * 3 + 1] + mistVel[i] * dt;
+          if (y > mistMaxY) y = 0.2;
+          mistPos[i * 3 + 1] = y;
+        }
+        mistPts.geometry.attributes.position.needsUpdate = true;
+      }
+    },
+    setNight: setNight,
+    refreshLang() {
+      signSprites.forEach(drawSign);
+      updateLifeButtons();
+    },
+    isOpen() { return active; }
+  };
+})();
+/* ============================================================
+   11. 毎フレームの動き（アニメーション・移動・向き）
+   ============================================================ */
+function easeOutBack(x) {
+  x = clamp(x, 0, 1);
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+}
+const _zee = new THREE.Vector3(0, 0, 1), _euler = new THREE.Euler(), _q0 = new THREE.Quaternion();
+const _q1 = new THREE.Quaternion(-Math.sqrt(0.5), 0, 0, Math.sqrt(0.5));
+const _devQ = new THREE.Quaternion(), _curQ = new THREE.Quaternion();
+function gyroToQuaternion(out, alpha, beta, gamma, orient) {
+  _euler.set(beta, alpha, -gamma, 'YXZ');
+  out.setFromEuler(_euler); out.multiply(_q1); out.multiply(_q0.setFromAxisAngle(_zee, -orient));
+}
+function screenAngleRad() {
+  const a = (screen.orientation && typeof screen.orientation.angle === 'number') ? screen.orientation.angle : (window.orientation || 0);
+  return a * Math.PI / 180;
+}
+function getHeading() {                          // いま向いている方向（水平ぶんだけ）
+  const cam = camEl.getObject3D('camera');
+  if (!cam) return lastHeading;
+  cam.updateWorldMatrix(true, false);
+  cam.getWorldDirection(_v);
+  _v.y = 0;
+  if (_v.lengthSq() < 0.04) return lastHeading;
+  _v.normalize(); lastHeading.copy(_v);
+  return lastHeading;
+}
+function getCameraWorldPos(target) {
+  const cam = camEl.getObject3D('camera');
+  if (!cam) return target.set(rigEl.object3D.position.x, EYE_HEIGHT, rigEl.object3D.position.z);
+  cam.updateWorldMatrix(true, false);
+  return cam.getWorldPosition(target);
+}
+// 「再配置」：いま立っている場所と向いている方向を、ギャラリーの正面にする
+function recenter() {
+  const h = getHeading().clone();
+  getCameraWorldPos(_p);
+  galleryEl.object3D.position.set(_p.x, 0, _p.z);
+  galleryEl.object3D.rotation.set(0, Math.atan2(-h.x, -h.z), 0);
+}
+
+window.__galleryTick = function (timeMs, dtMs) {
+  if (!state.running) return;
+  const dt = Math.min(dtMs / 1000, 0.1), T = nowS();
+  const renderer = sceneEl.renderer;
+  const inXR = !!(renderer && renderer.xr && renderer.xr.isPresenting);
+
+  // (a) カメラの向き（AR以外）：ジャイロ、なければ指ドラッグ
+  if (!inXR && !state.arActive) {
+    if (gyro.has) {
+      gyroToQuaternion(_devQ, THREE.MathUtils.degToRad(gyro.alpha), THREE.MathUtils.degToRad(gyro.beta), THREE.MathUtils.degToRad(gyro.gamma), screenAngleRad());
+      _curQ.slerp(_devQ, 1 - Math.exp(-dt * 30));
+      camEl.object3D.quaternion.copy(_curQ);
+    } else {
+      _euler.set(look.pitch, look.yaw, 0, 'YXZ');
+      camEl.object3D.quaternion.setFromEuler(_euler);
+    }
+  }
+  // (b) 予約の再配置
+  if (state.recenterAt && T >= state.recenterAt) { state.recenterAt = 0; recenter(); }
+
+  // (c) 移動：スティック ＋ 歩数ぶん
+  const rp = rigEl.object3D.position;
+  const sm = Math.hypot(state.stick.x, state.stick.y);
+  if (state.stickOn && sm > 0) {
+    const f = getHeading(), spd = STICK_SPEED * Math.min(1, sm);
+    const fwd = state.stick.y / sm, rgt = state.stick.x / sm;
+    rp.x += (f.x * fwd + (-f.z) * rgt) * spd * dt;
+    rp.z += (f.z * fwd + (f.x) * rgt) * spd * dt;
+  }
+  if (pendingMove.lengthSq() > 1e-6) {
+    const k = 1 - Math.exp(-dt * 7);
+    rp.x += pendingMove.x * k; rp.z += pendingMove.z * k;
+    pendingMove.multiplyScalar(1 - k);
+  }
+
+  // (d) ポスター
+  const tt = state.appearAt == null ? -1 : T - state.appearAt;
+  const kk = 1 - Math.exp(-dt * 4);
+  for (const u of units) {
+    const c = u.cur, g = u.tg;
+    c.x += (g.x - c.x) * kk; c.y += (g.y - c.y) * kk; c.z += (g.z - c.z) * kk; c.yaw += wrapAngle(g.yaw - c.yaw) * kk;
+    u.outer.object3D.position.set(c.x, c.y, c.z);
+    u.outer.object3D.rotation.set(0, c.yaw, 0);
+    u.bob.object3D.position.y = Math.sin(T * 1.1 + u.phase) * 0.06;
+    u.bob.object3D.rotation.z = Math.sin(T * 0.8 + u.phase) * 0.012;
+    u.eyeSpin.object3D.rotation.y += dt * 1.0;
+    u.outer.object3D.scale.setScalar(Math.max(0.001, easeOutBack((tt - u.delay) / 1.2)));
+  }
+  // (e) 3Dオブジェクト
+  for (const f of floaters) {
+    const c = f.cur, g = f.tg;
+    c.x += (g.x - c.x) * kk; c.y += (g.y - c.y) * kk; c.z += (g.z - c.z) * kk;
+    f.outer.object3D.position.set(c.x, c.y, c.z);
+    f.inner.object3D.position.y = Math.sin(T * f.bobFreq + f.phase) * f.bobAmp;
+    f.inner.object3D.rotation.y += dt * f.spin;
+    if (f.kind === 'basic') f.inner.object3D.rotation.x += dt * f.spin * 0.4;
+    f.inner.object3D.scale.setScalar(Math.max(0.001, easeOutBack((tt - f.delay) / 1.5)));
+  }
+  // (f) きらきらの粒：自分のまわりについてくる
+  spark.pts.position.set(rp.x, 0, rp.z);
+  spark.pts.rotation.y += dt * 0.02;
+  spark.mat.opacity = (state.theme === 'night' ? 0.75 : 0.65) + 0.25 * Math.sin(T * 1.3);
+
+  // (g) 実物大の滝（出している間だけ更新）
+  waterfallMgr.tick(dt, T);
+
+  // (h) AR中、スマホの位置が動かないかを見張る
+  const w = state.watch;
+  if (w && state.arActive) {
+    getCameraWorldPos(_p); _p.sub(rigEl.object3D.position);
+    if (!w.base) {
+      if (T - w.t0 > 1.0) { w.base = _p.clone(); w.t1 = T; }
+    } else {
+      w.max = Math.max(w.max, _p.distanceTo(w.base));
+      if (w.max > STUCK_EPSILON) state.watch = null;
+      else if (T - w.t1 >= STUCK_SECONDS) { state.watch = null; onStuck(); }
+    }
+  }
+};
+
+function onStuck() {
+  state.stickOn = true;
+  document.body.classList.add('stick-on');
+  setBadge('mode.stuck', ['why.stuck'], { sec: STUCK_SECONDS });
+  showToast(t('why.stuck', { sec: STUCK_SECONDS }), 8000);
+}
+
+/* ============================================================
+   12. センサー（ジャイロ・歩数）
+   ============================================================ */
+function requestSensorPermissions() {
+  const jobs = [];
+  if (isIOS) {                                   // iPhone は「ボタンを押した瞬間」に許可を聞く（機種名で判定）
+    try { if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') jobs.push(DeviceOrientationEvent.requestPermission().catch(() => 'error')); } catch (e) {}
+    try { if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') jobs.push(DeviceMotionEvent.requestPermission().catch(() => 'error')); } catch (e) {}
+  }
+  return Promise.all(jobs).then((r) => (r.indexOf('denied') >= 0 ? 'denied' : 'ok'));
+}
+let sensorsOn = false;
+function startSensors() {
+  if (sensorsOn) return; sensorsOn = true;
+  window.addEventListener('deviceorientation', (e) => {
+    if (e.alpha == null && e.beta == null) return;
+    gyro.alpha = e.alpha || 0; gyro.beta = e.beta || 0; gyro.gamma = e.gamma || 0;
+    if (!gyro.has) { gyro.has = true; _curQ.copy(_devQ); }
+  });
+  window.addEventListener('devicemotion', onMotion);
+}
+let gBase = 9.8, accSm = 0, lastStepMs = 0, stepArmed = true;
+function onMotion(e) {
+  const a = e.accelerationIncludingGravity;
+  if (!a || a.x == null) return;
+  const m = Math.hypot(a.x, a.y, a.z);
+  gBase += (m - gBase) * 0.05;
+  accSm += ((m - gBase) - accSm) * 0.35;
+  const now = performance.now();
+  if (stepArmed && accSm > STEP_THRESHOLD && now - lastStepMs > STEP_MIN_INTERVAL) { stepArmed = false; lastStepMs = now; doStep(); }
+  else if (!stepArmed && accSm < STEP_THRESHOLD * 0.35) stepArmed = true;
+}
+function doStep() {
+  if (!state.running || state.arActive) return;
+  const h = getHeading(), sign = state.backward ? -1 : 1;
+  pendingMove.x += h.x * STEP_LENGTH * sign;
+  pendingMove.z += h.z * STEP_LENGTH * sign;
+  state.steps++; $('#stepCount').textContent = state.steps;
+}
+
+/* ============================================================
+   13. AR（WebXR）の開始
+   ============================================================ */
+let xrPatched = false;
+function patchXR() {
+  if (xrPatched || !navigator.xr) return; xrPatched = true;
+  const orig = navigator.xr.requestSession.bind(navigator.xr);
+  // A-Frame の enterAR() は失敗しても何も言わず止まることがある → requestSession を包んで失敗を捕まえる
+  navigator.xr.requestSession = function (mode, init) {
+    init = init || {};
+    if (mode === 'immersive-ar') {
+      init.requiredFeatures = ['local'];
+      const opt = (init.optionalFeatures || []).filter((f) => f !== 'local-floor');
+      if (opt.indexOf('dom-overlay') < 0) opt.push('dom-overlay');
+      init.optionalFeatures = opt;
+      init.domOverlay = { root: uiEl };
+    }
+    return orig(mode, init).then((s) => s, (err) => { onARFailed(t('err.ar'), err); throw err; });
+  };
+}
+function onARFailed(title, err) {
+  showError(title, err);
+  if (state.arResolve) { const r = state.arResolve; state.arResolve = null; r(false); }
+}
+function tryEnterAR() {
+  return new Promise((resolve) => {
+    state.wantAR = true; patchXR();
+    const timer = setTimeout(() => onARFailed(t('err.arTimeout'), { name: 'Timeout', message: '' }), 25000);
+    state.arResolve = (v) => { clearTimeout(timer); resolve(v); };
+    try {
+      const p = sceneEl.enterAR();
+      if (p && typeof p.catch === 'function') p.catch((err) => onARFailed(t('err.ar'), err));
+    } catch (err) { onARFailed(t('err.ar'), err); }
+  });
+}
+sceneEl.addEventListener('enter-vr', () => {
+  if (state.wantAR && (sceneEl.is('ar-mode') || (sceneEl.renderer && sceneEl.renderer.xr.isPresenting))) onARStarted();
+});
+sceneEl.addEventListener('exit-vr', () => {
+  if (!state.arActive) return;
+  state.arActive = false; state.running = false; state.wantAR = false;
+  waterfallMgr.close(true);
+  document.body.classList.remove('running', 'stick-on');
+  $('#start').classList.remove('hide');
+  state.started = false; state.startLabel = 'start.retry';
+  $('#startBtn').disabled = false; renderStartBtn();
+  showToast(t('toast.arEnded'));
+});
+function applyARHeight() {                       // AR開始後：カメラ位置を0に、リグの高さを1.4mに
+  camEl.setAttribute('position', '0 0 0');
+  camEl.object3D.position.set(0, 0, 0);
+  rigEl.object3D.position.y = EYE_HEIGHT;
+}
+function onARStarted() {
+  if (state.arActive) return;
+  state.arActive = true; state.mode = 'ar';
+  stopCamera(); videoEl.style.display = 'none';
+  camEl.object3D.quaternion.identity();
+  applyARHeight(); setTimeout(applyARHeight, 400); setTimeout(applyARHeight, 1500);
+  $('#start').classList.add('hide');
+  document.body.classList.add('running'); document.body.classList.remove('mode-camera');
+  state.stickOn = false; document.body.classList.remove('stick-on');
+  setBadge('mode.ar', ['why.arOk']);
+  state.running = true; state.appearAt = nowS();
+  state.recenterAt = nowS() + 0.8;               // 開始直後に1回、自動で再配置
+  state.watch = { t0: nowS(), base: null, max: 0, t1: 0 };
+  if (state.arResolve) { const r = state.arResolve; state.arResolve = null; r(true); }
+  showToast(t('toast.arStart'), 5000);
+}
+
+/* ============================================================
+   14. カメラ映像＋ジャイロのモード（iPhoneなど）
+   ============================================================ */
+function stopCamera() { if (camStream) { camStream.getTracks().forEach((tr) => tr.stop()); camStream = null; } }
+async function startCameraMode(permP, reasonKeys) {
+  state.mode = 'camera';
+  setBadge('mode.cam', reasonKeys, arInfo ? arInfo.p : {});
+  $('#start').classList.add('hide');
+  document.body.classList.add('running', 'mode-camera');
+
+  const perm = await permP;
+  if (perm === 'denied') showToast(t('toast.sensorDenied'), 8000);
+  startSensors();
+
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+    videoEl.srcObject = camStream; videoEl.style.display = 'block';
+    await videoEl.play().catch(() => {});
+  } catch (e) { showError(t('err.cam'), e); }
+
+  rigEl.object3D.position.y = EYE_HEIGHT;
+  camEl.object3D.position.set(0, 0, 0);
+  state.stickOn = true; document.body.classList.add('stick-on');
+  state.running = true; state.appearAt = nowS();
+  state.recenterAt = nowS() + 0.5;
+  showToast(t('toast.camStart'), 7000);
+
+  setTimeout(() => {                             // ジャイロが動いているか確認
+    if (!gyro.has) setBadge('mode.noGyro', ['why.noGyro']);
+  }, 2500);
+}
+
+/* ============================================================
+   15. タップ判定（自前のレイキャスト）／ドラッグで見回し
+   ============================================================ */
+const raycaster = new THREE.Raycaster();
+function handleTap(x, y) {
+  if (!state.running || state.card || state.menuOpen) return;
+  const ndc = new THREE.Vector2((x / window.innerWidth) * 2 - 1, -(y / window.innerHeight) * 2 + 1);
+  const renderer = sceneEl.renderer;
+  const cam = (renderer && renderer.xr && renderer.xr.isPresenting) ? renderer.xr.getCamera() : sceneEl.camera;
+  if (!cam) return;
+  raycaster.setFromCamera(ndc, cam);
+  const meshes = [], map = new Map();
+  units.forEach((u) => {
+    [u.plane, u.frame].forEach((e) => { const m = e.getObject3D('mesh'); if (m) { meshes.push(m); map.set(m, { type: 'poster', ref: u }); } });
+    if (u.lifeBtn) { const bm = u.lifeBtn.getObject3D('mesh'); if (bm) { meshes.push(bm); map.set(bm, { type: 'lifeBtn', ref: u }); } }
+  });
+  floaters.forEach((f) => { if (f.kind === 'spot') f.wrapper.traverse((o) => { if (o.isMesh) { meshes.push(o); map.set(o, { type: 'spot', ref: f }); } }); });
+  const hits = raycaster.intersectObjects(meshes, false);
+  if (hits.length) {
+    const h = map.get(hits[0].object);
+    if (h.type === 'lifeBtn') waterfallMgr.toggle(h.ref.i);
+    else openCard(h.type, h.ref);
+  }
+}
+(function setupTap() {
+  const layer = $('#tapLayer');
+  let down = null;
+  layer.addEventListener('pointerdown', (e) => { down = { id: e.pointerId, t: performance.now(), lx: e.clientX, ly: e.clientY, moved: 0 }; });
+  layer.addEventListener('pointermove', (e) => {
+    if (!down || e.pointerId !== down.id) return;
+    const dx = e.clientX - down.lx, dy = e.clientY - down.ly;
+    down.lx = e.clientX; down.ly = e.clientY; down.moved += Math.abs(dx) + Math.abs(dy);
+    if (!gyro.has && state.running && !state.arActive) {
+      look.yaw += dx * 0.006; look.pitch = clamp(look.pitch + dy * 0.006, -1.3, 1.3);
+    }
+  });
+  layer.addEventListener('pointerup', (e) => {
+    if (!down) return;
+    const d = down; down = null;
+    if (d.moved < 12 && performance.now() - d.t < 700) handleTap(e.clientX, e.clientY);
+  });
+  layer.addEventListener('pointercancel', () => { down = null; });
+})();
+
+/* ============================================================
+   16. カード内の画像拡大・縮小（ピンチ・ダブルタップ・ボタン・ホイール・ドラッグ）
+   ============================================================ */
+const zoomCtrl = (function () {
+  const wrap = $('#zoomWrap'), img = $('#cardImg'), resetBtn = $('#zoomResetBtn');
+  let scale = 1, tx = 0, ty = 0;
+  const ptrs = new Map();
+  let pinchStartDist = 0, pinchStartScale = 1;
+  let lastTapTime = 0, lastTapX = 0, lastTapY = 0;
+
+  function clampPan() {
+    const w = wrap.clientWidth || 300, h = wrap.clientHeight || 300;
+    const maxX = ((scale - 1) * w) / 2;
+    const maxY = ((scale - 1) * h) / 2;
+    tx = clamp(tx, -maxX, maxX);
+    ty = clamp(ty, -maxY, maxY);
+  }
+  function apply() {
+    if (scale <= 1.001) { scale = 1; tx = 0; ty = 0; }
+    else clampPan();
+    img.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + scale.toFixed(3) + ')';
+    resetBtn.textContent = scale.toFixed(1) + '×';
+  }
+  function setScaleAt(newScale, cx, cy) {
+    const oldScale = scale;
+    newScale = clamp(newScale, 1, 5);
+    if (Math.abs(newScale - oldScale) < 0.001) return;
+    const r = wrap.getBoundingClientRect();
+    const px = cx - (r.left + r.width / 2);
+    const py = cy - (r.top + r.height / 2);
+    const ratio = newScale / oldScale;
+    // 新しい移動量 = 中心 - (中心 - 古い移動量) × 新倍率 / 古い倍率
+    tx = px - (px - tx) * ratio;
+    ty = py - (py - ty) * ratio;
+    scale = newScale;
+    apply();
+  }
+  function reset() {
+    scale = 1; tx = 0; ty = 0; ptrs.clear(); apply();
+  }
+
+  wrap.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.zoom-bar')) return;
+    wrap.setPointerCapture(e.pointerId);
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (ptrs.size === 2) {
+      const pts = Array.from(ptrs.values());
+      pinchStartDist = Math.max(10, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+      pinchStartScale = scale;
+    } else if (ptrs.size === 1) {
+      const now = performance.now();
+      if (now - lastTapTime < 300 && Math.hypot(e.clientX - lastTapX, e.clientY - lastTapY) < 32) {
+        setScaleAt(scale > 1.2 ? 1 : 2.5, e.clientX, e.clientY);
+        lastTapTime = 0;
+      } else {
+        lastTapTime = now; lastTapX = e.clientX; lastTapY = e.clientY;
+      }
+    }
+  });
+  wrap.addEventListener('pointermove', (e) => {
+    if (!ptrs.has(e.pointerId)) return;
+    const prev = ptrs.get(e.pointerId);
+    const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (ptrs.size === 2) {
+      const pts = Array.from(ptrs.values());
+      const dist = Math.max(10, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+      const cx = (pts[0].x + pts[1].x) / 2, cy = (pts[0].y + pts[1].y) / 2;
+      setScaleAt(pinchStartScale * (dist / pinchStartDist), cx, cy);
+    } else if (ptrs.size === 1 && scale > 1) {
+      tx += dx; ty += dy; apply();
+    }
+  });
+  const endPtr = (e) => { ptrs.delete(e.pointerId); };
+  wrap.addEventListener('pointerup', endPtr);
+  wrap.addEventListener('pointercancel', endPtr);
+
+  wrap.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.2 : 1 / 1.2;
+    setScaleAt(scale * factor, e.clientX, e.clientY);
+  }, { passive: false });
+
+  $('#zoomInBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const r = wrap.getBoundingClientRect();
+    setScaleAt(scale + 0.6, r.left + r.width / 2, r.top + r.height / 2);
+  });
+  $('#zoomOutBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const r = wrap.getBoundingClientRect();
+    setScaleAt(scale - 0.6, r.left + r.width / 2, r.top + r.height / 2);
+  });
+  resetBtn.addEventListener('click', (e) => { e.stopPropagation(); reset(); });
+
+  return { reset: reset };
+})();
+
+/* ============================================================
+   17. カード（ポスターや見どころをタップしたとき）
+   ============================================================ */
+function renderCard() {
+  const c = state.card; if (!c) return;
+  const media = $('#cardMedia'), inner = $('#cardInner'), img = $('#cardImg');
+  const mapBtn = $('#cardMapBtn'), lifeBtn = $('#cardLifeBtn');
+  if (c.type === 'poster') {
+    const u = c.ref, d = u.data;
+    $('#cardNo').textContent = 'No.' + String(u.i + 1).padStart(2, '0');
+    $('#cardTitle').textContent = pickP(d, 'title') || '';
+    $('#cardSpot').textContent = t('card.spotLabel') + (pickP(d, 'spot') || '');
+    $('#cardSpot').style.display = 'block';
+    $('#cardDesc').textContent = pickP(d, 'description') || '';
+
+    if (u.cardSrc) {
+      img.src = u.cardSrc; media.style.display = 'flex'; inner.classList.remove('no-media');
+    } else {
+      media.style.display = 'none'; inner.classList.add('no-media');
+    }
+    const mUrl = buildMapURL(d.map);
+    if (mUrl) { mapBtn.href = mUrl; mapBtn.style.display = 'flex'; } else mapBtn.style.display = 'none';
+
+    if (d.lifeSize && Number(d.lifeSize.height) > 0) {
+      lifeBtn.textContent = t(state.waterfallPosterIdx === u.i ? 'waterfall.close' : 'waterfall.openCard');
+      lifeBtn.style.display = 'flex';
+    } else {
+      lifeBtn.style.display = 'none';
+    }
+  } else {
+    const sp = LOCAL_SPOTS[c.ref.model];
+    const s = pickS(sp);
+    $('#cardNo').textContent = (sp.icon ? sp.icon + ' ' : '') + t('card.spotTag');
+    $('#cardTitle').textContent = s.name;
+    $('#cardDesc').textContent = s.desc;
+    $('#cardSpot').style.display = 'none';
+    media.style.display = 'none'; inner.classList.add('no-media');
+    lifeBtn.style.display = 'none';
+    const mUrl = buildMapURL(sp.map);
+    if (mUrl) { mapBtn.href = mUrl; mapBtn.style.display = 'flex'; } else mapBtn.style.display = 'none';
+  }
+}
+function openCard(type, ref) {
+  zoomCtrl.reset();
+  state.card = { type: type, ref: ref };
+  renderCard();
+  $('#card').classList.add('show');
+}
+function closeCard() {
+  $('#card').classList.remove('show');
+  state.card = null;
+  zoomCtrl.reset();
+}
+$('#cardClose').addEventListener('click', closeCard);
+$('#card').addEventListener('click', (e) => { if (e.target === $('#card')) closeCard(); });
+$('#cardLifeBtn').addEventListener('click', () => {
+  if (!state.card || state.card.type !== 'poster') return;
+  const idx = state.card.ref.i;
+  closeCard();
+  waterfallMgr.toggle(idx);
+});
+
+/* ============================================================
+   18. スタート画面の「3Dの見どころガイド」（重複なし・安全にDOM生成）
+   ============================================================ */
+function renderSpotGuide() {
+  const list = $('#spotGuideList');
+  if (!list) return;
+  while (list.firstChild) list.removeChild(list.firstChild);
+  const seen = new Set();
+  LOCAL_FLOATERS.forEach((lf) => {
+    if (!lf || !lf.model || seen.has(lf.model)) return;
+    const sp = LOCAL_SPOTS[lf.model];
+    if (!sp) return;
+    seen.add(lf.model);
+
+    const loc = pickS(sp);
+    const item = document.createElement('div');
+    item.className = 'guide-item';
+
+    const head = document.createElement('div');
+    head.className = 'guide-head';
+    head.textContent = (sp.icon ? sp.icon + ' ' : '') + (loc.name || '');
+    item.appendChild(head);
+
+    const desc = document.createElement('p');
+    desc.className = 'guide-desc';
+    desc.textContent = loc.desc || '';
+    item.appendChild(desc);
+
+    const mUrl = buildMapURL(sp.map);
+    if (mUrl) {
+      const a = document.createElement('a');
+      a.className = 'guide-map ui-part';
+      a.href = mUrl;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = '📍 ' + t('card.map');
+      item.appendChild(a);
+    }
+    list.appendChild(item);
+  });
+}
+
+/* ============================================================
+   19. 言語・空間の広さの切りかえ
+   ============================================================ */
+function renderStartBtn() { $('#startBtn').textContent = t(state.startLabel); }
+function renderBgmBtn() {
+  $('#bgmBtnText').textContent = t(state.bgmOn ? 'menu.bgmOn' : 'menu.bgmOff');
+  $('#bgmBtn').setAttribute('aria-pressed', String(state.bgmOn));
+}
+function renderBackBtn() { $('#backBtn').textContent = t(state.backward ? 'menu.backOn' : 'menu.backOff'); }
+function applySpace(sp, save, instant) {
+  if (!SPACES[sp]) return;
+  state.space = sp;
+  if (save) store.set('space', sp);
+  $$('[data-space-set]').forEach((b) => b.classList.toggle('on', b.dataset.spaceSet === sp));
+  applyLayout(state.layout, !!instant);
+}
+function setLang(lang, save) {
+  state.lang = lang;
+  if (save) store.set('lang', lang);
+  document.documentElement.lang = lang;
+  document.title = lang === 'ja' ? 'WebARポスターギャラリー' : 'WebAR Poster Gallery';
+  $$('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  $$('[data-lang]').forEach((b) => b.classList.toggle('on', b.dataset.lang === lang));
+  $('#startTitle').textContent = EXHIBITION_TITLE[lang] || EXHIBITION_TITLE.ja;
+  $('#startSub').textContent = EXHIBITION_SUB[lang] || EXHIBITION_SUB.ja;
+  renderBadge(); renderDiag(); renderStartBtn(); renderBgmBtn(); renderBackBtn(); renderCard(); renderSpotGuide();
+  waterfallMgr.refreshLang();
+  units.forEach((u) => {                          // 仮ポスターは、言語に合わせて作りなおす
+    if (u.placeholder) fontsReady().then(() => {
+      const src = makePlaceholderDataURL(u.i, pickP(u.data, 'title'), pickP(u.data, 'spot'));
+      u.plane.setAttribute('material', { src: src, shader: 'flat' }); u.cardSrc = src;
+    });
+  });
+}
+
+/* ============================================================
+   20. ボタン・メニュー・スティック・画面回転の動き
+   ============================================================ */
+$$('#layoutBar button').forEach((b) => b.addEventListener('click', () => applyLayout(b.dataset.layout, false)));
+
+function openMenu() { state.menuOpen = true; $('#menu').classList.add('open'); }
+function closeMenu() { state.menuOpen = false; $('#menu').classList.remove('open'); }
+$('#menuBtn').addEventListener('click', () => (state.menuOpen ? closeMenu() : openMenu()));
+$('#menuClose').addEventListener('click', closeMenu);
+$('#menuBackdrop').addEventListener('click', closeMenu);
+
+document.addEventListener('click', (e) => {       // 言語・昼夜・広さのボタン（スタート画面とメニューの両方）
+  const lb = e.target.closest('[data-lang]'); if (lb) { setLang(lb.dataset.lang, true); return; }
+  const tb = e.target.closest('[data-theme-set]'); if (tb) { applyTheme(tb.dataset.themeSet, true); return; }
+  const sb = e.target.closest('[data-space-set]'); if (sb) { applySpace(sb.dataset.spaceSet, true, !state.running); }
+});
+$('#quickRecenterBtn').addEventListener('click', () => { recenter(); showToast(t('toast.recentered'), 2800); });
+$('#closeWaterfallBtn').addEventListener('click', () => { waterfallMgr.close(false); });
+$('#backBtn').addEventListener('click', () => {
+  state.backward = !state.backward;
+  $('#backBtn').setAttribute('aria-pressed', String(state.backward)); renderBackBtn();
+});
+$('#bgmBtn').addEventListener('click', () => {
+  state.bgmOn = !state.bgmOn; store.set('bgm', state.bgmOn ? 'on' : 'off');
+  if (state.bgmOn) bgm.start(); else bgm.stop();
+  renderBgmBtn();
+});
+$('#bgmVol').addEventListener('input', (e) => {
+  state.vol = clamp(Number(e.target.value) / 100, 0, 1); store.set('vol', String(state.vol)); bgm.setVolume(state.vol);
+});
+
+// 縦画面・横画面の切りかえ時に、3Dの描画サイズを再計算
+let resizeTimer = null;
+function onViewportChange() {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    try { if (sceneEl && typeof sceneEl.resize === 'function') sceneEl.resize(); } catch (e) {}
+  }, 250);
+}
+window.addEventListener('resize', onViewportChange);
+window.addEventListener('orientationchange', onViewportChange);
+
+(function setupStick() {
+  const base = $('#stick'), knob = $('#stickKnob'), R = 42;
+  let id = null;
+  function set(e) {
+    const r = base.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    let dx = e.clientX - cx, dy = e.clientY - cy;
+    const d = Math.hypot(dx, dy);
+    if (d > R) { dx *= R / d; dy *= R / d; }
+    knob.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+    let x = dx / R, y = -dy / R;
+    if (Math.hypot(x, y) < 0.1) { x = 0; y = 0; }
+    state.stick.x = x; state.stick.y = y;
+  }
+  base.addEventListener('pointerdown', (e) => { id = e.pointerId; base.setPointerCapture(id); set(e); e.preventDefault(); });
+  base.addEventListener('pointermove', (e) => { if (e.pointerId === id) set(e); });
+  const end = (e) => { if (e.pointerId === id) { id = null; state.stick.x = 0; state.stick.y = 0; knob.style.transform = 'translate(0,0)'; } };
+  base.addEventListener('pointerup', end); base.addEventListener('pointercancel', end);
+})();
+
+// AR中の「画面タップがARの操作として横取りされる」のを止める（UI部品すべて）
+uiEl.addEventListener('beforexrselect', (e) => e.preventDefault());
+$$('#ui .ui-part, #tapLayer').forEach((el) => el.addEventListener('beforexrselect', (e) => e.preventDefault()));
+
+/* ============================================================
+   21. スタートボタン
+   ============================================================ */
+$('#startBtn').addEventListener('click', async () => {
+  if (state.started) return;
+  state.started = true;
+  $('#startBtn').disabled = true; state.startLabel = 'start.busy'; renderStartBtn();
+
+  const permP = requestSensorPermissions();       // iPhone の許可は、ボタンを押した直後に聞く
+  if (state.bgmOn) bgm.start();                    // BGMも、ボタンを押した直後でないと鳴らせない
+
+  if (!arInfo) arInfo = await arPromise;
+  if (arInfo.ok) {
+    setBadge('mode.ar', [arInfo.why]);
+    const ok = await tryEnterAR();
+    if (ok) return;
+    await startCameraMode(permP, ['why.arFailed']);
+  } else {
+    await startCameraMode(permP, [arInfo.why, 'why.camTail']);
+  }
+});
+
+/* ============================================================
+   22. 起動
+   ============================================================ */
+const arPromise = checkAR().then((r) => { arInfo = r; applyArInfoToBadge(r); renderDiag(); return r; });
+
+POSTERS.forEach((p, i) => units.push(createPosterUnit(i, p)));
+FLOATERS.forEach((f) => floaters.push(createBasicFloater(floaters.length, f)));
+LOCAL_FLOATERS.forEach((f) => { const s = createSpotFloater(floaters.length, f); if (s) floaters.push(s); });
+applySpace(state.space, false, true);
+
+$('#bgmVol').value = String(Math.round(state.vol * 100));
+bgm.setVolume(state.vol);
+setLang(state.lang, false);
+applyTheme(state.theme, false);
+
+function afterSceneLoaded() {
+  try { sceneEl.renderer.setClearColor(0x000000, 0); } catch (e) {}   // 背景は透明（現実の映像を見せる）
+  applyTheme(state.theme, false);                                       // 読みこみ後にも、もう一度あかりを合わせる
+}
+if (sceneEl.hasLoaded) afterSceneLoaded(); else sceneEl.addEventListener('loaded', afterSceneLoaded);
+
+})();
+</script>
+</body>
+</html>
