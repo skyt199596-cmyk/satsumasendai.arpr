@@ -1297,7 +1297,7 @@ function createPosterUnit(i, data) {
   eyeSpin.setAttribute('geometry', geometryFor(EYECATCHES[i % EYECATCHES.length], 0.5));
   eyeSpin.setAttribute('material', materialFor('glossy', eyeColor));
   eyeHolder.appendChild(eyeSpin);
-  bob.appendChild(frame); bob.appendChild(plane); bob.appendChild(eyeHolder);
+  bob.appendChild(frame); bob.appendChild(plane);// bob.appendChild(eyeHolder);
 
   // 実物大表示（lifeSize）があるポスターだけ、真下に3Dの「実物大で見る」ボタン板を浮かべる
   let lifeBtn = null;
@@ -2723,7 +2723,7 @@ $('#startBtn').addEventListener('click', async () => {
 const arPromise = checkAR().then((r) => { arInfo = r; applyArInfoToBadge(r); renderDiag(); return r; });
 
 POSTERS.forEach((p, i) => units.push(createPosterUnit(i, p)));
-FLOATERS.forEach((f) => floaters.push(createBasicFloater(floaters.length, f)));
+//FLOATERS.forEach((f) => floaters.push(createBasicFloater(floaters.length, f)));
 LOCAL_FLOATERS.forEach((f) => { const s = createSpotFloater(floaters.length, f); if (s) floaters.push(s); });
 applySpace(state.space, false, true);
 
