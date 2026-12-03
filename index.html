@@ -1414,8 +1414,8 @@ function floaterTargets(name, pt) {
       const sp = 1 + at / 260;
       const x = minX - margin * sp + rng() * ((maxX - minX) + 2 * margin * sp);
       const z = minZ - margin * sp + rng() * ((maxZ - minZ) + 2 * margin * sp);
-      // 高さを 2.5m〜4.2m の少し高め（ポスターの上側）中心にして視界に入りやすくする
-      const y = (r + 2.3) + rng() * 1.6;
+     // 高さを 1.3m〜2.3m 付近（目線〜ポスターの横・少し上）にして見やすくする
+      const y = (r + 0.85) + rng() * 0.9;
       if (Math.hypot(x, z) < 2.2 + r) continue;                  // 自分の目の前すぎるところには置かない
       let ok = true;
       for (const p of pt) {
@@ -1434,7 +1434,7 @@ function floaterTargets(name, pt) {
       // 万が一空きが見つからない場合も、ポスター同士の中間角度・高さ 3.0m 付近に並べる
       const a = (idx / Math.max(1, floaters.length)) * Math.PI * 2 + 0.35;
       const rad = Math.max(3.2, Math.max(Math.abs(minX), Math.abs(maxX)) * 0.95);
-      pos = { x: Math.sin(a) * rad, y: 2.8 + (idx % 3) * 0.45, z: -Math.cos(a) * rad };
+     pos = { x: Math.sin(a) * rad, y: 1.45 + (idx % 3) * 0.35, z: -Math.cos(a) * rad }; 
     }
     placed.push({ x: pos.x, y: pos.y, z: pos.z, r: r });
     out[idx] = pos;
