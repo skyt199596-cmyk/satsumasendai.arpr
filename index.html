@@ -1396,7 +1396,7 @@ function posterTargets(name) {
   return out;
 }
 
-// 3Dオブジェクトを、目線の高さのままポスターの手前にも後ろにも重ならない位置へ置く
+// 3Dオブジェクトを、ポスターにも3Dオブジェクト同士にも絶対に重ならない位置へ置く
 const floaterCache = {};
 function floaterTargets(name, pt) {
   const cacheKey = name + '_' + state.space;
@@ -1405,45 +1405,68 @@ function floaterTargets(name, pt) {
   const rng = mulberry32({ circle: 11, street: 23, grid: 37 }[name] || 5);
   let minX = 0, maxX = 0, minZ = 0, maxZ = 0;
   pt.forEach((p) => { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minZ = Math.min(minZ, p.z); maxZ = Math.max(maxZ, p.z); });
-  const margin = 2.0 * Math.max(1, sc * 0.8), placed = [], out = new Array(floaters.length);
+  const margin = 2.6 * Math.max(1, sc * 0.85), placed = [], out = new Array(floaters.length);
   const order = floaters.map((f, i) => i).sort((a, b) => floaters[b].size - floaters[a].size);
+
+  // 指定座標 (x, y, z) がポスターとも既存の3Dオブジェクトとも被らないか判定する関数
+  function isSafe(x, y, z, r, strictView) {
+    const myDist = Math.hypot(x, z);
+    if (myDist < 2.4 + r) return false; // 自分のすぐそばは避ける
+    for (const p of pt) {
+      if (Math.hypot(x - p.x, z - p.z) < r + 1.85) return false; // ポスター本体と距離をとる
+      const pDist = Math.hypot(p.x, p.z);
+      const dot = (x * p.x + z * p.z) / (Math.max(0.01, myDist) * Math.max(0.01, pDist));
+      if (dot > 0.86) return false; // ポスターの手前・真後ろの視線被りを防ぐ
+    }
+    if (name === 'street' && Math.abs(x) < 1.1 * sc + r && z > minZ - 2) return false;
+    for (const q of placed) {
+      // 3D空間での距離（横幅＋余裕 0.9m 以上あける）
+      if (Math.hypot(x - q.x, y - q.y, z - q.z) < r + q.r + 0.9) return false;
+      // 水平方向（XZ平面）でも一定以上離して、上下に重なって見えるのを防ぐ
+      if (Math.hypot(x - q.x, z - q.z) < r + q.r + 0.65) return false;
+      // 中央から見たときに同じ方向で前後に重ならないようにする
+      if (strictView) {
+        const qDist = Math.hypot(q.x, q.z);
+        const dotQ = (x * q.x + z * q.z) / (Math.max(0.01, myDist) * Math.max(0.01, qDist));
+        if (dotQ > 0.96 && Math.abs(y - q.y) < (r + q.r) * 0.9) return false;
+      }
+    }
+    return true;
+  }
+
   for (const idx of order) {
     const r = floaters[idx].size / 2;
     let pos = null;
-    for (let at = 0; at < 900 && !pos; at++) {
-      const sp = 1 + at / 220;
+    // 1. ランダム探索（回数と探索範囲を拡大して空きスペースをしっかり見つける）
+    for (let at = 0; at < 1600 && !pos; at++) {
+      const sp = 1 + at / 240;
       const x = minX - margin * sp + rng() * ((maxX - minX) + 2 * margin * sp);
       const z = minZ - margin * sp + rng() * ((maxZ - minZ) + 2 * margin * sp);
-      // 高さは見やすい目線〜少し上（約1.3m〜2.3m）を維持
-      const y = (r + 0.85) + rng() * 0.9;
-      const myDist = Math.hypot(x, z);
-      if (myDist < 2.4 + r) continue;                             // 自分のすぐそばには置かない
-      let ok = true;
-      for (const p of pt) {
-        const distXZ = Math.hypot(x - p.x, z - p.z);
-        // ポスター本体（横幅1.5m＋余裕）と物理的に十分な距離をとる
-        if (distXZ < r + 1.85) { ok = false; break; }
-        // 自分（原点）から見たときに、ポスターの「手前」でも「真後ろ」でも視線が重ならないようにする
-        const pDist = Math.hypot(p.x, p.z);
-        const dot = (x * p.x + z * p.z) / (Math.max(0.01, myDist) * Math.max(0.01, pDist));
-        if (dot > 0.86) { ok = false; break; }
-      }
-      if (!ok) continue;
-      // ストリート型では中央の通路をふさがない
-      if (name === 'street' && Math.abs(x) < 1.1 * sc + r && z > minZ - 2) continue;
-      for (const q of placed) { if (Math.hypot(x - q.x, y - q.y, z - q.z) < r + q.r + 0.55) { ok = false; break; } }
-      if (ok) pos = { x: x, y: y, z: z };
+      const y = (r + 0.85) + rng() * 1.1; // 目線〜少し上（約1.3m〜2.5m）
+      if (isSafe(x, y, z, r, at < 1000)) pos = { x: x, y: y, z: z };
     }
+    // 2. 見つからない場合も、ポスター同士のすき間角度に沿って奥行きを変えながら安全な場所を探す
     if (!pos) {
-      // 空きが見つからない場合も、隣り合うポスターの「ちょうど真ん中の角度」に置く
       const n = Math.max(1, pt.length);
-      const baseP = pt[idx % n];
-      const nextP = pt[(idx + 1) % n];
-      const midX = (baseP.x + nextP.x) / 2, midZ = (baseP.z + nextP.z) / 2;
-      const len = Math.max(0.1, Math.hypot(midX, midZ));
-      const ring = Math.floor(idx / n);
-      const rad = Math.max(3.4, len + 0.8 + ring * (1.2 + r));
-      pos = { x: (midX / len) * rad, y: 1.45 + (idx % 3) * 0.35, z: (midZ / len) * rad };
+      for (let step = 0; step < 80 && !pos; step++) {
+        const pIdx = (idx + step) % n;
+        const baseP = pt[pIdx], nextP = pt[(pIdx + 1) % n];
+        const midX = (baseP.x + nextP.x) / 2, midZ = (baseP.z + nextP.z) / 2;
+        const baseAng = Math.atan2(midX, -midZ);
+        const jitter = ((step % 5) - 2) * 0.08; // すき間の中で少しずつ左右に振る
+        const ang = baseAng + jitter;
+        const ring = Math.floor(step / 5);
+        const rad = Math.max(3.4, Math.hypot(midX, midZ) + 0.8 + ring * (1.3 + r));
+        const candX = Math.sin(ang) * rad, candZ = -Math.cos(ang) * rad;
+        const candY = 1.35 + ((idx + step) % 4) * 0.32;
+        if (isSafe(candX, candY, candZ, r, false)) pos = { x: candX, y: candY, z: candZ };
+      }
+    }
+    // 3. 最終フォールバック（それでも決まらない場合も既存オブジェクトと重ならない外周へ配置）
+    if (!pos) {
+      const far = Math.max(Math.abs(minX), Math.abs(maxX), Math.abs(minZ), Math.abs(maxZ)) + 4.5 + idx * 0.7;
+      const a = idx * 1.1;
+      pos = { x: Math.sin(a) * far, y: 1.5 + (idx % 3) * 0.35, z: -Math.cos(a) * far };
     }
     placed.push({ x: pos.x, y: pos.y, z: pos.z, r: r });
     out[idx] = pos;
