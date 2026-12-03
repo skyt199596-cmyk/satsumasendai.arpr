@@ -1348,7 +1348,7 @@ function createBasicFloater(idx, f) {
 function createSpotFloater(idx, f) {
   const build = MODEL_BUILDERS[f.model];
   if (!build || !LOCAL_SPOTS[f.model]) return null;
-  const size = clamp(Number(f.size) || 1, 0.6, 1.4);
+  const size = clamp((Number(f.size) || 1) * 1.6, 0.8, 3.5);
   const raw = build();
   raw.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(raw), sz = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());
@@ -1413,10 +1413,10 @@ function floaterTargets(name, pt) {
     const myDist = Math.hypot(x, z);
     if (myDist < 2.4 + r) return false; // 自分のすぐそばは避ける
     for (const p of pt) {
-      if (Math.hypot(x - p.x, z - p.z) < r + 1.85) return false; // ポスター本体と距離をとる
+      if (Math.hypot(x - p.x, z - p.z) < r + 1.45) return false; // ポスター本体と距離をとる
       const pDist = Math.hypot(p.x, p.z);
       const dot = (x * p.x + z * p.z) / (Math.max(0.01, myDist) * Math.max(0.01, pDist));
-      if (dot > 0.86) return false; // ポスターの手前・真後ろの視線被りを防ぐ
+      if (dot > 0.88) return false; // ポスターの手前・真後ろの視線被りを防ぐ
     }
     if (name === 'street' && Math.abs(x) < 1.1 * sc + r && z > minZ - 2) return false;
     for (const q of placed) {
