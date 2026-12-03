@@ -1396,7 +1396,7 @@ function posterTargets(name) {
   return out;
 }
 
-// 3Dオブジェクトを、ポスターに重ならない場所へ置く（「レイアウト名＋広さ」をキーにして記憶）
+// 3Dオブジェクトを、ポスターに重ならず見やすい位置（ポスターの少し上やあいだ）へ置く
 const floaterCache = {};
 function floaterTargets(name, pt) {
   const cacheKey = name + '_' + state.space;
@@ -1405,27 +1405,36 @@ function floaterTargets(name, pt) {
   const rng = mulberry32({ circle: 11, street: 23, grid: 37 }[name] || 5);
   let minX = 0, maxX = 0, minZ = 0, maxZ = 0;
   pt.forEach((p) => { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minZ = Math.min(minZ, p.z); maxZ = Math.max(maxZ, p.z); });
-  const margin = 3.6 * Math.max(1, sc * 0.85), placed = [], out = new Array(floaters.length);
+  const margin = 1.6 * Math.max(1, sc * 0.75), placed = [], out = new Array(floaters.length);
   const order = floaters.map((f, i) => i).sort((a, b) => floaters[b].size - floaters[a].size);
   for (const idx of order) {
     const r = floaters[idx].size / 2;
     let pos = null;
     for (let at = 0; at < 700 && !pos; at++) {
-      const sp = 1 + at / 160;                                   // 見つからなければ探す範囲を広げる
+      const sp = 1 + at / 260;
       const x = minX - margin * sp + rng() * ((maxX - minX) + 2 * margin * sp);
       const z = minZ - margin * sp + rng() * ((maxZ - minZ) + 2 * margin * sp);
-      const y = (r + 0.65) + rng() * (3.6 - (r + 0.65));
-      if (Math.hypot(x, z) < 1.9 + r) continue;                  // 自分のすぐそばには置かない
+      // 高さを 2.5m〜4.2m の少し高め（ポスターの上側）中心にして視界に入りやすくする
+      const y = (r + 2.3) + rng() * 1.6;
+      if (Math.hypot(x, z) < 2.2 + r) continue;                  // 自分の目の前すぎるところには置かない
       let ok = true;
-      for (const p of pt) { if (Math.hypot(x - p.x, z - p.z) < r + 1.5) { ok = false; break; } }   // ポスターと半径+1.5m以上あける
+      for (const p of pt) {
+        const distXZ = Math.hypot(x - p.x, z - p.z);
+        // ポスターのすぐ真後ろ（中心から遠くてポスターの影になる位置）を避ける
+        const myDist = Math.hypot(x, z), pDist = Math.hypot(p.x, p.z);
+        const dot = (x * p.x + z * p.z) / (Math.max(0.01, myDist) * Math.max(0.01, pDist));
+        if (dot > 0.92 && myDist > pDist - 0.5) { ok = false; break; }
+        if (distXZ < r + 1.35) { ok = false; break; }
+      }
       if (!ok) continue;
-      if (name === 'street' && Math.abs(x) < 1.2 * sc + r && z > minZ - 2) continue;              // 通路はあけておく
-      for (const q of placed) { if (Math.hypot(x - q.x, y - q.y, z - q.z) < r + q.r + 0.45) { ok = false; break; } }
+      for (const q of placed) { if (Math.hypot(x - q.x, y - q.y, z - q.z) < r + q.r + 0.5) { ok = false; break; } }
       if (ok) pos = { x: x, y: y, z: z };
     }
     if (!pos) {
-      const a = idx * 2.4, far = Math.max(Math.abs(minX), Math.abs(maxX), Math.abs(minZ), Math.abs(maxZ)) + 4.5 + r;
-      pos = { x: Math.sin(a) * far, y: 1.6 + r, z: -Math.cos(a) * far };
+      // 万が一空きが見つからない場合も、ポスター同士の中間角度・高さ 3.0m 付近に並べる
+      const a = (idx / Math.max(1, floaters.length)) * Math.PI * 2 + 0.35;
+      const rad = Math.max(3.2, Math.max(Math.abs(minX), Math.abs(maxX)) * 0.95);
+      pos = { x: Math.sin(a) * rad, y: 2.8 + (idx % 3) * 0.45, z: -Math.cos(a) * rad };
     }
     placed.push({ x: pos.x, y: pos.y, z: pos.z, r: r });
     out[idx] = pos;
