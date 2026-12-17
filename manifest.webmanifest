@@ -1,0 +1,17 @@
+{
+  "name": "薩摩川内市PRポスター展 WebARギャラリー",
+  "short_name": "川内ポスター展",
+  "description": "スマホをかざして、空中にうかぶポスターと薩摩川内市の見どころをめぐるWebARギャラリー",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e8e1cf",
+  "theme_color": "#e8e1cf",
+  "lang": "ja",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
